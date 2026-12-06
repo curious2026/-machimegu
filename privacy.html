@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>プライバシーポリシー — 街巡-まちめぐ-</title>
+<link rel="icon" type="image/png" href="/logo192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --paper: #ffffff;
+    --ink: #2a2a2a;
+    --ink-soft: #555;
+    --line: #e6e3da;
+    --accent: #2d5f7a;
+    --accent-soft: #f0e9d8;
+    --heading-font: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    --body-font: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body-font);
+    font-size: 16px;
+    line-height: 1.85;
+    -webkit-text-size-adjust: 100%;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+  /* ヘッダー */
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+    padding-right: 56px; /* ★index192: 右上✕ボタンの分のスペース */
+  }
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .site-logo-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+  }
+  .site-name {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .site-tag {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.2em;
+  }
+  /* タイトル */
+  h1 {
+    font-family: var(--heading-font);
+    font-size: 32px;
+    font-weight: 700;
+    margin: 24px 0 8px;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+  }
+  .subtitle {
+    font-family: var(--heading-font);
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    margin-bottom: 32px;
+  }
+  /* 序文 */
+  .preamble {
+    background: var(--paper);
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
+    margin: 24px 0 40px;
+    border-radius: 0 6px 6px 0;
+    font-size: 15px;
+  }
+  /* 各章 */
+  h2 {
+    font-family: var(--heading-font);
+    font-size: 21px;
+    font-weight: 700;
+    margin: 48px 0 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  h2:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 16px;
+  }
+  h3 {
+    font-family: var(--heading-font);
+    font-size: 17px;
+    font-weight: 700;
+    margin: 24px 0 8px;
+    color: var(--ink);
+  }
+  p { margin: 12px 0; }
+  ol, ul {
+    margin: 12px 0;
+    padding-left: 28px;
+  }
+  ol li, ul li { margin: 8px 0; }
+  ol.numbered > li { margin-bottom: 12px; }
+  /* テーブル */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 15px;
+    background: var(--paper);
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--accent-soft);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  /* 強調 */
+  .highlight {
+    background: var(--accent-soft);
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+  .highlight strong { color: var(--accent); }
+  /* フッター */
+  .footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .footer-meta { margin-bottom: 16px; }
+  .footer-meta dt {
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 8px;
+  }
+  .footer-meta dd { margin: 0 0 4px; }
+  a.contact {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+  }
+  a.contact:hover { color: var(--ink); }
+  /* レスポンシブ */
+  @media (max-width: 600px) {
+    body { font-size: 15px; }
+    .container { padding: 24px 16px 60px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; margin: 36px 0 12px; padding-top: 12px; }
+    h3 { font-size: 16px; }
+    .subtitle { font-size: 18px; }
+    table { font-size: 14px; }
+    th, td { padding: 8px 10px; }
+    .site-header { padding-right: 50px; }
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /* ★index192：補助ページ共通UI（右上✕／右下↑トップ／最下部「閉じる」） */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+  .page-x-btn {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    padding: 0;
+  }
+  .page-x-btn:hover { background: var(--accent-soft); color: var(--accent); }
+  .page-x-btn:active { transform: scale(0.94); }
+
+  /* ★v208 #9: index.htmlマイページ側 #mm-scroll-top-btn と色・形状を統一。
+     オレンジ枠＋暗色グラデ背景＋オレンジ文字。terms.htmlと同設定。 */
+  .page-scroll-top {
+    position: fixed;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    right: 18px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,rgba(20,32,52,0.85) 0%,rgba(10,18,30,0.92) 100%);
+    border: 2px solid rgba(255,176,112,0.6);
+    color: #ffb070;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 
+      0 6px 16px rgba(0,0,0,0.5),
+      0 0 12px rgba(255,176,112,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px) scale(0.7);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none;
+    font-family: inherit;
+    padding: 0;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  .page-scroll-top.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .page-scroll-top:active { 
+    transform:translateY(0) scale(0.92);
+    box-shadow:0 3px 10px rgba(0,0,0,0.5),0 0 16px rgba(255,176,112,0.5);
+  }
+
+  .page-close-btn {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 40px auto 0;
+    padding: 14px 20px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    box-shadow: 0 2px 8px rgba(45,95,122,0.25);
+    transition: background 0.15s;
+  }
+  .page-close-btn:hover { background: #245068; }
+  .page-close-btn:active { transform: translateY(1px); }
+
+  @media (max-width: 600px) {
+    .page-x-btn { width: 36px; height: 36px; top: 10px; right: 10px; font-size: 20px; }
+    .page-scroll-top {
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      right: 14px;
+      width: 46px;
+      height: 46px;
+      font-size: 22px;
+    }
+    .page-close-btn { font-size: 15px; padding: 12px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ★index192: 右上「✕」ボタン -->
+<button class="page-x-btn" type="button" onclick="closeOrBack()" aria-label="閉じる" title="閉じる">✕</button>
+
+<div class="container">
+
+<header class="site-header">
+  <a href="/" class="site-logo">
+    <img src="https://machimegu.com/logo192.png" alt="街巡-まちめぐ-" class="site-logo-mark" width="44" height="44">
+    <div>
+      <div class="site-name">街巡-まちめぐ-</div>
+      <div class="site-tag">MACHI-MEGU</div>
+    </div>
+  </a>
+</header>
+
+<h1>プライバシーポリシー</h1>
+<div class="subtitle">「街にでよう」</div>
+
+<div class="preamble">
+街巡-まちめぐ-製作委員会（以下「当方」）は、サービス「街巡-まちめぐ-」（iOS／Android向けアプリケーション及びウェブサイトを含みます。以下「本サービス」）の提供にあたり、利用者の個人情報及び利用情報（以下「利用者情報」）の取扱いについて、本ポリシーを定めます。本サービスをご利用いただく方は、本ポリシーの内容に同意のうえご利用ください。
+</div>
+
+<h2>1. 基本方針</h2>
+<p>当方は、個人情報の保護に関する法律（個人情報保護法）その他関連法令を遵守し、利用者情報を適切に取り扱います。</p>
+<p>当方は、利用者情報の取得・利用にあたり、その利用目的を明示し、利用目的の達成に必要な範囲内でのみ取り扱います。</p>
+
+<h2>2. 取得する情報</h2>
+<p>当方は、本サービスの提供にあたり、以下の情報を取得します。</p>
+
+<h3>(1) 利用者が直接提供する情報</h3>
+<table>
+  <thead><tr><th>項目</th><th>取得の場面</th></tr></thead>
+  <tbody>
+    <tr><td>Googleアカウント情報（メールアドレス、表示名、プロフィール画像URL）</td><td>Googleアカウントによるログイン時</td></tr>
+    <tr><td>チェックイン履歴・コレクションデータ・お気に入り情報</td><td>本サービスの利用中</td></tr>
+  </tbody>
+</table>
+
+<h3>(2) 自動的に取得する情報</h3>
+<table>
+  <thead><tr><th>項目</th><th>取得の場面</th></tr></thead>
+  <tbody>
+    <tr><td>位置情報（緯度・経度）</td><td>利用者がチェックイン機能を利用し、端末（アプリの場合はOSの設定、ウェブの場合はブラウザ）で位置情報の使用を許可した場合のみ</td></tr>
+    <tr><td>端末情報（OS及びそのバージョン、アプリのバージョン、ブラウザ種別・バージョン、画面サイズ、端末の言語設定等）</td><td>本サービスへのアクセス時</td></tr>
+    <tr><td>IPアドレス</td><td>本サービスへのアクセス時</td></tr>
+    <tr><td>アクセスログ・操作ログ（閲覧ページ、滞在時間、クリック等）</td><td>本サービスの利用中</td></tr>
+    <tr><td>Cookie及び類似技術（ローカルストレージ等）により取得される識別子</td><td>本サービスへのアクセス時</td></tr>
+    <tr><td>不正アクセス検知のための情報（アプリの場合はFirebase App Check〔App Attest／Play Integrity〕、ウェブの場合はreCAPTCHA Enterprise）</td><td>本サービスへのアクセス時</td></tr>
+  </tbody>
+</table>
+
+<h2>3. 利用目的</h2>
+<p>取得した利用者情報は、以下の目的のために利用します。</p>
+<ol class="numbered">
+  <li>本サービスの提供・運営・維持・改善のため</li>
+  <li>利用者の認証、本人確認、ログイン状態の維持のため</li>
+  <li>チェックイン履歴・コレクションデータ等の保存及び表示のため</li>
+  <li>位置情報に基づくチェックイン機能の提供及び駅周辺情報の表示のため</li>
+  <li>本サービスの利用状況の把握・分析、機能改善、新機能開発のため</li>
+  <li>不正アクセス、不正利用、スパム行為の検知及び防止のため</li>
+  <li>システム障害・不具合の調査及び対応のため</li>
+  <li>お問い合わせへの対応のため</li>
+  <li>利用規約違反等への対応のため</li>
+  <li>法令に基づく対応のため</li>
+  <li>個人を特定できない統計データを作成し、当方の事業運営、第三者（法人含む）への提供、研究・調査・マーケティング目的での利用のため</li>
+</ol>
+
+<h2>4. 位置情報の取扱い</h2>
+<div class="highlight">
+<p><strong>位置情報は、利用者が明示的に許可した場合にのみ取得されます（アプリの場合は端末OSの許可画面、ウェブの場合はブラウザの許可画面によります）。</strong>許可しない場合、チェックイン機能は利用できませんが、本サービスの他の機能（地図閲覧、ランキング閲覧等）は引き続きご利用いただけます。</p>
+</div>
+<ol class="numbered">
+  <li>位置情報は、チェックイン機能の判定（利用者が駅近辺にいることの確認）及び駅周辺情報の表示にのみ利用します。</li>
+  <li>位置情報の許可は、いつでも取り消すことができます（アプリの場合は端末の「設定」から、ウェブの場合はブラウザの設定から行えます）。</li>
+  <li>当方は、利用者の現在地を継続的に追跡したり、利用者の同意なく特定の個人を識別できる形で第三者に提供したりすることはありません。</li>
+  <li>取得した位置情報のうち、駅エリア単位に集約・匿名化したものは、第6項の統計データとして利用されることがあります。</li>
+</ol>
+
+<h2>5. 第三者への提供・委託</h2>
+<p>当方は、特定の個人を識別できる情報については、利用者の同意なく第三者に提供することはありません。ただし、以下の場合を除きます。</p>
+<ol class="numbered">
+  <li>法令に基づく場合</li>
+  <li>人の生命、身体または財産の保護のために必要がある場合であって、利用者の同意を得ることが困難であるとき</li>
+  <li>公衆衛生の向上または児童の健全な育成の推進のために特に必要がある場合であって、利用者の同意を得ることが困難であるとき</li>
+  <li>国の機関もしくは地方公共団体またはその委託を受けた者が法令の定める義務を遂行することに対して協力する必要がある場合</li>
+</ol>
+
+<h3>業務委託・サブプロセッサについて</h3>
+<p>当方は、本サービスの提供のため、以下の外部サービスを利用しています。これらのサービス提供者は、当方の管理下で利用者情報を取扱う業務委託先（サブプロセッサ）として位置づけられます。</p>
+<table>
+  <thead><tr><th>提供者</th><th>サービス</th><th>取扱う情報</th></tr></thead>
+  <tbody>
+    <tr><td>Google LLC</td><td>Firebase Authentication（認証）</td><td>Googleアカウント情報</td></tr>
+    <tr><td>Google LLC</td><td>Cloud Firestore（データベース）</td><td>チェックイン履歴、コレクションデータ等</td></tr>
+    <tr><td>Google LLC</td><td>Cloud Functions for Firebase（サーバーサイド処理）</td><td>チェックイン処理、データ整合性検証等のサーバー処理</td></tr>
+    <tr><td>Google LLC</td><td>Firebase Analytics（利用状況分析）</td><td>アクセスログ、端末情報等</td></tr>
+    <tr><td>Google LLC</td><td>Firebase App Check / reCAPTCHA Enterprise（不正検知）</td><td>ブラウザ環境情報、IPアドレス</td></tr>
+    <tr><td>Apple Inc.</td><td>App Store 課金システム（In-App Purchase）</td><td>購入トークン・レシート（個人を識別する情報は含みません）</td></tr>
+<tr><td>Cloudflare, Inc.</td><td>DNS・CDN・セキュリティ</td><td>IPアドレス、アクセスログ</td></tr>
+    <tr><td>Railway Corporation</td><td>サーバーホスティング</td><td>アクセスログ、リクエスト内容</td></tr>
+    <tr><td>Functional Software, Inc. (Sentry)</td><td>エラー監視・障害分析</td><td>エラー発生時のスタックトレース、端末情報、IPアドレス</td></tr>
+  </tbody>
+</table>
+<p>これらのサービス提供者は、それぞれのプライバシーポリシーに従って利用者情報を取扱います。各社のプライバシーポリシーは、それぞれの公式ウェブサイトでご確認ください。</p>
+
+<h2>6. 統計データの作成及び提供</h2>
+<div class="highlight">
+<p><strong>当方は、利用者情報を統計的に加工し、特定の個人を識別できない形にした統計データを作成し、第三者（自治体・企業・研究機関等を含む法人）に提供することがあります。</strong></p>
+</div>
+<ol class="numbered">
+  <li>統計データの例：
+    <ul>
+      <li>性別・居住都道府県別の駅エリア訪問傾向（例：「東京都在住の男性の大手町エリアチェックイン率」）</li>
+      <li>時間帯別・曜日別・季節別の駅エリア利用傾向</li>
+      <li>駅エリア間の人流・回遊パターン</li>
+      <li>イベント・天候等による街利用変化</li>
+      <li>その他、街・駅エリアの活動を可視化するための集約データ</li>
+    </ul>
+  </li>
+  <li>匿名加工の方法：当方は、統計データの作成にあたり、以下の加工を行います。
+    <ul>
+      <li>利用者の属性：生年月日等の情報は取得しておらず、統計データに含めません。</li>
+      <li>チェックイン日時：1時間単位に丸めます。</li>
+      <li>利用者識別子：内部処理用の別IDに変換し、元の識別子との対応関係は厳重に管理します。</li>
+      <li>位置情報・移動軌跡：個人単位ではなく、駅エリア単位の集約値として加工します。</li>
+      <li>k-匿名性の確保：同一条件に該当する利用者が5名未満となるデータについては、第三者提供を行いません。</li>
+    </ul>
+  </li>
+  <li>統計データは、特定の利用者を識別することができない形式に加工されており、個人情報保護法上の「個人情報」「個人関連情報」に該当しません。したがって、第三者提供にあたって個別の同意は要しないものとします。</li>
+  <li>統計データの提供目的の例：駅エリアの活性化、自治体・企業の街づくり支援、不動産・商業立地の判断材料、観光・地域マーケティング、学術研究等</li>
+  <li>オプトアウト：利用者は、本サービスのマイページ内「設定」の「意見・不具合を送る」、または本ポリシー末尾の連絡先へご連絡いただくことで、自身の情報を統計データの素材として用いることの停止（オプトアウト）を申し出ることができます。オプトアウトの申し出を受けた後は、新たに取得する情報を統計データの作成対象から除外します。ただし、オプトアウト前にすでに匿名加工を完了し第三者へ提供済みの統計データについては、特定の利用者を識別できない形式に加工されているため、取消・回収はできません。</li>
+</ol>
+
+<h2>7. データの国外移転</h2>
+<p>第5項に記載の業務委託先のうち、Google LLC、Apple Inc.、Cloudflare, Inc.、Railway Corporation、Functional Software, Inc. (Sentry) は米国に本拠を置く事業者であり、利用者情報の処理が日本国外（主に米国）で行われる可能性があります。当方は、これらの委託先が適切な安全管理措置を講じていることを確認したうえで利用しています。</p>
+
+<h2>8. Cookie及び類似技術の利用</h2>
+<p>本サービスは、利用者の利便性向上、ログイン状態の維持、利用状況の分析等のためにCookie及び類似技術（ローカルストレージ、アプリ内の保存領域等）を利用します。</p>
+<p>ウェブ版をご利用の場合、利用者はブラウザの設定によりCookieの受け入れを拒否することができますが、その場合、本サービスの一部機能が正しく動作しない可能性があります。アプリ版においては、端末の設定からアプリのデータを削除することで、保存された情報を消去することができます。</p>
+
+<h2>9. 広告、アプリ内課金及びユーザー追跡について</h2>
+
+<h3>(1) 広告の表示について</h3>
+<ol class="numbered">
+  <li>本サービスは、運営継続のため、バナー広告、リワード広告（利用者が任意で視聴することにより報酬を得られる広告）、アプリ起動時広告、アフィリエイトリンク等の広告を表示する場合があります。</li>
+  <li>広告配信にあたっては、Google AdSense、Google AdMob その他の広告配信事業者の技術を利用する場合があり、これらの事業者は利用者の興味・関心に応じた広告を表示するためにCookie、広告識別子（IDFA、AAID等）、ブラウザ環境情報等を利用することがあります。</li>
+  <li>広告のパーソナライズを停止したい場合、利用者は以下の方法によりオプトアウトすることができます。
+    <ul>
+      <li>Google広告設定：<a href="https://adssettings.google.com/" class="contact" target="_blank" rel="noopener">https://adssettings.google.com/</a></li>
+      <li>iOS：「設定」→「プライバシーとセキュリティ」→「追跡」より制限</li>
+      <li>Android：「設定」→「Google」→「広告」より制限</li>
+    </ul>
+  </li>
+  <li>本サービスは、街・駅・観光等に関連する商品やサービスのアフィリエイトリンクを掲載する場合があります。利用者がこれらのリンクを経由して商品・サービスを購入した際、当方は提携先から報酬を受け取ることがあります。</li>
+  <li>本サービスは、他のアプリケーション・ウェブサイトをまたいだ利用者の追跡（クロスアプリ／クロスサイトトラッキング）を、広告配信事業者の前項のCookie・広告識別子による範囲を超えて独自に行うことはありません。</li>
+</ol>
+
+<h3>(2) アプリ内課金（有料機能の購入）について</h3>
+<div class="highlight">
+<p><strong>本サービスは、App Store（iOS）及びGoogle Play（Android）の課金システムを通じて有料機能を提供します。決済情報は当方が直接取得・保管することはありません。</strong></p>
+</div>
+<ol class="numbered">
+  <li>本サービスは、有料機能（広告非表示・コレクション補助機能等を含むPro版、スター、季節限定パス、応援チップ等）を提供する場合があります。商品の種類、価格、機能内容は本サービスのアプリ内画面で表示します。</li>
+  <li>有料機能の決済は、利用者がご利用の配信プラットフォーム（iOSの場合はApple Inc.が提供するApp Store課金システム〔In-App Purchase〕、Androidの場合はGoogle LLCが提供するGoogle Play課金システム〔Google Play Billing〕）を通じて行われます。決済情報（クレジットカード番号、銀行口座情報、キャリア決済情報等）は各プラットフォーム事業者が直接取得・処理するものであり、当方は決済情報を直接取得・保管することはありません。</li>
+  <li>購入完了後、当方は購入の正当性を検証するため、各課金システムが発行する購入トークンまたはレシート（個人情報を含みません）を、当該プラットフォーム事業者（Apple Inc.またはGoogle LLC）のサーバーに送信し、または当方のサーバー上で署名を検証し、その結果に基づいて利用者の保有状態（Pro版の有効化、スター個数の付与等）を当方のサーバー（Cloud Firestore）に保存します。</li>
+  <li>領収書・購入履歴は、利用者のApple IDまたはGoogleアカウントを通じて、それぞれApple Inc.またはGoogle LLCが管理します。当方は、有料機能の提供・付与状況の管理に必要な範囲で、購入ID・購入日時・商品ID・購入トークンを保管します。</li>
+  <li>返金・払戻しの申請は、原則として各プラットフォームのポリシーに従い、購入した配信プラットフォーム（App StoreまたはGoogle Playストア）を通じて行ってください。</li>
+</ol>
+
+<h3>(3) 個人情報の売買禁止</h3>
+<ol class="numbered">
+  <li>当方は、特定の個人を識別できる情報を、本サービスの目的外で第三者に売買することはありません。</li>
+</ol>
+
+<h2>10. データの保管期間</h2>
+<ol class="numbered">
+  <li>当方は、利用目的の達成に必要な期間に限り、利用者情報を保管します。</li>
+  <li>主要な情報の保管期間は以下のとおりです。
+    <ul>
+      <li><strong>チェックイン履歴：取得日から5年間。</strong>5年経過後は自動的に削除します。</li>
+      <li>コレクションデータ・お気に入り情報：利用者がアカウントを利用している期間中、継続的に保管します。</li>
+      <li>アクセスログ・操作ログ：原則として取得日から1年間保管した後、削除または匿名化します。ただし不正アクセス検知・障害調査の必要がある場合はこの限りではありません。</li>
+      <li>アカウント情報・登録情報（表示名、都道府県、最寄り駅、性別）：利用者がアカウントを利用している期間中、継続的に保管します。</li>
+      <li>アプリ内課金に関する購入記録（購入ID・購入日時・商品ID・購入トークン）：消費者保護及び会計・税務上の必要から、購入日から7年間保管します。</li>
+    </ul>
+  </li>
+  <li>利用者がアカウントを削除した場合、当該利用者の個人を特定できる情報は、原則として削除手続き完了後30日以内に削除または匿名化します。ただし、法令により保管が義務付けられる情報（前項の購入記録等）、不正利用防止のため必要な情報については、必要な期間保管する場合があります。</li>
+  <li>個人を特定できない形に加工された統計データは、本サービス終了後も保持される場合があります。</li>
+</ol>
+
+<h2>11. 利用者の権利</h2>
+<p>利用者は、自己の個人情報について、以下の方法によりご自身で確認・編集・削除を行うことができます。</p>
+<ol class="numbered">
+  <li><strong>登録情報（表示名、都道府県、最寄り駅、性別）の確認・訂正</strong><br>
+    本サービスのマイページから、利用者ご自身でいつでも確認・編集することができます。</li>
+  <li><strong>アカウントの削除</strong><br>
+    本サービスのマイページ下部「アカウント削除」ボタンから、利用者ご自身でいつでも手続きを行うことができます。アカウントを削除すると、Googleアカウント情報、チェックイン履歴、コレクションデータ等は合理的な期間内に削除または匿名化されます。詳細は次条「アカウント削除及びデータ削除の手順」をご参照ください。</li>
+</ol>
+<p>その他、本ポリシーに関するお問い合わせ等は、本ポリシー末尾の連絡先までご連絡ください。</p>
+
+<h2>12. アカウント削除及びデータ削除の手順</h2>
+<div class="highlight">
+<p><strong>利用者は、本サービスからの退会及びアカウント削除を、いつでも行うことができます。</strong></p>
+</div>
+<ol class="numbered">
+  <li>削除方法：本サービスのマイページ下部「アカウント削除」ボタンから手続きを行ってください。二段階の確認とGoogleアカウントによる再認証を経て、利用者ご自身でいつでも削除できます。</li>
+  <li>削除完了後の復旧はできません。チェックイン履歴、コレクションデータ等は失われます。</li>
+  <li>個人を特定できない形に加工済みの統計データは、削除の対象外となります。</li>
+</ol>
+
+<h2>13. 13歳未満のお子様の保護</h2>
+<ol class="numbered">
+  <li>本サービスは、13歳未満のお子様を主要な対象としていません。</li>
+  <li>13歳未満のお子様が本サービスを利用される場合は、必ず保護者の方の同意・監督のもとでご利用いただくものとします。</li>
+  <li>当方は、13歳未満のお子様の個人情報を保護者の同意なく意図的に収集することはありません。13歳未満のお子様の個人情報を知らずに収集したことが判明した場合、保護者からの申し出により、当該情報を速やかに削除します。</li>
+</ol>
+
+<h2>14. 安全管理措置</h2>
+<p>当方は、利用者情報の漏えい、滅失、毀損の防止、その他の安全管理のために、以下を含む適切な措置を講じています。</p>
+<ol class="numbered">
+  <li>通信の暗号化（HTTPS／TLS）</li>
+  <li>Firebase Security Rulesによるデータアクセス制御</li>
+  <li>App Check（アプリはApp Attest／Play Integrity、ウェブはreCAPTCHA Enterprise）による不正アクセス検知</li>
+  <li>定期的なバックアップ及び災害復旧の仕組み（Point-in-Time Recovery）</li>
+  <li>業務委託先の選定及び監督</li>
+  <li>従事者の管理・教育</li>
+</ol>
+
+<h2>15. プライバシーポリシーの変更</h2>
+<ol class="numbered">
+  <li>当方は、必要に応じて本ポリシーを変更することがあります。</li>
+  <li>重要な変更については、本サービス上で適切な方法により周知します。</li>
+  <li>変更後の本ポリシーは、本サービス上に掲載した時点から効力を生じるものとします。</li>
+</ol>
+
+<h2>16. お問い合わせ</h2>
+<p>本ポリシーに関するお問い合わせ等は、以下までご連絡ください。</p>
+<p>運営：街巡-まちめぐ-製作委員会<br>
+連絡先：<a href="mailto:machimegu2026@gmail.com" class="contact">machimegu2026@gmail.com</a></p>
+
+<div class="footer">
+  <dl class="footer-meta">
+    <dt>制定日</dt>
+    <dd>2026年5月18日</dd>
+    <dt>最終更新日</dt>
+    <dd>2026年12月7日</dd>
+  </dl>
+</div>
+
+<!-- ★index192: 最下部「閉じる」ボタン -->
+<button class="page-close-btn" type="button" onclick="closeOrBack()">閉じる</button>
+
+</div>
+
+<!-- ★index192: 右下「↑トップ」フローティングボタン -->
+<button class="page-scroll-top" type="button" id="page-scroll-top" onclick="scrollToTopPage()" aria-label="一番上へ" title="一番上へ">↑</button>
+
+<script>
+// スクロール量で↑ボタンの表示制御
+(function(){
+  var btn = document.getElementById('page-scroll-top');
+  if (!btn) return;
+  function check() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (y > 300) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  check();
+})();
+
+// ↑トップへスムーズスクロール
+function scrollToTopPage() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 「閉じる」「✕」共通：タブを閉じる→失敗時は履歴を戻る→最終的にトップへ
+function closeOrBack() {
+  try { window.close(); } catch(e) {}
+  setTimeout(function() {
+    if (document.visibilityState === 'visible') {
+      if (history.length > 1) {
+        history.back();
+      } else {
+        location.href = '/';
+      }
+    }
+  }, 150);
+}
+</script>
+
+</body>
+</html>
