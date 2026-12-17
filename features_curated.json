@@ -1,5 +1,5 @@
 {
- "version": "2026-10-25p",
+ "version": "2026-12-17",
  "momiji": {
   "kanto": [
    {
@@ -805,7 +805,8 @@
    {
     "station": "湯の川温泉_北海道",
     "spot": "湯の川温泉",
-    "note": "市電で行ける函館の温泉街"
+    "note": "市電で行ける函館の温泉街",
+    "fame": 1
    },
    {
     "station": "浅虫温泉_青森県",
@@ -822,7 +823,8 @@
     "station": "鳴子温泉_宮城県",
     "spot": "鳴子温泉",
     "note": "こけしの町の湯けむり",
-    "url": "https://www.naruko.gr.jp/"
+    "url": "https://www.naruko.gr.jp/",
+    "fame": 1
    },
    {
     "station": "中山平温泉_宮城県",
@@ -832,7 +834,8 @@
    {
     "station": "飯坂温泉_福島県",
     "spot": "飯坂温泉",
-    "note": "鯖湖湯と温泉街の坂道"
+    "note": "鯖湖湯と温泉街の坂道",
+    "fame": 1
    },
    {
     "station": "湯野上温泉_福島県",
@@ -843,7 +846,8 @@
     "station": "かみのやま温泉_山形県",
     "spot": "かみのやま温泉",
     "note": "城下町の温泉と足湯",
-    "url": "https://kaminoyama-spa.com/"
+    "url": "https://kaminoyama-spa.com/",
+    "fame": 1
    },
    {
     "station": "赤湯_山形県",
@@ -853,7 +857,8 @@
    {
     "station": "天童_山形県",
     "spot": "天童温泉",
-    "note": "将棋の駒の町の温泉"
+    "note": "将棋の駒の町の温泉",
+    "fame": 1
    },
    {
     "station": "湯瀬温泉_秋田県",
@@ -869,6 +874,36 @@
     "station": "瀬見温泉_山形県",
     "spot": "瀬見温泉",
     "note": "義経伝説の古い湯治場"
+   },
+   {
+    "station": "谷地頭_北海道",
+    "spot": "谷地頭温泉",
+    "note": "市電の終点、函館山のふもとの湯"
+   },
+   {
+    "station": "鳴子御殿湯_宮城県",
+    "spot": "東鳴子温泉",
+    "note": "仙台藩の御殿湯の湯治場"
+   },
+   {
+    "station": "湯本_福島県",
+    "spot": "いわき湯本温泉",
+    "note": "古くから三函の御湯と呼ばれた湯"
+   },
+   {
+    "station": "金田一温泉_岩手県",
+    "spot": "金田一温泉",
+    "note": "南部藩の湯治場「侍の湯」"
+   },
+   {
+    "station": "ほっとゆだ_岩手県",
+    "spot": "湯田温泉峡",
+    "note": "駅舎に温泉、湯ぶねに信号機"
+   },
+   {
+    "station": "碇ヶ関_青森県",
+    "spot": "碇ヶ関温泉",
+    "note": "関所の里の温泉郷"
    }
   ],
   "kanto": [
@@ -876,7 +911,8 @@
     "station": "箱根湯本_神奈川県",
     "spot": "箱根湯本温泉",
     "note": "箱根の玄関の温泉街",
-    "url": "https://www.hakonenavi.jp/"
+    "url": "https://www.hakonenavi.jp/",
+    "fame": 1
    },
    {
     "station": "塔ノ沢_神奈川県",
@@ -900,13 +936,15 @@
     "station": "強羅_神奈川県",
     "spot": "強羅温泉",
     "note": "ケーブルカーの町の温泉",
-    "url": "https://www.hakonenavi.jp/"
+    "url": "https://www.hakonenavi.jp/",
+    "fame": 1
    },
    {
     "station": "鬼怒川温泉_栃木県",
     "spot": "鬼怒川温泉",
     "note": "渓谷沿いの大温泉地",
-    "url": "https://www.nikko-kankou.org/"
+    "url": "https://www.nikko-kankou.org/",
+    "fame": 1
    },
    {
     "station": "川治温泉_栃木県",
@@ -917,7 +955,8 @@
    {
     "station": "水上_群馬県",
     "spot": "水上温泉",
-    "note": "谷川岳のふもとの温泉街"
+    "note": "谷川岳のふもとの温泉街",
+    "fame": 1
    },
    {
     "station": "湯檜曽_群馬県",
@@ -930,28 +969,6 @@
     "note": "駅から歩ける川沿いの宿"
    },
    {
-    "station": "西武秩父_埼玉県",
-    "spot": "西武秩父駅前温泉 祭の湯",
-    "note": "駅に直結の温泉"
-   },
-   {
-    "station": "奥多摩_東京都",
-    "spot": "もえぎの湯",
-    "note": "都内の山あいの日帰り湯"
-   },
-   {
-    "station": "高尾山口_東京都",
-    "spot": "京王高尾山温泉 極楽湯",
-    "note": "登山の帰りに駅の隣の湯",
-    "url": "https://www.takaosan-onsen.jp/"
-   },
-   {
-    "station": "平和島_東京都",
-    "spot": "天然温泉 平和島",
-    "note": "都心の天然温泉",
-    "url": "https://www.heiwajima-onsen.jp/"
-   },
-   {
     "station": "養老渓谷_千葉県",
     "spot": "養老渓谷温泉",
     "note": "房総の山あいの黒湯"
@@ -960,6 +977,21 @@
     "station": "犬吠_千葉県",
     "spot": "犬吠埼温泉",
     "note": "灯台と太平洋の温泉"
+   },
+   {
+    "station": "川原湯温泉_群馬県",
+    "spot": "川原湯温泉",
+    "note": "八ッ場あがつま湖を望む湯"
+   },
+   {
+    "station": "磯部_群馬県",
+    "spot": "磯部温泉",
+    "note": "温泉マーク発祥の地"
+   },
+   {
+    "station": "藪塚_群馬県",
+    "spot": "藪塚温泉",
+    "note": "新田義貞の隠し湯と伝わる湯"
    }
   ],
   "chubu": [
@@ -967,13 +999,15 @@
     "station": "熱海_静岡県",
     "spot": "熱海温泉",
     "note": "海と坂の大温泉街",
-    "url": "https://www.ataminews.gr.jp/"
+    "url": "https://www.ataminews.gr.jp/",
+    "fame": 1
    },
    {
     "station": "伊東_静岡県",
     "spot": "伊東温泉",
     "note": "共同湯めぐりと川沿いの宿",
-    "url": "https://itospa.com/"
+    "url": "https://itospa.com/",
+    "fame": 1
    },
    {
     "station": "伊豆熱川_静岡県",
@@ -988,18 +1022,21 @@
    {
     "station": "湯田中_長野県",
     "spot": "湯田中温泉",
-    "note": "駅前の足湯と古い温泉街"
+    "note": "駅前の足湯と古い温泉街",
+    "fame": 1
    },
    {
     "station": "別所温泉_長野県",
     "spot": "別所温泉",
     "note": "信州最古級の温泉と寺",
-    "url": "https://www.bessho-spa.jp/"
+    "url": "https://www.bessho-spa.jp/",
+    "fame": 1
    },
    {
     "station": "上諏訪_長野県",
     "spot": "上諏訪温泉",
-    "note": "諏訪湖畔の温泉と駅の足湯"
+    "note": "諏訪湖畔の温泉と駅の足湯",
+    "fame": 1
    },
    {
     "station": "下諏訪_長野県",
@@ -1009,31 +1046,36 @@
    {
     "station": "戸倉_長野県",
     "spot": "戸倉上山田温泉",
-    "note": "千曲川沿いの温泉街"
+    "note": "千曲川沿いの温泉街",
+    "fame": 1
    },
    {
     "station": "下呂_岐阜県",
     "spot": "下呂温泉",
     "note": "日本三名泉の湯の町",
-    "url": "https://www.gero-spa.com/"
+    "url": "https://www.gero-spa.com/",
+    "fame": 1
    },
    {
     "station": "越後湯沢_新潟県",
     "spot": "越後湯沢温泉",
     "note": "駅なかで利き酒と温泉",
-    "url": "https://www.e-yuzawa.gr.jp/"
+    "url": "https://www.e-yuzawa.gr.jp/",
+    "fame": 1
    },
    {
     "station": "宇奈月温泉_富山県",
     "spot": "宇奈月温泉",
     "note": "トロッコの町の温泉",
-    "url": "https://www.unazuki-onsen.com/"
+    "url": "https://www.unazuki-onsen.com/",
+    "fame": 1
    },
    {
     "station": "和倉温泉_石川県",
     "spot": "和倉温泉",
     "note": "七尾湾に面した海の温泉",
-    "url": "https://www.wakura.or.jp/"
+    "url": "https://www.wakura.or.jp/",
+    "fame": 1
    },
    {
     "station": "あわら湯のまち_福井県",
@@ -1044,12 +1086,43 @@
    {
     "station": "石和温泉_山梨県",
     "spot": "石和温泉",
-    "note": "ぶどうの里の温泉街"
+    "note": "ぶどうの里の温泉街",
+    "fame": 1
    },
    {
     "station": "下部温泉_山梨県",
     "spot": "下部温泉",
     "note": "信玄の隠し湯"
+   },
+   {
+    "station": "網代_静岡県",
+    "spot": "網代温泉",
+    "note": "干物の漁港に並ぶ温泉宿"
+   },
+   {
+    "station": "川根温泉笹間渡_静岡県",
+    "spot": "川根温泉",
+    "note": "露天からSLの鉄橋を望む"
+   },
+   {
+    "station": "接岨峡温泉_静岡県",
+    "spot": "接岨峡温泉",
+    "note": "奥大井の山あいの湯"
+   },
+   {
+    "station": "咲花_新潟県",
+    "spot": "咲花温泉",
+    "note": "阿賀野川ぞいのエメラルドの湯"
+   },
+   {
+    "station": "葭池温泉前_山梨県",
+    "spot": "葭之池温泉",
+    "note": "安政創業の一軒宿"
+   },
+   {
+    "station": "湯の洞温泉口_岐阜県",
+    "spot": "湯の洞温泉",
+    "note": "藤のホームから歩く湯"
    }
   ],
   "kinki": [
@@ -1057,13 +1130,15 @@
     "station": "有馬温泉_兵庫県",
     "spot": "有馬温泉",
     "note": "金泉・銀泉の名湯",
-    "url": "https://www.arima-onsen.com/"
+    "url": "https://www.arima-onsen.com/",
+    "fame": 1
    },
    {
     "station": "城崎温泉_兵庫県",
     "spot": "城崎温泉",
     "note": "外湯めぐりの柳の町",
-    "url": "https://kinosaki-spa.gr.jp/"
+    "url": "https://kinosaki-spa.gr.jp/",
+    "fame": 1
    },
    {
     "station": "宝塚_兵庫県",
@@ -1074,7 +1149,8 @@
     "station": "紀伊勝浦_和歌山県",
     "spot": "南紀勝浦温泉",
     "note": "駅前の足湯と港",
-    "url": "https://nachikan.jp/"
+    "url": "https://nachikan.jp/",
+    "fame": 1
    },
    {
     "station": "おごと温泉_滋賀県",
@@ -1088,28 +1164,34 @@
     "note": "鞍馬の山の露天風呂"
    },
    {
-    "station": "新今宮_大阪府",
-    "spot": "スパワールド",
-    "note": "通天閣の足もとの温泉",
-    "url": "https://www.spaworld.co.jp/"
-   },
-   {
     "station": "鳥羽_三重県",
     "spot": "鳥羽温泉郷",
     "note": "海の幸と湾の温泉",
     "url": "https://www.toba.gr.jp/"
+   },
+   {
+    "station": "浜坂_兵庫県",
+    "spot": "浜坂温泉",
+    "note": "家々に湯が届く温泉郷"
+   },
+   {
+    "station": "湯川_和歌山県",
+    "spot": "湯川温泉",
+    "note": "ゆかし潟のほとりの湯"
    }
   ],
   "chugoku": [
    {
     "station": "玉造温泉_島根県",
     "spot": "玉造温泉",
-    "note": "神の湯と呼ばれた美肌の湯"
+    "note": "神の湯と呼ばれた美肌の湯",
+    "fame": 1
    },
    {
     "station": "温泉津_島根県",
     "spot": "温泉津温泉",
-    "note": "石見銀山の港の外湯"
+    "note": "石見銀山の港の外湯",
+    "fame": 1
    },
    {
     "station": "湯田温泉_山口県",
@@ -1120,12 +1202,28 @@
    {
     "station": "長門湯本_山口県",
     "spot": "長門湯本温泉",
-    "note": "音信川の川床と外湯"
+    "note": "音信川の川床と外湯",
+    "fame": 1
    },
    {
     "station": "鳥取_鳥取県",
     "spot": "鳥取温泉",
     "note": "県庁所在地の街なかの温泉"
+   },
+   {
+    "station": "松江しんじ湖温泉_島根県",
+    "spot": "松江しんじ湖温泉",
+    "note": "駅前の足湯と湖畔の宿"
+   },
+   {
+    "station": "浜村_鳥取県",
+    "spot": "浜村温泉",
+    "note": "貝殻節の町の湯"
+   },
+   {
+    "station": "松崎_鳥取県",
+    "spot": "東郷温泉",
+    "note": "東郷湖のほとりの湯"
    }
   ],
   "shikoku": [
@@ -1133,7 +1231,8 @@
     "station": "道後温泉_愛媛県",
     "spot": "道後温泉",
     "note": "本館のある日本最古級の温泉",
-    "url": "https://dogo.jp/"
+    "url": "https://dogo.jp/",
+    "fame": 1
    },
    {
     "station": "琴電琴平_香川県",
@@ -1146,24 +1245,28 @@
     "station": "由布院_大分県",
     "spot": "由布院温泉",
     "note": "由布岳のふもとの湯の里",
-    "url": "https://yufuin.gr.jp/"
+    "url": "https://yufuin.gr.jp/",
+    "fame": 1
    },
    {
     "station": "別府_大分県",
     "spot": "別府温泉",
-    "note": "駅から歩ける竹瓦温泉"
+    "note": "駅から歩ける竹瓦温泉",
+    "fame": 1
    },
    {
     "station": "武雄温泉_佐賀県",
     "spot": "武雄温泉",
     "note": "朱の楼門と共同湯",
-    "url": "https://www.takeo-kk.net/"
+    "url": "https://www.takeo-kk.net/",
+    "fame": 1
    },
    {
     "station": "指宿_鹿児島県",
     "spot": "指宿温泉",
     "note": "砂むし風呂の温泉",
-    "url": "https://ibusuki.or.jp/"
+    "url": "https://ibusuki.or.jp/",
+    "fame": 1
    },
    {
     "station": "日奈久温泉_熊本県",
@@ -1174,6 +1277,46 @@
     "station": "二日市_福岡県",
     "spot": "二日市温泉",
     "note": "太宰府の隣の古い温泉"
+   },
+   {
+    "station": "人吉温泉_熊本県",
+    "spot": "人吉温泉",
+    "note": "朝から入れる共同浴場の町"
+   },
+   {
+    "station": "亀川_大分県",
+    "spot": "亀川温泉",
+    "note": "別府八湯のひとつ"
+   },
+   {
+    "station": "東別府_大分県",
+    "spot": "浜脇温泉",
+    "note": "別府八湯のひとつ、古い湯の町"
+   },
+   {
+    "station": "京町温泉_宮崎県",
+    "spot": "京町温泉",
+    "note": "えびのの湯の町"
+   },
+   {
+    "station": "日当山_鹿児島県",
+    "spot": "日当山温泉",
+    "note": "西郷どんが通った湯"
+   },
+   {
+    "station": "湯之元_鹿児島県",
+    "spot": "湯之元温泉",
+    "note": "島津の時代から続く湯"
+   },
+   {
+    "station": "島原港_長崎県",
+    "spot": "島原温泉",
+    "note": "城下町の湯けむり"
+   },
+   {
+    "station": "湯浦_熊本県",
+    "spot": "湯浦温泉",
+    "note": "奈良時代に湧いたと伝わる湯"
    }
   ]
  },
@@ -2152,58 +2295,68 @@
     "station": "原宿_東京都",
     "spot": "明治神宮",
     "note": "初詣の参拝者数で全国屈指",
-    "url": "https://www.meijijingu.or.jp/"
+    "url": "https://www.meijijingu.or.jp/",
+    "fame": 1
    },
    {
     "station": "浅草_東京都",
     "spot": "浅草寺",
     "note": "雷門と仲見世の初詣",
-    "url": "https://www.senso-ji.jp/"
+    "url": "https://www.senso-ji.jp/",
+    "fame": 1
    },
    {
     "station": "成田_千葉県",
     "spot": "成田山新勝寺",
     "note": "表参道を歩いて参る不動尊",
-    "url": "https://www.naritasan.or.jp/"
+    "url": "https://www.naritasan.or.jp/",
+    "fame": 1
    },
    {
     "station": "川崎大師_神奈川県",
     "spot": "川崎大師",
     "note": "厄除けの大師さま",
-    "url": "https://www.kawasakidaishi.com/"
+    "url": "https://www.kawasakidaishi.com/",
+    "fame": 1
    },
    {
     "station": "鎌倉_神奈川県",
     "spot": "鶴岡八幡宮",
-    "note": "段葛から大石段へ"
+    "note": "段葛から大石段へ",
+    "fame": 1
    },
    {
     "station": "大宮公園_埼玉県",
     "spot": "武蔵一宮 氷川神社",
     "note": "長い参道の一の宮",
-    "url": "https://www.musashiichinomiya-hikawa.or.jp/"
+    "url": "https://www.musashiichinomiya-hikawa.or.jp/",
+    "fame": 1
    },
    {
     "station": "高幡不動_東京都",
     "spot": "高幡不動尊",
     "note": "五重塔のある関東三大不動",
-    "url": "https://www.takahatafudoson.or.jp/"
+    "url": "https://www.takahatafudoson.or.jp/",
+    "fame": 1
    },
    {
     "station": "大師前_東京都",
     "spot": "西新井大師",
-    "note": "駅前すぐの厄除け大師"
+    "note": "駅前すぐの厄除け大師",
+    "fame": 1
    },
    {
     "station": "柴又_東京都",
     "spot": "柴又帝釈天",
-    "note": "参道の草だんごと初詣"
+    "note": "参道の草だんごと初詣",
+    "fame": 1
    },
    {
     "station": "御茶ノ水_東京都",
     "spot": "神田明神",
     "note": "江戸の総鎮守",
-    "url": "https://www.kandamyoujin.or.jp/"
+    "url": "https://www.kandamyoujin.or.jp/",
+    "fame": 1
    },
    {
     "station": "湯島_東京都",
@@ -2267,7 +2420,8 @@
     "station": "宮山_神奈川県",
     "spot": "寒川神社",
     "note": "八方除けの相模一宮",
-    "url": "https://samukawajinjya.jp/"
+    "url": "https://samukawajinjya.jp/",
+    "fame": 1
    },
    {
     "station": "片瀬江ノ島_神奈川県",
@@ -2289,7 +2443,8 @@
     "station": "鹿島神宮_茨城県",
     "spot": "鹿島神宮",
     "note": "駅から歩ける東国三社",
-    "url": "https://kashimajingu.jp/"
+    "url": "https://kashimajingu.jp/",
+    "fame": 1
    },
    {
     "station": "笠間_茨城県",
@@ -2301,7 +2456,8 @@
     "station": "東武日光_栃木県",
     "spot": "日光東照宮",
     "note": "世界遺産で迎える新年",
-    "url": "https://www.toshogu.jp/"
+    "url": "https://www.toshogu.jp/",
+    "fame": 1
    },
    {
     "station": "東武宇都宮_栃木県",
@@ -2326,25 +2482,29 @@
     "station": "稲荷_京都府",
     "spot": "伏見稲荷大社",
     "note": "千本鳥居の初詣",
-    "url": "https://inari.jp/"
+    "url": "https://inari.jp/",
+    "fame": 1
    },
    {
     "station": "祇園四条_京都府",
     "spot": "八坂神社",
     "note": "おけら詣りと祇園の社",
-    "url": "https://www.yasaka-jinja.or.jp/"
+    "url": "https://www.yasaka-jinja.or.jp/",
+    "fame": 1
    },
    {
     "station": "東山_京都府",
     "spot": "平安神宮",
     "note": "大鳥居と朱の社殿",
-    "url": "https://www.heianjingu.or.jp/"
+    "url": "https://www.heianjingu.or.jp/",
+    "fame": 1
    },
    {
     "station": "北野白梅町_京都府",
     "spot": "北野天満宮",
     "note": "合格祈願の天神さま",
-    "url": "https://kitanotenmangu.or.jp/"
+    "url": "https://kitanotenmangu.or.jp/",
+    "fame": 1
    },
    {
     "station": "出町柳_京都府",
@@ -2362,13 +2522,15 @@
     "station": "住吉大社_大阪府",
     "spot": "住吉大社",
     "note": "太鼓橋の住吉っさん",
-    "url": "https://www.sumiyoshitaisha.net/"
+    "url": "https://www.sumiyoshitaisha.net/",
+    "fame": 1
    },
    {
     "station": "大阪天満宮_大阪府",
     "spot": "大阪天満宮",
     "note": "天満の天神さん",
-    "url": "https://osakatemmangu.or.jp/"
+    "url": "https://osakatemmangu.or.jp/",
+    "fame": 1
    },
    {
     "station": "今宮戎_大阪府",
@@ -2431,7 +2593,8 @@
     "station": "近鉄奈良_奈良県",
     "spot": "春日大社",
     "note": "鹿と灯籠の社",
-    "url": "https://www.kasugataisha.or.jp/"
+    "url": "https://www.kasugataisha.or.jp/",
+    "fame": 1
    },
    {
     "station": "橿原神宮前_奈良県",
@@ -2454,7 +2617,8 @@
     "station": "多賀大社前_滋賀県",
     "spot": "多賀大社",
     "note": "お多賀さん",
-    "url": "https://www.tagataisya.or.jp/"
+    "url": "https://www.tagataisya.or.jp/",
+    "fame": 1
    },
    {
     "station": "坂本比叡山口_滋賀県",
@@ -2472,7 +2636,8 @@
     "station": "伊勢市_三重県",
     "spot": "伊勢神宮 外宮",
     "note": "駅から歩ける豊受大神宮",
-    "url": "https://www.isejingu.or.jp/"
+    "url": "https://www.isejingu.or.jp/",
+    "fame": 1
    },
    {
     "station": "新宮_和歌山県",
@@ -2496,13 +2661,15 @@
     "station": "神宮前_愛知県",
     "spot": "熱田神宮",
     "note": "三種の神器の草薙剣の社",
-    "url": "https://www.atsutajingu.or.jp/"
+    "url": "https://www.atsutajingu.or.jp/",
+    "fame": 1
    },
    {
     "station": "豊川_愛知県",
     "spot": "豊川稲荷",
     "note": "日本三大稲荷の一つ",
-    "url": "https://www.toyokawainari.jp/"
+    "url": "https://www.toyokawainari.jp/",
+    "fame": 1
    },
    {
     "station": "大須観音_愛知県",
@@ -2534,13 +2701,15 @@
     "station": "善光寺下_長野県",
     "spot": "善光寺",
     "note": "一生に一度は善光寺参り",
-    "url": "https://www.zenkoji.jp/"
+    "url": "https://www.zenkoji.jp/",
+    "fame": 1
    },
    {
     "station": "下諏訪_長野県",
     "spot": "諏訪大社下社秋宮",
     "note": "御柱の立つ社",
-    "url": "https://suwataisha.or.jp/"
+    "url": "https://suwataisha.or.jp/",
+    "fame": 1
    },
    {
     "station": "穂高_長野県",
@@ -2551,7 +2720,8 @@
    {
     "station": "弥彦_新潟県",
     "spot": "彌彦神社",
-    "note": "おやひこさま"
+    "note": "おやひこさま",
+    "fame": 1
    },
    {
     "station": "白山_新潟県",
@@ -2573,13 +2743,15 @@
     "station": "富士宮_静岡県",
     "spot": "富士山本宮浅間大社",
     "note": "富士山の総本宮",
-    "url": "http://fuji-hongu.or.jp/"
+    "url": "http://fuji-hongu.or.jp/",
+    "fame": 1
    },
    {
     "station": "三島田町_静岡県",
     "spot": "三嶋大社",
     "note": "伊豆一宮",
-    "url": "https://mishimataisha.or.jp/"
+    "url": "https://mishimataisha.or.jp/",
+    "fame": 1
    },
    {
     "station": "新静岡_静岡県",
@@ -2597,7 +2769,8 @@
    {
     "station": "円山公園_北海道",
     "spot": "北海道神宮",
-    "note": "円山の森の社"
+    "note": "円山の森の社",
+    "fame": 1
    },
    {
     "station": "谷地頭_北海道",
@@ -2613,7 +2786,8 @@
     "station": "本塩釜_宮城県",
     "spot": "鹽竈神社",
     "note": "陸奥一宮",
-    "url": "https://www.shiogamajinja.jp/"
+    "url": "https://www.shiogamajinja.jp/",
+    "fame": 1
    },
    {
     "station": "岩沼_宮城県",
@@ -2624,7 +2798,8 @@
     "station": "平泉_岩手県",
     "spot": "中尊寺",
     "note": "金色堂の寺",
-    "url": "https://www.chusonji.or.jp/"
+    "url": "https://www.chusonji.or.jp/",
+    "fame": 1
    },
    {
     "station": "福島_福島県",
@@ -2642,13 +2817,15 @@
     "station": "出雲大社前_島根県",
     "spot": "出雲大社",
     "note": "縁結びの大社",
-    "url": "https://izumooyashiro.or.jp/"
+    "url": "https://izumooyashiro.or.jp/",
+    "fame": 1
    },
    {
     "station": "宮島口_広島県",
     "spot": "嚴島神社",
     "note": "海に立つ大鳥居",
-    "url": "https://www.itsukushimajinja.jp/"
+    "url": "https://www.itsukushimajinja.jp/",
+    "fame": 1
    },
    {
     "station": "吉備津_岡山県",
@@ -2682,7 +2859,8 @@
     "station": "琴電琴平_香川県",
     "spot": "金刀比羅宮",
     "note": "こんぴらさんの石段",
-    "url": "https://www.konpira.or.jp/"
+    "url": "https://www.konpira.or.jp/",
+    "fame": 1
    },
    {
     "station": "一宮_香川県",
@@ -2705,13 +2883,15 @@
     "station": "太宰府_福岡県",
     "spot": "太宰府天満宮",
     "note": "合格祈願の総本宮",
-    "url": "https://www.dazaifutenmangu.or.jp/"
+    "url": "https://www.dazaifutenmangu.or.jp/",
+    "fame": 1
    },
    {
     "station": "箱崎宮前_福岡県",
     "spot": "筥崎宮",
     "note": "筑前一宮",
-    "url": "https://www.hakozakigu.or.jp/"
+    "url": "https://www.hakozakigu.or.jp/",
+    "fame": 1
    },
    {
     "station": "祇園_福岡県",

@@ -1,5 +1,17 @@
 // ═══════════════════════════════════════════════════════════════
-// 街巡 server.js v67（2026-11-26 JST：都電荒川線の早稲田を別の駅「早稲田（都電）」に／全国8,981駅）
+// 街巡 server.js v68（2026-12-17 JST：温泉の特集を作り直す）
+// v67 → v68（ともき・2026-12-17「温泉ランキングがしょぼい。スーパー銭湯みたいなところ入ってない？せめて写真を」）：
+//   ・温泉の特集は厳選だけにした（curatedOnly）。今までは駅のひとことに「温泉」の字があれば拾っていたので、
+//     温泉地への乗りかえ駅（電鉄富山・米子など）や、街なかの日帰り施設・銭湯まで入っていた。
+//   ・厳選から、スーパー銭湯・日帰り施設（祭の湯・極楽湯・平和島・スパワールド・もえぎの湯）を外し、
+//     駅から歩いて行ける温泉地を足した（features_curated.json の version 2026-12-17）。足した温泉地には写真も付けた。
+//   ・並びは、全国に名の知れた温泉地（fame:1）を先に、そのあとを最寄り駅の街力順（fame）。ページにも明記。
+//   ・★年間チャート（ともき 2026-12-17）：/api/year-top?y=2026 で year_top_2026.json を配る。
+//     12/21 の朝に ともきの year_top.js save で作ったファイルをリポジトリ直下に置く（無いあいだは ok:false）。
+//     中身は駅ごとの回数と人数だけ（人の名前・uid は持たない）。アプリの「2026年 みんなが歩いた駅」が読む。
+//   ・★初詣も同じ（ともき 2026-12-17 レビュー①）：厳選だけ・名の知れた社寺を先に（fame:1）。
+//   ★/api/health の server を v68 に。
+// （以下 v67）街巡 server.js v67（2026-11-26 JST：都電荒川線の早稲田を別の駅「早稲田（都電）」に／全国8,981駅）
 // v66 → v67（ともき・2026-11-26）：東西線の早稲田と都電の早稲田停留場は600mほど離れているので、都電の停留場を
 //   新しい駅「早稲田（都電）_東京都」として足した（同じ名前の駅は（会社名）で見分ける、いままでの決まりどおり）。
 //   東西線の「早稲田」から都電荒川線を外した。画面に出る「全国8,980駅」を「全国8,981駅」に。★/api/health の server を v67 に。
@@ -2426,6 +2438,27 @@ function _smSend(res, body) {
   res.send(`<?xml version="1.0" encoding="UTF-8"?>${body}`);
 }
 // ★v41：アップデート履歴（HPとアプリの両方が読む）
+// ★v68：年間チャート（year_top_YYYY.json）。ファイルを置き換えたら次の読み込みから反映（10分だけ覚える）
+const _yearTop = new Map();
+function yearTopOf(y) {
+  const c = _yearTop.get(y);
+  if (c && Date.now() - c.at < 10 * 60 * 1000) return c.d;
+  let d = null;
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, `year_top_${y}.json`), 'utf8'));
+    if (j && Array.isArray(j.rows) && j.rows.length) {
+      d = { ok: true, year: +j.year || y, by: j.by === 'people' ? 'people' : 'count', until: String(j.until || ''), minPeople: +j.minPeople || 5,
+        rows: j.rows.filter((r) => r && typeof r.key === 'string').map((r) => ({ rank: +r.rank, key: r.key, people: +r.people, count: +r.count })) };
+    }
+  } catch (_) { d = null; }
+  _yearTop.set(y, { at: Date.now(), d });
+  return d;
+}
+app.get('/api/year-top', (req, res) => {
+  const y = Math.min(2100, Math.max(2026, parseInt(String(req.query.y || '2026'), 10) || 2026));
+  res.set('Cache-Control', 'public, max-age=600');
+  res.json(yearTopOf(y) || { ok: false, year: y });
+});
 app.get('/api/updates', (req, res) => {
   res.set('Cache-Control', 'public, max-age=600');
   res.json(visibleUpdates() || { items: [] });
@@ -3251,14 +3284,18 @@ function featurePhoto(st, e, k) {
 
 const FEATURES = {
   momiji:    { t: '紅葉が楽しめる駅', s: '秋', kw: ['紅葉', 'もみじ', 'イチョウ', '銀杏並木'], w: '紅葉・イチョウ', e: '🍁' },
-  onsen:     { t: '温泉がある駅', s: '冬', kw: ['温泉', '湯けむり', '足湯', '共同浴場'], w: '温泉', e: '♨️' },
+  // ★v68：温泉は厳選だけ（curatedOnly）・名の知れた温泉地を先に（fame）
+  onsen:     { t: '温泉がある駅', s: '冬', kw: ['温泉', '湯けむり', '足湯', '共同浴場'], w: '温泉', e: '♨️', curatedOnly: true, fame: true,
+    lead: (where) => `${where}で、駅から歩いて行ける温泉地を選びました。温泉街・共同浴場・古くからの湯を中心にしていて、街なかのスーパー銭湯や日帰り施設は入れていません。歩く時間は目安です。営業時間や入浴料は、出かける前に地元の案内でご確認ください。` },
   sakura:    { t: '桜の名所がある駅', s: '春', kw: ['桜', 'さくら', '花見'], w: '桜', e: '🌸' },
   umi:       { t: '海が近い駅', s: '夏', kw: ['海水浴', 'ビーチ', '砂浜', '海岸'], w: '海', e: '🌊' },
   castle:    { t: 'お城が近い駅', s: '', kw: ['城跡', '城址', '天守', 'お城'], w: 'お城', e: '🏯' },
   shotengai: { t: '商店街が楽しい駅', s: '', kw: ['商店街', 'アーケード', '横丁'], w: '商店街・横丁', e: '🏮' },
   // ★v30：季節の入口を2本追加（駅コメントに書いてある駅だけ＝花火17駅・初詣143駅）
   hanabi:    { t: '花火大会がある駅', s: '夏', kw: ['花火'], w: '花火大会', e: '🎆' },
-  hatsumode: { t: '初詣に行きたい駅', s: '冬', kw: ['初詣', '神宮', '大社', '天満宮', '稲荷', '八幡宮'], w: '初詣の神社・お寺', e: '⛩️' },
+  // ★v68（ともき 2026-12-17 レビュー①）：初詣も厳選だけに。字で拾うと「神宮球場」「〜八幡宮へバスで」「駅名の由来」まで入っていた
+  hatsumode: { t: '初詣に行きたい駅', s: '冬', kw: ['初詣', '神宮', '大社', '天満宮', '稲荷', '八幡宮'], w: '初詣の神社・お寺', e: '⛩️', curatedOnly: true, fame: true,
+    lead: (where) => `${where}で、駅から歩いて行ける初詣の神社・お寺を選びました。三が日はとても混みあいます。参拝の時間や交通規制は、出かける前に各社寺の案内でご確認ください。` },
   // ★v59：登山口まで歩ける駅（厳選だけ・only）
   yama:      { t: '登山口まで歩ける駅', s: '', kw: [], w: '登山口', e: '⛰️', only: true,
     lead: (where) => `${where}で、駅から登山口まで歩いて行ける山を選びました。どれもバスやタクシーを使わず、駅からおおむね徒歩30分以内で登山口に着きます。歩く時間は目安です。登山道の状況は、出かける前に地元の案内でご確認ください。` },
@@ -3289,7 +3326,7 @@ function featureRows(k, region) {
   }
   // ② 駅コメントに出てくる駅（街力の高い順）。★v59：厳選だけの特集（only）は拾わない
   const more = [];
-  for (const st of (F.only ? [] : STATIONS)) {
+  for (const st of ((F.only || F.curatedOnly) ? [] : STATIONS)) {
     if (seen.has(st.id) || !inRegion(st)) continue;
     const t = textOf(st.id); if (!t || !Array.isArray(t.features)) continue;
     const hit = t.features.find((f) => F.kw.some((w) => f.includes(w)));
@@ -3298,7 +3335,10 @@ function featureRows(k, region) {
   more.sort((x, y) => y[1].score - x[1].score);
   // ★v33：選ぶのは厳選優先（地方は最大30）、並べる順番は★最寄り駅の街力の高い順
   // ★v63：厳選だけの特集（登山口・公園）は地方50まで（関東・近畿の公園50選）。ほかは今までどおり30
-  const all = (region ? rows.concat(more).slice(0, F.only ? 50 : 30) : rows.concat(more)).sort((x, y) => y[1].score - x[1].score);
+  // ★v68：fame の特集（温泉）は、名の知れた温泉地（fame:1）を先に、そのあとを街力順
+  const fameOf = (r) => (r[3] && r[3].fame) || 2;
+  const all = (region ? rows.concat(more).slice(0, F.only ? 50 : 30) : rows.concat(more))
+    .sort((x, y) => (F.fame ? fameOf(x) - fameOf(y) : 0) || y[1].score - x[1].score);
   _featCache.set(ck, { rows: all, tv: stationText.version, b: scoresCache.builtAt });
   return all;
 }
@@ -3415,7 +3455,9 @@ function featurePage(req, res, k, region) {
     ? `${esc(where)}の${esc(F.w)}の名所を、駅から歩いて行けるところを中心に選び、最寄り駅といっしょに並べました。${rows.some((r) => r[3] && r[3].best) ? `${BL}は例年の目安です。${k === 'hanabi' ? '日程はその年の公式発表をご確認ください。' : ''}` : ''}`
     : `全国8,981駅の紹介コメントに${esc(F.w)}の話が出てくる駅を、${esc(where)}から選びました。`;
   // ★v33：並び順の断り（名所のおすすめ順ではない）
-  const orderNote = hasCur
+  const orderNote = F.fame
+    ? `<p class="note" style="font-weight:700">※並びは、全国に名の知れた${k === 'onsen' ? '温泉地' : '社寺'}を先に、そのあとを最寄り駅の街力順（お店や施設の充実度）で並べたものです。</p>`
+    : hasCur
     ? `<p class="note" style="font-weight:700">※並びは、厳選${R ? `${rows.length}選` : 'した名所'}を最寄り駅の街力順（お店や施設の充実度）で並べたものです。</p>`
     : '<p class="note" style="font-weight:700">※並びは、駅の街力順（お店や施設の充実度）です。</p>';
   // ★v34：厳選のあるページは「駅から歩ける」の札
@@ -3437,7 +3479,7 @@ function featurePage(req, res, k, region) {
   const yr = jst.getUTCFullYear() + (k === 'hatsumode' && jst.getUTCMonth() >= 9 ? 1 : 0);
   const title = R
     ? (hasCur ? `【${yr}年】駅から歩ける${R.n}の${F.w}${rows.length}選｜最寄り駅${rows.some((r) => r[3] && r[3].best) ? `と${BL}` : 'つき'}｜街巡-まちめぐ-` : `${R.n}の${F.t}${rows.length}選｜街巡-まちめぐ-`)
-    : `${F.t}（全国${rows.length}${F.only ? 'か所' : '駅'}）｜街巡-まちめぐ-`;
+    : `${F.t}（全国${rows.length}${(F.only || F.curatedOnly) ? 'か所' : '駅'}）｜街巡-まちめぐ-`;
   res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
   const itemLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: title.split('｜')[0], itemListElement: rows.slice(0, 30).map(([st, , , e], i) => ({ '@type': 'ListItem', position: i + 1, name: e ? e.spot : `${ekiName(st.name)}`, url: stationUrl(st) })) }).replace(/</g, '\\u003c')}</script>`;
   res.send(pageShell(title, `${where}の${F.t}。${top3}など${rows.length}か所を最寄り駅つきで。`, body, featureUrl(k, region), '', ua, itemLd));
@@ -3920,7 +3962,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v67',
+  server: 'v68',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   updates: (() => {
     const all = UPDATES ? UPDATES.items.length : 0;
