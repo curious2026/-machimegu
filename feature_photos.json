@@ -1,5 +1,5 @@
 {
- "version": "2026-10-26b",
+ "version": "2026-12-17",
  "note": "特集の写真（キー＝駅ID|名所名）。Wikimedia Commons の自由ライセンスの写真だけ。表示時に撮影者・ライセンス・元ページを必ず出す。★キーの頭に「特集名:」を付けたもの（例 momiji:駅ID|名所名）は、その特集だけで使う写真（server.js v50〜）。",
  "photos": {
   "中島公園_北海道|中島公園": {
@@ -9154,6 +9154,78 @@
    "lic": "CC0",
    "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "artist": "Saigen Jiro"
+  },
+  "谷地頭_北海道|谷地頭温泉": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Yachigashira_spa_2011.JPG/500px-Yachigashira_spa_2011.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Yachigashira_spa_2011.JPG",
+   "lic": "Public domain",
+   "licUrl": null,
+   "artist": "Soica2001"
+  },
+  "湯本_福島県|いわき湯本温泉": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Iwakiyumoto_onsen.JPG/500px-Iwakiyumoto_onsen.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Iwakiyumoto_onsen.JPG",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Altomarina"
+  },
+  "ほっとゆだ_岩手県|湯田温泉峡": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/JR_Hottoyuda_sta_001.jpg/500px-JR_Hottoyuda_sta_001.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:JR_Hottoyuda_sta_001.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "東京特許許可局"
+  },
+  "碇ヶ関_青森県|碇ヶ関温泉": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/140914_Ikarigaseki_Onsen_Hirakawa_Aomori_pref_Japan01o.JPG/500px-140914_Ikarigaseki_Onsen_Hirakawa_Aomori_pref_Japan01o.JPG",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:140914_Ikarigaseki_Onsen_Hirakawa_Aomori_pref_Japan01o.JPG",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "川原湯温泉_群馬県|川原湯温泉": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Kawarayu_Onsen_Oyu.jpg/500px-Kawarayu_Onsen_Oyu.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Kawarayu_Onsen_Oyu.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Qurren"
+  },
+  "磯部_群馬県|磯部温泉": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Isobe_spa_and_Usui_river.jpg/500px-Isobe_spa_and_Usui_river.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Isobe_spa_and_Usui_river.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Bakkai"
+  },
+  "藪塚_群馬県|藪塚温泉": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Yabuzuka_Onsen.JPG/500px-Yabuzuka_Onsen.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Yabuzuka_Onsen.JPG",
+   "lic": "Public domain",
+   "licUrl": null,
+   "artist": "Abasaa"
+  },
+  "咲花_新潟県|咲花温泉": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Sakihana_Onsen_and_Agano_River_Isabella_Bird_Sep2021.jpg/500px-Sakihana_Onsen_and_Agano_River_Isabella_Bird_Sep2021.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Sakihana_Onsen_and_Agano_River_Isabella_Bird_Sep2021.jpg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "artist": "Drph17"
   }
  }
 }
