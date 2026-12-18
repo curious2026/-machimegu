@@ -1,5 +1,11 @@
 // ═══════════════════════════════════════════════════════════════
-// 街巡 server.js v68（2026-12-17 JST：温泉の特集を作り直す）
+// 街巡 server.js v69（2026-12-18 JST：温泉の特集に「バスで行く名湯」）
+// v68 → v69（ともき・2026-12-18「湯河原や熱海が入ってないのは駅から遠いから？栃木や群馬に有名な温泉たくさんあるけど」）：
+//   ・歩いて行ける温泉地に、湯河原・渋（湯田中）・嬉野を足した（駅から徒歩20〜30分。名前の横に「駅から徒歩約○分」）。
+//   ・駅から歩くには遠い名湯（草津・伊香保・四万・那須湯本・塩原・奥日光湯元・湯西川・登別・銀山・修善寺・野沢・山代・山中・白浜）は、
+//     厳選の bus（例「駅前からバスで約25分」）を付けて、特集ページの下に「🚌 駅からバスで行く名湯」として別に並べる。
+//     「駅から歩ける○選」の数・トップの3つ・季節の欄には入れない。駅のページの「季節の楽しみ」にはバスの時間を添えて出す。
+// （以下 v68 の説明）
 // v67 → v68（ともき・2026-12-17「温泉ランキングがしょぼい。スーパー銭湯みたいなところ入ってない？せめて写真を」）：
 //   ・温泉の特集は厳選だけにした（curatedOnly）。今までは駅のひとことに「温泉」の字があれば拾っていたので、
 //     温泉地への乗りかえ駅（電鉄富山・米子など）や、街なかの日帰り施設・銭湯まで入っていた。
@@ -2106,7 +2112,7 @@ function renderStationPage(st, ua) {
   const bonusItems = ((d['ボーナス'] || {}).items || []).slice(0, 12);
   // ★v37：季節の楽しみ（特集に入っている名所）
   const seasonFeats = stationFeats(st.id);
-  const featHtml = seasonFeats.length ? `<div class="block"><h2>季節の楽しみ</h2><div class="panel"><ul class="bonus">${seasonFeats.map(({ k, r, e }) => `<li><a href="${featureUrl(k, r)}">${FEATURES[k].e} ${esc(FEATURES[k].t)}</a>：${esc(e.spot)}${e.best ? `<span>${k === 'hanabi' ? '開催' : '見頃'} ${esc(e.best)}</span>` : ''}</li>`).join('')}</ul></div></div>` : '';
+  const featHtml = seasonFeats.length ? `<div class="block"><h2>季節の楽しみ</h2><div class="panel"><ul class="bonus">${seasonFeats.map(({ k, r, e }) => `<li><a href="${featureUrl(k, r)}">${FEATURES[k].e} ${esc(FEATURES[k].t)}</a>：${esc(e.spot)}${e.bus ? `<span>🚌 ${esc(e.bus)}</span>` : ''}${e.best ? `<span>${k === 'hanabi' ? '開催' : '見頃'} ${esc(e.best)}</span>` : ''}</li>`).join('')}</ul></div></div>` : '';
   const bonusHtml = bonusItems.length ? `<div class="block"><h2>近くの名所・施設</h2><div class="panel"><ul class="bonus">${bonusItems.map((b) => `<li>${esc(b.name)}<span>駅から${b.dist}m</span></li>`).join('')}</ul></div></div>` : '';
 
   const rAll = idx.all.m.get(st.id), rPref = idx.pref[st.pref] && idx.pref[st.pref].m.get(st.id);
@@ -3319,6 +3325,7 @@ function featureRows(k, region) {
       const st = STATIONS_BY_ID.get(e.station);
       // ★v59：同じ駅から別の名所（土合→谷川岳・白毛門など）は両方載せる。重なりは「駅＋名所名」で判定
       const sk = `${e.station}|${e.spot}`;
+      if (e.bus) continue; // ★v69：バスで行く名湯は別の欄（featureBusRows）
       if (!st || seenSpot.has(sk) || !inRegion(st)) continue;
       seenSpot.add(sk); seen.add(st.id);
       rows.push([st, scoreOf(st.id) || { score: 0, rank: 'D' }, `${e.spot}：${e.note}`, e]);
@@ -3341,6 +3348,20 @@ function featureRows(k, region) {
     .sort((x, y) => (F.fame ? fameOf(x) - fameOf(y) : 0) || y[1].score - x[1].score);
   _featCache.set(ck, { rows: all, tv: stationText.version, b: scoresCache.builtAt });
   return all;
+}
+// ★v69：駅から歩くには遠いが、駅前からバスで行ける名所（厳選の bus 付き）。名の知れたもの（fame:1）を先に、そのあと街力順
+function featureBusRows(k, region) {
+  const cur = CURATED[k] || {};
+  const rows = [];
+  for (const r of (region ? [region] : REGIONS.map((x) => x.k))) {
+    for (const e of cur[r] || []) {
+      if (!e.bus) continue;
+      const st = STATIONS_BY_ID.get(e.station);
+      if (!st || (region && regionOfPref(st.pref) !== region)) continue;
+      rows.push([st, scoreOf(st.id) || { score: 0, rank: 'D' }, e]);
+    }
+  }
+  return rows.sort((x, y) => ((x[2].fame || 2) - (y[2].fame || 2)) || y[1].score - x[1].score);
 }
 // ★v37：駅ID → その駅が入っている特集（厳選）の一覧
 let _stFeat = null;
@@ -3460,6 +3481,18 @@ function featurePage(req, res, k, region) {
     : hasCur
     ? `<p class="note" style="font-weight:700">※並びは、厳選${R ? `${rows.length}選` : 'した名所'}を最寄り駅の街力順（お店や施設の充実度）で並べたものです。</p>`
     : '<p class="note" style="font-weight:700">※並びは、駅の街力順（お店や施設の充実度）です。</p>';
+  // ★v69：駅から歩くには遠い名湯（バスで行く）。歩ける○選とは別の欄に、番号を付けずに並べる
+  const busRows = featureBusRows(k, region || null);
+  const busHtml = busRows.length ? `<h2 style="margin-top:26px">🚌 駅からバスで行く${esc(F.w)}</h2>
+<p class="note">駅から歩くには遠いけれど、駅前から路線バスで行ける名の知れた${esc(F.w)}です。バスの時間は目安です。本数が少ない路線もあるので、時刻表を確かめてから出かけてください。</p>
+<ul class="list">${busRows.map(([st, s, e]) => {
+    const c = RANK_COLOR[s.rank] || '#888';
+    const nm = e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener nofollow"><b>${esc(e.spot)}</b></a>` : `<b>${esc(e.spot)}</b>`;
+    const ph = featurePhoto(st, e, k);
+    return `<li class="fi${ph ? ' hasph' : ''}"><div class="fh"><span class="no">🚌</span><div class="fn">${nm}<span class="acc">${esc(e.bus)}</span><small><span class="rk" style="background:${c}">${esc(s.rank)}</span>${esc(ekiName(st.name))}・${esc(st.pref)}</small></div></div>
+<p class="fnote">${esc(e.note)}</p>
+<p class="fmeta"><a class="fbtn" href="${stationUrl(st)}">${esc(ekiName(st.name))}（街力 ${s.score}点）</a><a class="fbtn" href="${mapUrl(e.map || e.spot, st.pref)}" target="_blank" rel="noopener nofollow">📍 地図</a></p>${ph}</li>`;
+  }).join('')}</ul>` : '';
   // ★v34：厳選のあるページは「駅から歩ける」の札
   // ★v38：まとまりでしか改行しない（.nb）。札は1行目に単独。
   const nb = (x) => `<span class="nb">${x}</span>`;
@@ -3469,7 +3502,7 @@ function featurePage(req, res, k, region) {
   const body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › <a href="${featureUrl(k)}">${esc(F.t)}</a>${R ? ` › ${esc(R.n)}` : ''}</p>
 <section style="margin-top:14px"><h1 class="fh1">${h1}</h1>${hasCur ? '' : DATA_SRC_HTML}
 <p class="note">${lead}</p>${orderNote}
-<ul class="list">${list || '<li>この地方はまだ準備中です。</li>'}</ul>
+<ul class="list">${list || '<li>この地方はまだ準備中です。</li>'}</ul>${busHtml}
 <h2 style="margin-top:22px">ほかの地方を見る</h2>${tabs}</section>
 <section><h2>ほかの特集</h2><p class="chips">${others}</p></section>
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">行ってみたい駅に、5分立ち止まればカードが1枚（無料）</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
@@ -3962,7 +3995,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v68',
+  server: 'v69',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   updates: (() => {
     const all = UPDATES ? UPDATES.items.length : 0;
