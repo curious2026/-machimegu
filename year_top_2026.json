@@ -1,0 +1,309 @@
+{
+ "year": 2026,
+ "by": "count",
+ "until": "2026-12-20",
+ "minPeople": 5,
+ "makedAt": "2026-12-20T15:14:58.108Z",
+ "rows": [
+  {
+   "key": "新宿_東京都",
+   "people": 27,
+   "count": 128,
+   "rank": 1
+  },
+  {
+   "key": "東京_東京都",
+   "people": 42,
+   "count": 116,
+   "rank": 2
+  },
+  {
+   "key": "上野_東京都",
+   "people": 30,
+   "count": 99,
+   "rank": 3
+  },
+  {
+   "key": "高柳_千葉県",
+   "people": 5,
+   "count": 88,
+   "rank": 4
+  },
+  {
+   "key": "東陽町_東京都",
+   "people": 8,
+   "count": 82,
+   "rank": 5
+  },
+  {
+   "key": "千葉_千葉県",
+   "people": 6,
+   "count": 80,
+   "rank": 6
+  },
+  {
+   "key": "南砂町_東京都",
+   "people": 7,
+   "count": 77,
+   "rank": 7
+  },
+  {
+   "key": "稲荷町_東京都",
+   "people": 8,
+   "count": 73,
+   "rank": 8
+  },
+  {
+   "key": "北千住_東京都",
+   "people": 10,
+   "count": 72,
+   "rank": 9
+  },
+  {
+   "key": "京成千葉_千葉県",
+   "people": 5,
+   "count": 68,
+   "rank": 10
+  },
+  {
+   "key": "大手町_東京都",
+   "people": 21,
+   "count": 67,
+   "rank": 11
+  },
+  {
+   "key": "秋葉原_東京都",
+   "people": 23,
+   "count": 55,
+   "rank": 12
+  },
+  {
+   "key": "日本橋_東京都",
+   "people": 19,
+   "count": 54,
+   "rank": 13
+  },
+  {
+   "key": "町田_東京都",
+   "people": 7,
+   "count": 47,
+   "rank": 14
+  },
+  {
+   "key": "池袋_東京都",
+   "people": 24,
+   "count": 46,
+   "rank": 15
+  },
+  {
+   "key": "横浜_神奈川県",
+   "people": 23,
+   "count": 45,
+   "rank": 16
+  },
+  {
+   "key": "入谷_東京都",
+   "people": 5,
+   "count": 45,
+   "rank": 17
+  },
+  {
+   "key": "柏_千葉県",
+   "people": 11,
+   "count": 44,
+   "rank": 18
+  },
+  {
+   "key": "京成上野_東京都",
+   "people": 19,
+   "count": 43,
+   "rank": 19
+  },
+  {
+   "key": "渋谷_東京都",
+   "people": 24,
+   "count": 42,
+   "rank": 20
+  },
+  {
+   "key": "飯田橋_東京都",
+   "people": 14,
+   "count": 42,
+   "rank": 21
+  },
+  {
+   "key": "浦和_埼玉県",
+   "people": 6,
+   "count": 42,
+   "rank": 22
+  },
+  {
+   "key": "亀戸_東京都",
+   "people": 9,
+   "count": 39,
+   "rank": 23
+  },
+  {
+   "key": "面影橋_東京都",
+   "people": 7,
+   "count": 35,
+   "rank": 24
+  },
+  {
+   "key": "新宿三丁目_東京都",
+   "people": 17,
+   "count": 34,
+   "rank": 25
+  },
+  {
+   "key": "高田馬場_東京都",
+   "people": 9,
+   "count": 34,
+   "rank": 26
+  },
+  {
+   "key": "有楽町_東京都",
+   "people": 21,
+   "count": 33,
+   "rank": 27
+  },
+  {
+   "key": "虎ノ門_東京都",
+   "people": 9,
+   "count": 33,
+   "rank": 28
+  },
+  {
+   "key": "表参道_東京都",
+   "people": 9,
+   "count": 33,
+   "rank": 28
+  },
+  {
+   "key": "銀座_東京都",
+   "people": 18,
+   "count": 32,
+   "rank": 30
+  },
+  {
+   "key": "新鎌ヶ谷_千葉県",
+   "people": 5,
+   "count": 30,
+   "rank": 31
+  },
+  {
+   "key": "京都_京都府",
+   "people": 17,
+   "count": 29,
+   "rank": 32
+  },
+  {
+   "key": "名古屋_愛知県",
+   "people": 15,
+   "count": 29,
+   "rank": 33
+  },
+  {
+   "key": "大宮_埼玉県",
+   "people": 9,
+   "count": 29,
+   "rank": 34
+  },
+  {
+   "key": "二重橋前_東京都",
+   "people": 20,
+   "count": 28,
+   "rank": 35
+  },
+  {
+   "key": "日比谷_東京都",
+   "people": 17,
+   "count": 27,
+   "rank": 36
+  },
+  {
+   "key": "京橋_東京都",
+   "people": 13,
+   "count": 27,
+   "rank": 37
+  },
+  {
+   "key": "代々木_東京都",
+   "people": 8,
+   "count": 27,
+   "rank": 38
+  },
+  {
+   "key": "新線新宿_東京都",
+   "people": 16,
+   "count": 26,
+   "rank": 39
+  },
+  {
+   "key": "豊洲_東京都",
+   "people": 8,
+   "count": 26,
+   "rank": 40
+  },
+  {
+   "key": "新橋_東京都",
+   "people": 17,
+   "count": 25,
+   "rank": 41
+  },
+  {
+   "key": "日暮里_東京都",
+   "people": 14,
+   "count": 25,
+   "rank": 42
+  },
+  {
+   "key": "三越前_東京都",
+   "people": 12,
+   "count": 25,
+   "rank": 43
+  },
+  {
+   "key": "名鉄名古屋_愛知県",
+   "people": 12,
+   "count": 25,
+   "rank": 43
+  },
+  {
+   "key": "松戸_千葉県",
+   "people": 5,
+   "count": 25,
+   "rank": 45
+  },
+  {
+   "key": "南新宿_東京都",
+   "people": 5,
+   "count": 25,
+   "rank": 45
+  },
+  {
+   "key": "銀座一丁目_東京都",
+   "people": 16,
+   "count": 24,
+   "rank": 47
+  },
+  {
+   "key": "新横浜_神奈川県",
+   "people": 15,
+   "count": 24,
+   "rank": 48
+  },
+  {
+   "key": "三田_東京都",
+   "people": 7,
+   "count": 24,
+   "rank": 49
+  },
+  {
+   "key": "錦糸町_東京都",
+   "people": 14,
+   "count": 23,
+   "rank": 50
+  }
+ ]
+}
