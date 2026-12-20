@@ -1,4 +1,9 @@
 // ═══════════════════════════════════════════════════════════════
+// 街巡 server.js v70（2026-12-21 JST：年間チャートの数え始めの言い方 from を配る）
+// v69 → v70（ともき・2026-12-21「1月1日からではなく、リリース日（9月1日）からの表示に」）：
+//   year_top_YYYY.json の from（例「9月1日（リリース日）」）をそのまま /api/year-top で返す。アプリ 4.4.0〜が読む
+// ─────────────────────────────────────────────────
+// （以下 v69 の見出し）
 // 街巡 server.js v69（2026-12-18 JST：温泉の特集に「バスで行く名湯」）
 // v68 → v69（ともき・2026-12-18「湯河原や熱海が入ってないのは駅から遠いから？栃木や群馬に有名な温泉たくさんあるけど」）：
 //   ・歩いて行ける温泉地に、湯河原・渋（湯田中）・嬉野を足した（駅から徒歩20〜30分。名前の横に「駅から徒歩約○分」）。
@@ -2453,7 +2458,7 @@ function yearTopOf(y) {
   try {
     const j = JSON.parse(fs.readFileSync(path.join(__dirname, `year_top_${y}.json`), 'utf8'));
     if (j && Array.isArray(j.rows) && j.rows.length) {
-      d = { ok: true, year: +j.year || y, by: j.by === 'people' ? 'people' : 'count', until: String(j.until || ''), minPeople: +j.minPeople || 5,
+      d = { ok: true, year: +j.year || y, by: j.by === 'people' ? 'people' : 'count', until: String(j.until || ''), from: String(j.from || ''), minPeople: +j.minPeople || 5,
         rows: j.rows.filter((r) => r && typeof r.key === 'string').map((r) => ({ rank: +r.rank, key: r.key, people: +r.people, count: +r.count })) };
     }
   } catch (_) { d = null; }
@@ -3995,7 +4000,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v69',
+  server: 'v70',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   updates: (() => {
     const all = UPDATES ? UPDATES.items.length : 0;
