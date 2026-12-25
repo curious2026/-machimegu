@@ -1,4 +1,14 @@
 // ═══════════════════════════════════════════════════════════════
+// 街巡 server.js v71（2026-12-25 JST：アクセス制限を1人ずつ数える・ページの制限を1分600回に）
+// v70 → v71（Search Console に「他の 4xx」「5xx」が出た件）：
+//   ・制限が Railway の中継ごと＝みんなの合計で数えられていた（req.ip が中継の番号になる）。
+//     合計が1分100回を超えると、Google の巡回も利用者も 429 で締め出されていた。
+//     → 本当の相手の番号（X-Real-IP。Railway が必ず付け直すので、なりすませない）で1人ずつ数える。
+//   ・検索から来る人が見るページ（駅・路線・市区町村・県・特集・ランキングなど）は1分600回まで（pageLimiter）。API は今までどおり。
+//   ・締め出したときの返事をブラウザに覚えさせない（10分間ずっと見られなくなっていた）。
+//   ★/api/health の server を v71 に。
+// ─────────────────────────────────────────────────
+// （以下 v70 の見出し）
 // 街巡 server.js v70（2026-12-21 JST：年間チャートの数え始めの言い方 from を配る）
 // v69 → v70（ともき・2026-12-21「1月1日からではなく、リリース日（9月1日）からの表示に」）：
 //   year_top_YYYY.json の from（例「9月1日（リリース日）」）をそのまま /api/year-top で返す。アプリ 4.4.0〜が読む
@@ -559,11 +569,25 @@ app.use(cors({
 //   一般API: 1分100回まで（通常利用では十分余裕、攻撃時はブロック）
 //   一括取得: 1分30回まで（重い処理なので厳しめ）
 //   管理API: 1分5回まで（rebuild等の重要操作）
+// ★v71：1人ずつ数えるための番号。無いとき（手元で動かすときなど）だけ req.ip
+const clientKey = (req) => String(req.headers['x-real-ip'] || req.ip || 'unknown');
+const tooMany = (req, res, next, o) => { res.set('Cache-Control', 'no-store'); res.status(o.statusCode).json(o.message); };
+const pageLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 600,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: clientKey,
+  handler: tooMany,
+  message: { error: 'リクエストが多すぎます。少し待ってからもう一度お試しください。' }
+});
 const generalLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: clientKey,
+  handler: tooMany,
   message: { error: 'リクエストが多すぎます。少し待ってからもう一度お試しください。' }
 });
 const heavyLimiter = rateLimit({
@@ -571,6 +595,8 @@ const heavyLimiter = rateLimit({
   max: 30,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: clientKey,
+  handler: tooMany,
   message: { error: 'リクエストが多すぎます。少し待ってからもう一度お試しください。' }
 });
 const adminLimiter = rateLimit({
@@ -578,6 +604,8 @@ const adminLimiter = rateLimit({
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: clientKey,
+  handler: tooMany,
   message: { error: '管理APIのレート制限に達しました' }
 });
 // 適用：一般APIは100/分、重いAPIは30/分、管理APIは5/分
@@ -2343,7 +2371,7 @@ ${bars}
 
 function ogUrl(st) { return `${SITE}/og/station/${encodeURIComponent(st.pref)}/${encodeURIComponent(st.name)}.png`; }
 const _ogCache = new Map();
-app.get('/og/station/:pref/:file', generalLimiter, (req, res) => {
+app.get('/og/station/:pref/:file', pageLimiter, (req, res) => {
   try {
     if (!Resvg) return res.status(404).end();
     const name = String(req.params.file || '').replace(/\.png$/, '');
@@ -2371,8 +2399,8 @@ const MOVED_STATIONS = {
   '東多良木_熊本県': '多良木青蓮寺_熊本県',
   '大阪空港_兵庫県': '大阪空港_大阪府',
 };
-app.use('/station', generalLimiter);
-app.use('/app/station', generalLimiter);
+app.use('/station', pageLimiter);
+app.use('/app/station', pageLimiter);
 // ★v58：Android アプリ用の入口。/station/ は App Link でアプリに戻されてしまうため（上の説明）
 function appStationUrl(st) { return `${SITE}/app/station/${encodeURIComponent(st.pref)}/${encodeURIComponent(st.name)}`; }
 function toAppStationLinks(html) {
@@ -2805,7 +2833,7 @@ function storeBadges(ua, h) {
 //     （下見用の og を読ませるため。bot をストアへ飛ばすと、下見がストアの画面になってしまう）。
 //   ・駅ページのユニバーサルリンク（/station/*）とは別の道なので、アプリが入っていてもアプリは開かない。
 const APP_SHARE_BOT = /bot|crawl|spider|facebookexternalhit|line-poker|slack|discord|whatsapp|telegram|skype|embed|preview|bingpreview/i;
-app.get('/app', generalLimiter, (req, res) => {
+app.get('/app', pageLimiter, (req, res) => {
   try {
     const ua = req.get('user-agent') || '';
     res.set('Vary', 'User-Agent');
@@ -3001,7 +3029,7 @@ ${badge ? `<section><h2>制覇バッジ</h2><div class="card">${badge}</div></se
   res.send(pageShell(title, `${h1}。${lead.replace(/<[^>]+>/g, '')}`, body, canonical, '', ua, (noindex ? '<meta name="robots" content="noindex,follow">' : '') + itemListLd(h1, (stations || []).slice(0, 20).map((x) => (Array.isArray(x) ? x[0] : x)))));
 }
 
-app.get('/line/:line', generalLimiter, (req, res) => {
+app.get('/line/:line', pageLimiter, (req, res) => {
   try {
     const l = req.params.line;
     const sts = STATIONS.filter((st) => (st.lines || []).includes(l));
@@ -3019,7 +3047,7 @@ app.get('/line/:line', generalLimiter, (req, res) => {
 });
 
 // ★v47：運営者について（誰が・何のデータで・どう作っているか）
-app.get('/about', generalLimiter, (req, res) => {
+app.get('/about', pageLimiter, (req, res) => {
   try {
     const ua = req.get('user-agent') || '';
     const nSt = STATIONS.length.toLocaleString('ja-JP');
@@ -3042,7 +3070,7 @@ app.get('/about', generalLimiter, (req, res) => {
     res.send(pageShell('運営者について｜街巡-まちめぐ-', `街巡-まちめぐ-の運営者と、全国${nSt}駅の街力・駅情報のデータについて。`, body, `${SITE}/about`, '', ua, ld));
   } catch (e) { console.error('[v47] about失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
-app.get('/area/:pref/:city', generalLimiter, (req, res) => {
+app.get('/area/:pref/:city', pageLimiter, (req, res) => {
   try {
     const { pref, city } = req.params;
     const sts = stationsOfArea(pref, city);
@@ -3087,7 +3115,7 @@ function rankingRows(kind) {
 }
 function rankingUrl(kind) { return `${SITE}/ranking/${kind}`; }
 
-app.get('/ranking', generalLimiter, (req, res) => {
+app.get('/ranking', pageLimiter, (req, res) => {
   try {
     const ua = req.get('user-agent') || '';
     const body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › ランキング</p>
@@ -3102,7 +3130,7 @@ app.get('/ranking', generalLimiter, (req, res) => {
   } catch (e) { console.error('[v18] ランキング一覧失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
 
-app.get('/ranking/:kind', generalLimiter, (req, res) => {
+app.get('/ranking/:kind', pageLimiter, (req, res) => {
   try {
     const R = RANKINGS[req.params.kind];
     if (!R) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', '<p>見つかりませんでした。<a href="/ranking">ランキング一覧へ</a></p>'));
@@ -3141,7 +3169,7 @@ b.disabled=true;m.textContent='現在地を確認しています…';
 navigator.geolocation.getCurrentPosition(function(p){location.href='/near?lat='+p.coords.latitude.toFixed(3)+'&lng='+p.coords.longitude.toFixed(3);},
 function(){b.disabled=false;m.textContent='位置情報を使えませんでした。ブラウザの設定で許可するか、駅名で探してください。';},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});});})();</script>`;
 
-app.get('/near', generalLimiter, (req, res) => {
+app.get('/near', pageLimiter, (req, res) => {
   try {
     const lat = Number(req.query.lat), lng = Number(req.query.lng);
     const ua = req.get('user-agent') || '';
@@ -3177,7 +3205,7 @@ ${rows ? `<ul class="list">${rows}</ul>` : '<p class="note">近くに駅が見�
 //   要約・街力TOP30・市区町村・路線・（全駅の一覧は /search?pref=）
 // ═══════════════════════════════════════════════════════════════
 function prefUrl(p) { return `${SITE}/pref/${encodeURIComponent(p)}`; }
-app.get('/pref/:pref', generalLimiter, (req, res) => {
+app.get('/pref/:pref', pageLimiter, (req, res) => {
   try {
     const p = req.params.pref;
     if (!PREFS.includes(p)) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', '<p>見つかりませんでした。<a href="/">トップへ</a></p>'));
@@ -3522,10 +3550,10 @@ function featurePage(req, res, k, region) {
   const itemLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: title.split('｜')[0], itemListElement: rows.slice(0, 30).map(([st, , , e], i) => ({ '@type': 'ListItem', position: i + 1, name: e ? e.spot : `${ekiName(st.name)}`, url: stationUrl(st) })) }).replace(/</g, '\\u003c')}</script>`;
   res.send(pageShell(title, `${where}の${F.t}。${top3}など${rows.length}か所を最寄り駅つきで。`, body, featureUrl(k, region), '', ua, itemLd));
 }
-app.get('/feature/:k', generalLimiter, (req, res) => {
+app.get('/feature/:k', pageLimiter, (req, res) => {
   try { featurePage(req, res, req.params.k, null); } catch (e) { console.error('[v32] 特集失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
-app.get('/feature/:k/:region', generalLimiter, (req, res) => {
+app.get('/feature/:k/:region', pageLimiter, (req, res) => {
   try { featurePage(req, res, req.params.k, req.params.region); } catch (e) { console.error('[v32] 地方別特集失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
 
@@ -3554,7 +3582,7 @@ function prefOfQuery(q) {
 // 駅名・路線名・市区町村の検索／県の一覧
 //   1) 駅名ぴったり1駅 → 駅ページ  2) 路線名ぴったり → 路線ランキング  3) 県名 → 県のページ
 //   4) 市区町村名ぴったり（1県だけ）→ 市区町村ページ  5) それ以外は候補を一覧
-app.get('/search', generalLimiter, (req, res) => {
+app.get('/search', pageLimiter, (req, res) => {
   try {
     const q = String(req.query.q || '').trim().replace(/\s+/g, '').replace(/駅$/, '').slice(0, 30);
     const pref = String(req.query.pref || '').trim();
@@ -4000,7 +4028,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v70',
+  server: 'v71',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   updates: (() => {
     const all = UPDATES ? UPDATES.items.length : 0;
