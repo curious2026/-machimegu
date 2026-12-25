@@ -1,4 +1,18 @@
 // ═══════════════════════════════════════════════════════════════
+// 街巡 server.js v72（2026-12-25 JST：駅ページは文章を先に・題名にその街のひとこと・路線と市区町村の紹介文・地方の自動切り替え・パンくず・更新日）
+// v71 → v72（ともき・2026-12-25 HPの提案から採用）：
+//   ・駅ページ：「この街のこと」（文章）を、街力の内訳（数字）より前へ。
+//   ・駅ページの題名：「街力○点・○ランク」をやめて、その駅だけのひとことに（点数は説明文の後ろに残る）。
+//     全国に同じ名前の駅がある駅は、県を読みの横に置く。
+//   ・路線・市区町村ページ：station_guides.json の紹介文を、順位表より前に出す（無いページは今までどおり）。
+//   ・地方の自動切り替え：Cloudflare を通っていないので位置ヘッダーが届かず、初めての人は全員「関東」だった。
+//     → 見た駅・市区町村・県のページの地方をブラウザに覚えて（mm_region_auto）、トップなどで使う。自分で選んだタブが優先。
+//   ・パンくず（見出しの上の「トップ › 東京都 › 江東区」）を、駅ページ以外でも Google に構造化データで伝える。
+//   ・サイトマップの更新日：全ページ同じ日だったのを、中身が変わったページだけ新しい日にする（CACHE_DIR/page_dates.json に控える）。
+//   ・県ページの見出し「街力TOP30」→ 実際に出している数に。
+//   ★/api/health の server を v72 に。guides（紹介文のある路線・市区町村の数と版）を足した。
+// ─────────────────────────────────────────────────
+// （以下 v71 の見出し）
 // 街巡 server.js v71（2026-12-25 JST：アクセス制限を1人ずつ数える・ページの制限を1分600回に）
 // v70 → v71（Search Console に「他の 4xx」「5xx」が出た件）：
 //   ・制限が Railway の中継ごと＝みんなの合計で数えられていた（req.ip が中継の番号になる）。
@@ -1729,6 +1743,14 @@ function loadStationAbout() {
 }
 loadStationAbout();
 const aboutOf = (id) => stationAbout.map[id] || '';
+// ★v72：路線・市区町村の紹介文（station_guides.json）。line は路線名、area は「市区町村_県」
+const guides = { line: {}, area: {}, version: '' };
+try {
+  const d = JSON.parse(fs.readFileSync(path.join(__dirname, 'station_guides.json'), 'utf8'));
+  for (const k of ['line', 'area']) for (const [n, v] of Object.entries(d[k] || {})) if (typeof v === 'string' && v.trim() && v.length <= 600) guides[k][n] = v.trim();
+  guides.version = String(d.version || '');
+  console.log(`[v72] 路線・市区町村の紹介文: 路線${Object.keys(guides.line).length}／市区町村${Object.keys(guides.area).length}（${guides.version}）`);
+} catch (e) { console.warn('[v72] station_guides.json を使えない（紹介文なしで動く）:', e.message); }
 // 紹介文の頭を、文の切れ目（。）で max 字以内に切る。最初の1文が長ければ、その1文だけを返す。
 function aboutLead(text, max) {
   const parts = String(text || '').split('。').map((x) => x.trim()).filter(Boolean);
@@ -2183,7 +2205,9 @@ function renderStationPage(st, ua) {
   const topBtns = storeBadges(ua, 30);
 
   // ★v54：題名に読み（「○○ 読み方」の検索に、題名そのものが答える）
-  const title = `${ekiName(st.name)}（${yomi ? `${yomi}・` : ''}${st.pref}）はどんな街？ 街力${score}点・${rank}ランク｜街巡-まちめぐ-`;
+  // ★v72：点数より、その街だけのひとことを題名に。同じ名前の駅がほかにもあるときは県を前に出す
+  const _paren = [yomi, same.length ? st.pref : ''].filter(Boolean).join('・');
+  const title = `${ekiName(st.name)}${_paren ? `（${_paren}）` : ''}はどんな街？ ${first || `街力${score}点・${rank}ランク`}｜${same.length ? '' : `${st.pref}・`}街巡-まちめぐ-`;
   // ★v30：検索結果の2行は「その駅だけの一言」から（「街力」は初めての人には通じない）
   const foodN = (d['飲食'] || {}).count || 0;
   // ★v51：紹介文がある駅は、説明文の頭に紹介文の最初の1〜2文を使う（「どんな街」に言葉で答える）。
@@ -2238,7 +2262,7 @@ function renderStationPage(st, ua) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="${stationUrl(st)}">
 ${Resvg ? `<meta property="og:image" content="${ogUrl(st)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogUrl(st)}">` : '<meta name="twitter:card" content="summary">'}
 <meta property="og:site_name" content="街巡-まちめぐ-">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>${gaHead()}
+<script type="application/ld+json">${JSON.stringify(ld)}</script>${regionMemo(regionOfPref(st.pref))}${gaHead()}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: '街巡-まちめぐ-', item: `${SITE}/` },
   { '@type': 'ListItem', position: 2, name: st.pref, item: prefUrl(st.pref) },
@@ -2296,8 +2320,8 @@ ${FLOAT_CSS}
 <div class="block panel" style="margin-top:12px"><h1 class="q">${esc(ekiName(st.name))}${yomi ? `<span style="font-size:.62em;font-weight:600;opacity:.75">（${esc(yomi)}）</span>` : ''}はどんな街？</h1>
 <div class="score"><span class="num">${score}</span><span class="pt">点</span><span class="rank">${esc(rank)}</span></div>
 ${first ? `<p class="leadq">${esc(first)}</p>` : ''}</div>
-<div class="block"><h2>街力の内訳</h2><div class="panel">${bars}</div>${DATA_SRC_HTML}</div>
 ${(about || rest.length) ? `<div class="block"><h2>この街のこと</h2><div class="panel">${about ? `<p class="about${rest.length ? ' wf' : ''}">${esc(about)}</p>` : ''}${rest.length ? `<ul class="feats">${rest.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div></div>` : ''}
+<div class="block"><h2>街力の内訳</h2><div class="panel">${bars}</div>${DATA_SRC_HTML}</div>
 <div class="block"><h2>順位</h2><div class="panel"><ul class="rks">
 <li>全国<b>${idx.all.n.toLocaleString()}駅中 ${rAll ? rAll.toLocaleString() : '-'}位</b></li>
 <li><a href="${prefUrl(st.pref)}">${esc(st.pref)}</a><b>${idx.pref[st.pref] ? idx.pref[st.pref].n : '-'}駅中 ${rPref || '-'}位</b></li>
@@ -2502,33 +2526,58 @@ app.get('/api/updates', (req, res) => {
   res.set('Cache-Control', 'public, max-age=600');
   res.json(visibleUpdates() || { items: [] });
 });
+// ★v72：ページごとの更新日。中身の指紋（sha1）を控えておき、変わったページだけ今日の日付にする。
+//   PAGE_VER … ページの作りを変えたら数字を上げる（その種類のページは全部、新しい日になる）
+const PAGE_DATES_FILE = path.join(CACHE_DIR, 'page_dates.json');
+const PAGE_VER = { station: 2, line: 1, area: 1, pref: 1, ranking: 1, feature: 1, page: 1 };
+let _pd = null, _pdKey = '';
+const _sha = (v) => require('crypto').createHash('sha1').update(JSON.stringify(v)).digest('base64').slice(0, 12);
+function _areasForMap() {
+  return [...new Set(STATIONS.map((st) => { const c = (textOf(st.id) || {}).location; return c ? `${st.pref}\t${c}` : ''; }).filter(Boolean))]
+    .map((k) => k.split('\t')).filter(([p, c]) => stationsOfArea(p, c).length >= 2);
+}
+function pageDates() {
+  const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const key = [scoresCache.builtAt, stationText.version, stationAbout.version, guides.version, (visibleUpdates() || { items: [] }).items.length, today].join('|');
+  if (_pd && _pdKey === key) return _pd;
+  let old = {}; let first = false;
+  try { old = JSON.parse(fs.readFileSync(PAGE_DATES_FILE, 'utf8')); } catch (_) { first = true; }
+  const base = siteLastmod(); const out = {};
+  // fresh … はじめて控えるとき、今回の版で中身が変わったページだけ今日にする
+  const put = (url, kind, v, fresh) => { const h = _sha([PAGE_VER[kind], v]); const o = old[url]; out[url] = o && o[0] === h ? o : [h, first && !fresh ? base : today]; };
+  const row = (st) => { const c = scoreOf(st.id) || {}; return [st.name, c.score, c.rank, ((textOf(st.id) || {}).features || [])[0]]; };
+  STATIONS.forEach((st) => put(stationUrl(st), 'station', [(scoreOf(st.id) || {}).score, textOf(st.id), aboutOf(st.id), st.lines], true));
+  const byLine = {}; STATIONS.forEach((st) => (st.lines || []).forEach((l) => { (byLine[l] = byLine[l] || []).push(st); }));
+  Object.entries(byLine).forEach(([l, a]) => put(lineUrl(l), 'line', [guides.line[l], a.map(row)], !!guides.line[l]));
+  _areasForMap().forEach(([p, c]) => { const g = guides.area[`${c}_${p}`]; put(areaUrl(p, c), 'area', [g, stationsOfArea(p, c).map(row)], !!g); });
+  PREFS.forEach((p) => put(prefUrl(p), 'pref', STATIONS.filter((st) => st.pref === p).map(row)));
+  Object.keys(RANKINGS).forEach((k) => put(rankingUrl(k), 'ranking', rankingRows(k).slice(0, 100).map((x) => [x[0].id, x[1]])));
+  Object.keys(FEATURES).forEach((k) => [null, ...REGIONS.map((r) => r.k)].forEach((r) => { const rows = featureRows(k, r); if (rows.length) put(featureUrl(k, r), 'feature', rows.map((x) => [x[0].id, x[2], x[3]])); }));
+  put(`${SITE}/`, 'page', (visibleUpdates() || { items: [] }).items.map((x) => x.v || x.version || x.d)); put(`${SITE}/ranking`, 'page', 'ranking'); put(`${SITE}/about`, 'page', 'about');
+  try { fs.writeFileSync(PAGE_DATES_FILE + '.tmp', JSON.stringify(out)); fs.renameSync(PAGE_DATES_FILE + '.tmp', PAGE_DATES_FILE); } catch (e) { console.warn('[v72] 更新日を控えられない:', e.message); }
+  _pd = out; _pdKey = key;
+  return out;
+}
+const _smCore = (pd) => Object.keys(pd).filter((u) => !u.startsWith(`${SITE}/station/`));
+const _smPref = (p) => STATIONS.filter((st) => st.pref === p).map((st) => stationUrl(st));
+const _smBody = (pd, us) => `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${us.map((u) => _smUrl(u, (pd[u] || [])[1])).join('')}</urlset>`;
+const _smMax = (pd, us) => us.map((u) => (pd[u] || [])[1] || '').sort().pop();
 app.get('/sitemap.xml', (req, res) => {
   try {
-    const lm = siteLastmod();
-    const items = [`${SITE}/sitemap-core.xml`, ...PREFS.map((p, i) => `${SITE}/sitemap-pref-${i + 1}.xml`)];
-    _smSend(res, `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${items.map((u) => `<sitemap><loc>${u}</loc><lastmod>${lm}</lastmod></sitemap>`).join('')}</sitemapindex>`);
-  } catch (e) { res.status(500).end(); }
+    const pd = pageDates();
+    const items = [[`${SITE}/sitemap-core.xml`, _smMax(pd, _smCore(pd))], ...PREFS.map((p, i) => [`${SITE}/sitemap-pref-${i + 1}.xml`, _smMax(pd, _smPref(p))])];
+    _smSend(res, `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${items.map(([u, lm]) => `<sitemap><loc>${u}</loc><lastmod>${lm}</lastmod></sitemap>`).join('')}</sitemapindex>`);
+  } catch (e) { console.error('[v72] サイトマップ失敗:', e.message); res.status(500).end(); }
 });
 app.get('/sitemap-core.xml', (req, res) => {
-  try {
-    const lm = siteLastmod();
-    const urls = _smUrl(`${SITE}/`, lm) + _smUrl(`${SITE}/ranking`, lm) + _smUrl(`${SITE}/about`, lm)
-      + Object.keys(FEATURES).map((k) => _smUrl(featureUrl(k), lm) + REGIONS.filter((r) => featureRows(k, r.k).length > 0).map((r) => _smUrl(featureUrl(k, r.k), lm)).join('')).join('')
-      + Object.keys(RANKINGS).map((k) => _smUrl(rankingUrl(k), lm)).join('')
-      + PREFS.map((p) => _smUrl(prefUrl(p), lm)).join('')
-      + [...new Set(STATIONS.flatMap((st) => st.lines || []))].map((l) => _smUrl(lineUrl(l), lm)).join('')
-      + [...new Set(STATIONS.map((st) => { const c = (textOf(st.id) || {}).location; return c ? `${st.pref}\t${c}` : ''; }).filter(Boolean))].filter((k) => { const [p, c] = k.split('\t'); return stationsOfArea(p, c).length >= 2; }).map((k) => { const [p, c] = k.split('\t'); return _smUrl(areaUrl(p, c), lm); }).join('');
-    _smSend(res, `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
-  } catch (e) { res.status(500).end(); }
+  try { const pd = pageDates(); _smSend(res, _smBody(pd, _smCore(pd))); } catch (e) { console.error('[v72] サイトマップ失敗:', e.message); res.status(500).end(); }
 });
 app.get('/sitemap-pref-:n.xml', (req, res) => {
   try {
     const p = PREFS[Number(req.params.n) - 1];
     if (!p) return res.status(404).end();
-    const lm = siteLastmod();
-    const urls = STATIONS.filter((st) => st.pref === p).map((st) => _smUrl(stationUrl(st), lm)).join('');
-    _smSend(res, `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
-  } catch (e) { res.status(500).end(); }
+    const pd = pageDates(); _smSend(res, _smBody(pd, _smPref(p)));
+  } catch (e) { console.error('[v72] サイトマップ失敗:', e.message); res.status(500).end(); }
 });
 // ★v30：街並みの絵（1日覚えさせる。絵を変えたらファイル名に版を付けて出し直す）
 app.get('/img/scene.svg', (req, res) => { res.set('Content-Type', 'image/svg+xml'); res.set('Cache-Control', 'public, max-age=86400'); res.send(_svgFile(SKYLINE_RAW)); });
@@ -2541,6 +2590,21 @@ app.get('/img/scene-evening.svg', (req, res) => { res.set('Content-Type', 'image
 const PREFS = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
 
 const NB_CSS = `.nb{list-style:none;margin:0;padding:0}.nb li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}.nb li:last-child{border-bottom:0}.nb-line{display:inline-block;font-size:12px;margin-bottom:4px}.nb-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.nb-row small{color:var(--sub,#9ab)}.nb-arrow{opacity:.6}.nb-none{opacity:.5}.nb-me{padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.08)}`;
+// ★v72：画面のパンくず（class="crumbs"）を読んで、同じものを構造化データにする
+//   県が2つ以上並ぶ段（路線ページ）は1つに決められないので飛ばす。
+function crumbsLd(body, canonical) {
+  const m = /<p class="crumbs"[^>]*>([\s\S]*?)<\/p>/.exec(String(body || ''));
+  if (!m || !canonical) return '';
+  const plain = (x) => x.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').trim();
+  const segs = m[1].split(' › '); const items = [];
+  segs.forEach((g, i) => {
+    const as = [...g.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    if (i === segs.length - 1) items.push([plain(g), canonical]);
+    else if (as.length === 1) items.push([plain(as[0][2]), as[0][1].startsWith('/') ? SITE + as[0][1] : as[0][1]]);
+  });
+  if (items.length < 2 || items.some(([n]) => !n)) return '';
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }).replace(/</g, '\\u003c')}</script>`;
+}
 function pageShell(title, desc, body, canonical, hero, ua, extraHead, opts) {
   // ★v27：opts.noFooterSns … 本文に X・インスタのボタンがあるページ（トップ）はフッターに出さない
   const o = opts || {};
@@ -2551,7 +2615,7 @@ function pageShell(title, desc, body, canonical, hero, ua, extraHead, opts) {
 ${canonical ? `<link rel="canonical" href="${canonical}">` : ''}
 <link rel="icon" type="image/png" href="/logo192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${String(extraHead || '').includes('twitter:card') ? '' : '<meta name="twitter:card" content="summary">'}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/logo512.png"><meta property="og:type" content="website"><meta property="og:site_name" content="街巡-まちめぐ-">
-${extraHead || ''}${gaHead()}
+${extraHead || ''}${crumbsLd(body, canonical)}${gaHead()}
 ${FONT_LINKS}
 <style>${NB_CSS}${SITE_CSS}
 main>section{margin:30px 0}
@@ -3000,7 +3064,7 @@ ${updatesBlock()}
 // ★v17：路線ページ /line/路線名 ・ 市区町村ページ /area/県/市区町村
 //   駅ページ同士をつなぐハブ。「東西線 駅 一覧」「江東区 駅 ランキング」の検索の受け皿。
 // ═══════════════════════════════════════════════════════════════
-function listPage(req, res, { title, h1, lead, stations, canonical, crumbs, badge, noindex }) {
+function listPage(req, res, { title, h1, lead, stations, canonical, crumbs, badge, noindex, guide, guideTitle, region }) {
   const rows = stations.map((st) => [st, scoreOf(st.id) || { score: 0, rank: 'D', details: {} }])
     .sort((a, b) => b[1].score - a[1].score);
   const n = rows.length;
@@ -3015,7 +3079,7 @@ function listPage(req, res, { title, h1, lead, stations, canonical, crumbs, badg
   }).join('');
   const ua = req.get('user-agent') || '';
   const body = `<p class="crumbs">${crumbs}</p>
-<section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px;line-height:1.35">${esc(h1)}</h1><p class="note">${lead}</p>${DATA_SRC_HTML}
+<section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px;line-height:1.35">${esc(h1)}</h1>${guide ? `<h2 style="margin-top:18px">${esc(guideTitle)}</h2><div class="card" style="font-size:15.5px;line-height:1.95">${esc(guide)}</div>` : ''}<p class="note"${guide ? ' style="margin-top:18px"' : ''}>${lead}</p>${DATA_SRC_HTML}
 <ul class="list"><li>駅の数<b style="float:right">${n}駅</b></li>
 <li>街力の平均<b style="float:right">${avg}点</b></li>
 <li>ランク別<b style="float:right">S ${cnt.S}／A ${cnt.A}／B ${cnt.B}／C ${cnt.C}／D ${cnt.D}</b></li>
@@ -3026,7 +3090,7 @@ ${food ? `<li>飲食店がいちばん多い駅<b style="float:right">${esc(food
 ${badge ? `<section><h2>制覇バッジ</h2><div class="card">${badge}</div></section>` : ''}
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">駅から500m以内で5分立ち止まると、その街のカードが1枚（無料）</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
   res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
-  res.send(pageShell(title, `${h1}。${lead.replace(/<[^>]+>/g, '')}`, body, canonical, '', ua, (noindex ? '<meta name="robots" content="noindex,follow">' : '') + itemListLd(h1, (stations || []).slice(0, 20).map((x) => (Array.isArray(x) ? x[0] : x)))));
+  res.send(pageShell(title, guide ? `${aboutLead(guide, 80)}${h1}（全${n}駅）。` : `${h1}。${lead.replace(/<[^>]+>/g, '')}`, body, canonical, '', ua, regionMemo(region) + (noindex ? '<meta name="robots" content="noindex,follow">' : '') + itemListLd(h1, (stations || []).slice(0, 20).map((x) => (Array.isArray(x) ? x[0] : x)))));
 }
 
 app.get('/line/:line', pageLimiter, (req, res) => {
@@ -3039,7 +3103,7 @@ app.get('/line/:line', pageLimiter, (req, res) => {
       title: `${l}の栄えている駅・便利な駅ランキング｜街力順・全${sts.length}駅｜街巡-まちめぐ-`,
       h1: `${l}の駅 街力ランキング`,
       lead: `${esc(l)}の全${sts.length}駅を、駅から500m以内のお店や施設から計算した「街力」（1,000点満点）で並べました。`,
-      stations: sts, canonical: lineUrl(l),
+      stations: sts, canonical: lineUrl(l), guide: guides.line[l], guideTitle: `${l}はどんな路線？`,
       crumbs: `<a href="/">街巡-まちめぐ-</a> › ${prefs.map((p) => `<a href="${prefUrl(p)}">${esc(p)}</a>`).join('・')} › ${esc(l)}`,
       badge: `アプリで${esc(l)}の${sts.length}駅にチェックインすると「${esc(l)}の路線制覇」バッジ（3割で銅・6割で銀・全駅で金）。`,
     });
@@ -3079,7 +3143,7 @@ app.get('/area/:pref/:city', pageLimiter, (req, res) => {
       title: `${city}（${pref}）の栄えている駅・便利な駅ランキング｜街力順・全${sts.length}駅｜街巡-まちめぐ-`,
       h1: `${city}の駅 街力ランキング`,
       lead: `${esc(pref)}${esc(city)}にある全${sts.length}駅を、駅から500m以内のお店や施設から計算した「街力」（1,000点満点）で並べました。`,
-      stations: sts, canonical: areaUrl(pref, city),
+      stations: sts, canonical: areaUrl(pref, city), guide: guides.area[`${city}_${pref}`], guideTitle: `${city}はどんな街？`, region: regionOfPref(pref),
       noindex: sts.length < 2, // ★v47：駅が1つだけの市区町村は、駅ページとほぼ同じ中身なので検索に出さない
       crumbs: `<a href="/">街巡-まちめぐ-</a> › <a href="${prefUrl(pref)}">${esc(pref)}</a> › ${esc(city)}`,
       badge: sts.length >= 5 ? `アプリで${esc(city)}の${sts.length}駅にチェックインすると「${esc(city)}のエリア制覇」バッジ（3割で銅・6割で銀・全駅で金）。` : '',
@@ -3233,12 +3297,12 @@ app.get('/pref/:pref', pageLimiter, (req, res) => {
 ${rows[0] ? `<li>いちばん街力が高い駅<b style="float:right">${esc(rows[0][0].name)}（${rows[0][1].score}点）</b></li>` : ''}
 ${oldest ? `<li>いちばん古い駅<b style="float:right">${esc(oldest[0].name)}（${oldest[1]}年開業）</b></li>` : ''}
 </ul></section>
-<section><h2>街力TOP30</h2><ul class="list">${top}</ul><p class="chips" style="margin-top:12px"><a href="/search?pref=${encodeURIComponent(p)}">${esc(p)}の全${n}駅を見る</a></p></section>
+<section><h2>街力TOP${Math.min(100, n)}</h2><ul class="list">${top}</ul><p class="chips" style="margin-top:12px"><a href="/search?pref=${encodeURIComponent(p)}">${esc(p)}の全${n}駅を見る</a></p></section>
 <section><h2>市区町村から探す</h2><p class="chips">${cityChips}</p></section>
 <section><h2>路線から探す</h2><p class="chips">${lineChips}</p></section>
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">${esc(p)}の${n}駅、どこでも5分立ち止まればカードが1枚（無料）</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
     res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
-    res.send(pageShell(`${p}の栄えている駅・便利な駅ランキング｜街力順・全${n}駅｜街巡-まちめぐ-`, `${p}の全${n}駅の街力ランキング。1位は${rows[0] ? rows[0][0].name : ''}。市区町村・路線からも探せます。`, body.replace('</h1>', `</h1>${DATA_SRC_HTML}`), prefUrl(p), '', ua, itemListLd(`${p}の栄えている駅・便利な駅ランキング`, rows.slice(0, 20).map(([st]) => st))));
+    res.send(pageShell(`${p}の栄えている駅・便利な駅ランキング｜街力順・全${n}駅｜街巡-まちめぐ-`, `${p}の全${n}駅の街力ランキング。1位は${rows[0] ? rows[0][0].name : ''}。市区町村・路線からも探せます。`, body.replace('</h1>', `</h1>${DATA_SRC_HTML}`), prefUrl(p), '', ua, regionMemo(regionOfPref(p)) + itemListLd(`${p}の栄えている駅・便利な駅ランキング`, rows.slice(0, 20).map(([st]) => st))));
   } catch (e) { console.error('[v25] 都道府県ページ失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
 
@@ -3268,7 +3332,9 @@ function _cookie(req, name) {
   const m = String(req.headers.cookie || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
   return m ? decodeURIComponent(m[1]) : '';
 }
-// 見に来た人の地方：①?r=（タブ）→②クッキー→③Cloudflare の位置ヘッダー→④関東
+// ★v72：ページを見た人のブラウザに、そのページの地方を覚えてもらう（ページは共有で覚えさせているので、Set-Cookie でなく画面側で）
+function regionMemo(k) { return REGION_BY_KEY[k] ? `<script>document.cookie='mm_region_auto=${k};path=/;max-age=7776000;samesite=lax;secure'</script>` : ''; }
+// 見に来た人の地方：①?r=（タブ）→②自分で選んだタブ→③最後に見た駅の地方→④Cloudflare の位置ヘッダー（いまは届かない）→⑤関東
 function regionOfReq(req, res) {
   const q = String((req.query || {}).r || '');
   if (REGION_BY_KEY[q]) {
@@ -3277,6 +3343,8 @@ function regionOfReq(req, res) {
   }
   const c = _cookie(req, 'mm_region');
   if (REGION_BY_KEY[c]) return c;
+  const auto = _cookie(req, 'mm_region_auto');   // ★v72：最後に見た駅・街の地方
+  if (REGION_BY_KEY[auto]) return auto;
   const code = String(req.headers['cf-region-code'] || '').replace(/^JP-/i, '');
   const n = Number(code);
   if (n >= 1 && n <= 47 && String(req.headers['cf-ipcountry'] || 'JP').toUpperCase() === 'JP') return regionOfPref(PREFS[n - 1]);
@@ -4028,8 +4096,9 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v71',
+  server: 'v72',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
+  guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
     const all = UPDATES ? UPDATES.items.length : 0;
     const vis = visibleUpdates();
