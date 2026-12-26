@@ -2732,19 +2732,23 @@ const FLOAT_CSS = `
 .fi .fn small{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:13px;color:var(--sub)}
 .fi .fn small .rk{margin:0;transform:scale(.85)}
 .fi .fnote{margin:8px 0 0 48px;font-size:15px;line-height:1.7;color:var(--ink)}
+.fi .fnote.fhd{font-weight:900;font-size:16px;line-height:1.6}
+.fi .fstory{margin:4px 0 0 48px;font-size:15px;line-height:1.8;color:var(--ink);line-break:strict}
+.fi.top .fnote{margin:8px 0 0}.fi.top .fstory{margin:4px 0 0}
 .fi .fmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0 48px}
 .fi .fmeta .best{margin:0}
 /* ★v44：特集の写真。広い画面は右の列、スマホは名所名のすぐ下 */
-.list .fi.hasph{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:20px;align-items:start}
-.fi.hasph>.fh,.fi.hasph>.fn,.fi.hasph>.fnote,.fi.hasph>.fmeta{grid-column:1}
-.fi.hasph>.fph{grid-column:2;grid-row:1 / span 3}
+.list .fi.hasph{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:20px;align-items:start;grid-template-rows:auto auto auto 1fr}
+.fi.hasph>.fh,.fi.hasph>.fn,.fi.hasph>.fnote,.fi.hasph>.fstory,.fi.hasph>.fmeta{grid-column:1}
+.fi.hasph>.fph{grid-column:2;grid-row:1 / span 4}
 .fph{margin:0}
 .fph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#EEF2F6}
 .fph figcaption{margin-top:4px;font-size:11px;line-height:1.5;color:var(--sub);word-break:break-all}
 .fph figcaption a{color:var(--sub)}
 @media (max-width:640px){
 .list .fi.hasph{display:flex;flex-direction:column}
-.fi.hasph>.fh,.fi.hasph>.fn{order:1}.fi.hasph>.fph{order:2;margin:10px 0 0 48px}.fi.top.hasph>.fph{margin-left:0}.fi.hasph>.fnote{order:3}.fi.hasph>.fmeta{order:4}
+.fi.hasph>.fh,.fi.hasph>.fn{order:1}.fi.hasph>.fph{order:2;margin:10px 0 0}.fi.hasph>.fnote{order:3}.fi.hasph>.fstory{order:4}.fi.hasph>.fmeta{order:5}
+.fi .fnote,.fi .fstory,.fi .fmeta{margin-left:0}
 .fph img{aspect-ratio:16/10}
 }
 .fbtn{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);background:#EEF5FB;border-radius:999px;padding:5px 12px;text-decoration:none}
@@ -3433,6 +3437,15 @@ const FEATURE_PHOTOS = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'feature_photos.json'), 'utf8')).photos || {}; }
   catch (e) { console.warn('[v44] feature_photos.json なし（特集は写真なし）'); return {}; }
 })();
+// ★v77：名所ごとの2〜3行の話（feature_texts.json・キーは「特集|駅ID|名所名」）。無ければひとことだけ
+const FEATURE_TEXTS = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'feature_texts.json'), 'utf8')).text || {}; }
+  catch (e) { console.warn('[v77] feature_texts.json なし（名所はひとことだけ）'); return {}; }
+})();
+function featureNote(k, st, e) {
+  const t = FEATURE_TEXTS[`${k}|${st.id}|${e.spot}`];
+  return `<p class="fnote${t ? ' fhd' : ''}">${esc(e.note)}</p>${t ? `<p class="fstory">${esc(t)}</p>` : ''}`;
+}
 // ★v50：k＝特集の名前（momiji / sakura …）。特集ごとの写真があれば先に使う
 function featurePhoto(st, e, k) {
   // ★v59：厳選だけの特集（登山口）は、その特集専用の写真だけ使う（高尾山に紅葉特集の写真が出ないように）
@@ -3441,7 +3454,7 @@ function featurePhoto(st, e, k) {
   if (!p || !/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(p.src || '')) return '';
   const who = p.artist ? esc(p.artist) : '撮影者不明';
   const lic = p.licUrl ? `<a href="${esc(p.licUrl)}" target="_blank" rel="noopener nofollow">${esc(p.lic)}</a>` : esc(p.lic || '');
-  return `<figure class="fph"><img src="${esc(p.src)}" width="${+p.w || 640}" height="${+p.h || 480}" alt="${esc(e.spot)}の写真" loading="lazy" decoding="async"><figcaption>写真：<a href="${esc(p.page)}" target="_blank" rel="noopener nofollow">${who}</a>／${lic}（Wikimedia Commons）</figcaption></figure>`;
+  return `<figure class="fph"><img src="${esc(p.src)}" width="${+p.w || 640}" height="${+p.h || 480}" alt="${esc(e.spot)}の写真" loading="lazy" decoding="async"><figcaption>写真：<a href="${esc(p.page)}" target="_blank" rel="noopener nofollow">${who}</a>／${lic}<span class="nb">（Wikimedia Commons）</span></figcaption></figure>`;
 }
 
 const FEATURES = {
@@ -3595,7 +3608,7 @@ function seasonBlock(region) {
   // ★v40：特集ページと同じ見せ方（名所名 → 最寄り駅 → 見頃）
   // ★v45：特集ページと同じ写真を右に（無ければ今までどおり）
   const pick = rows.slice(0, 3).map(([st, sc, hit, e]) => e
-    ? `<li class="fi top${featurePhoto(st, e, k) ? ' hasph' : ''}"><div class="fn"><a href="${stationUrl(st)}"><b>${esc(e.spot)}</b></a><small>${esc(ekiName(st.name))}・${esc(st.pref)}</small></div><p class="fnote" style="margin-left:0">${esc(e.note)}</p>${e.best ? `<p class="fmeta" style="margin-left:0"><span class="best">${BL} ${esc(e.best)}</span></p>` : ''}${featurePhoto(st, e, k)}</li>`
+    ? `<li class="fi top${featurePhoto(st, e, k) ? ' hasph' : ''}"><div class="fn"><a href="${stationUrl(st)}"><b>${esc(e.spot)}</b></a><small>${esc(ekiName(st.name))}・${esc(st.pref)}</small></div>${featureNote(k, st, e)}${e.best ? `<p class="fmeta" style="margin-left:0"><span class="best">${BL} ${esc(e.best)}</span></p>` : ''}${featurePhoto(st, e, k)}</li>`
     : `<li class="fi"><div class="fn"><a href="${stationUrl(st)}"><b>${esc(st.name)}</b></a><small>${esc(st.pref)}</small></div><p class="fnote" style="margin-left:0">${esc(hit)}</p></li>`).join('');
   const others = otherFeatures(k).map(([kk, f]) => `<a href="${featureUrl(kk, r)}">${f.e} ${esc(f.t)}</a>`).join('');
   const hasCur = rows.some((x) => x[3]);
@@ -3621,7 +3634,7 @@ function featurePage(req, res, k, region) {
       // ★v38：名所名 → 最寄り駅 → ひとこと → 見頃とボタン の4段
       const ph = featurePhoto(st, e, k);
       return `<li class="fi${ph ? ' hasph' : ''}"><div class="fh"><span class="no${i < 3 ? ' hi' : ''}">${i + 1}</span><div class="fn">${spotName}${e.access ? `<span class="acc">${esc(e.access)}</span>` : ''}<small><span class="rk" style="background:${c}">${esc(s.rank)}</span>${esc(ekiName(st.name))}・${esc(st.pref)}</small></div></div>
-<p class="fnote">${esc(e.note)}</p>
+${featureNote(k, st, e)}
 <p class="fmeta">${e.best ? `<span class="best">${BL} ${esc(e.best)}</span>` : ''}<a class="fbtn" href="${stationUrl(st)}">${esc(ekiName(st.name))}（街力 ${s.score}点）</a><a class="fbtn" href="${mapUrl(e.map || e.spot, st.pref)}" target="_blank" rel="noopener nofollow">📍 地図</a></p>${ph}</li>`;
     }
     return `<li><span class="no${i < 3 ? ' hi' : ''}">${i + 1}</span><span class="rk" style="background:${c}">${esc(s.rank)}</span>${title}<small>${esc(st.pref)}・${s.score}点</small><br><small style="margin:0">${sub}</small></li>`;
@@ -3647,7 +3660,7 @@ function featurePage(req, res, k, region) {
     const nm = e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener nofollow"><b>${esc(e.spot)}</b></a>` : `<b>${esc(e.spot)}</b>`;
     const ph = featurePhoto(st, e, k);
     return `<li class="fi${ph ? ' hasph' : ''}"><div class="fh"><span class="no">🚌</span><div class="fn">${nm}<span class="acc">${esc(e.bus)}</span><small><span class="rk" style="background:${c}">${esc(s.rank)}</span>${esc(ekiName(st.name))}・${esc(st.pref)}</small></div></div>
-<p class="fnote">${esc(e.note)}</p>
+${featureNote(k, st, e)}
 <p class="fmeta"><a class="fbtn" href="${stationUrl(st)}">${esc(ekiName(st.name))}（街力 ${s.score}点）</a><a class="fbtn" href="${mapUrl(e.map || e.spot, st.pref)}" target="_blank" rel="noopener nofollow">📍 地図</a></p>${ph}</li>`;
   }).join('')}</ul>` : '';
   const ri = R ? REGIONS.findIndex((x) => x.k === R.k) : -1; const rg = (i, t) => ({ href: featureUrl(k, REGIONS[(i + REGIONS.length) % REGIONS.length].k), t: REGIONS[(i + REGIONS.length) % REGIONS.length].n, s: t });
@@ -4147,7 +4160,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v76',
+  server: 'v77',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
