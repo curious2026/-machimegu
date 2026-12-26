@@ -3446,15 +3446,18 @@ function featureNote(k, st, e) {
   const t = FEATURE_TEXTS[`${k}|${st.id}|${e.spot}`];
   return `<p class="fnote${t ? ' fhd' : ''}">${esc(e.note)}</p>${t ? `<p class="fstory">${esc(t)}</p>` : ''}`;
 }
+const SPOT_FILES = (() => { try { return new Set(fs.readdirSync(path.join(__dirname, 'public', 'spot'))); } catch (e) { return new Set(); } })();
 // ★v50：k＝特集の名前（momiji / sakura …）。特集ごとの写真があれば先に使う
 function featurePhoto(st, e, k) {
   // ★v59：厳選だけの特集（登山口）は、その特集専用の写真だけ使う（高尾山に紅葉特集の写真が出ないように）
   const strict = k && FEATURES[k] && FEATURES[k].only;
   const p = (k && FEATURE_PHOTOS[`${k}:${st.id}|${e.spot}`]) || (strict ? null : FEATURE_PHOTOS[`${st.id}|${e.spot}`]);
   if (!p || !/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(p.src || '')) return '';
+  const own = `${require('crypto').createHash('md5').update(p.src).digest('hex')}.webp`;   // ★v79：うちのサーバーに置いた写真（public/spot）。無いときだけ外の写真
+  const src = SPOT_FILES.has(own) ? `/spot/${own}` : p.src;
   const who = p.artist ? esc(p.artist) : '撮影者不明';
   const lic = p.licUrl ? `<a href="${esc(p.licUrl)}" target="_blank" rel="noopener nofollow">${esc(p.lic)}</a>` : esc(p.lic || '');
-  return `<figure class="fph"><img src="${esc(p.src)}" width="${+p.w || 640}" height="${+p.h || 480}" alt="${esc(e.spot)}の写真" loading="lazy" decoding="async"><figcaption>写真：<a href="${esc(p.page)}" target="_blank" rel="noopener nofollow">${who}</a>／${lic}<span class="nb">（Wikimedia Commons）</span></figcaption></figure>`;
+  return `<figure class="fph"><img src="${esc(src)}" width="${+p.w || 640}" height="${+p.h || 480}" alt="${esc(e.spot)}の写真" loading="lazy" decoding="async"><figcaption>写真：<a href="${esc(p.page)}" target="_blank" rel="noopener nofollow">${who}</a>／${lic}<span class="nb">（Wikimedia Commons）</span></figcaption></figure>`;
 }
 
 // ★v78（ともき 2026-12-26）：全部の特集を厳選だけに。駅のひとことの字で拾うと、馬喰横山（花火師の町）・桜島フェリー・桜通線まで名所として並んでいた
@@ -4161,7 +4164,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v78',
+  server: 'v79',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
