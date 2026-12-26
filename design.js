@@ -195,13 +195,25 @@ function transfers(l, sts) {
   const c = {}; for (const s of sts) for (const x of s.lines || []) if (x !== l) c[x] = (c[x] || 0) + 1;
   return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([x, n]) => [x, n]);
 }
-// 今日の「知ってた？」（地方ごと・日替わり）
-function todayHooks(prefs, day, n) {
-  const P = new Set(prefs); const pool = [];
-  for (const a of areas().values()) if (P.has(a.pref) && a.n >= 2 && T.guides.area[a.k]) pool.push(['a', a]);
-  const ls = {}; for (const st of T.STATIONS) if (P.has(st.pref)) for (const l of st.lines || []) ls[l] = (ls[l] || 0) + 1;
-  for (const l in ls) if (ls[l] >= 3 && T.guides.line[l]) pool.push(['l', l, ls[l]]);
-  return pool.map((x) => [hashOf(`${day}${x[0]}${x[1].k || x[1]}`), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => (x[0] === 'a' ? areaCard(x[1]) : lineCard(x[1]))).filter((c) => c.hook.length <= 48).slice(0, n);
+// 今日の「知ってた？」（地方ごと・日替わり。ともき 2026-12-26：県ごとに街を1つずつ＋県を1つ＋路線を2つ）
+//   それぞれの中では毎日1つずつ順ぐり。ひと回りするまで同じ街は出ない
+let PREF_FACTS = {};
+try { PREF_FACTS = JSON.parse(fs.readFileSync(path.join(__dirname, 'pref_facts.json'), 'utf8')); } catch (e) { console.warn('[v76] pref_facts.json を使えない:', e.message); }
+const _mix = (s) => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); return (h ^ (h >>> 16)) >>> 0; };
+const _shuffled = (L, key, salt) => L.map((x) => [_mix(`${salt}|${key(x)}`), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+function todayHooks(prefs, day) {
+  const no = Math.floor(Date.parse(`${day}T00:00:00Z`) / 86400000);
+  const pick = (L, key, salt) => (L.length ? _shuffled(L, key, salt)[no % L.length] : null);
+  const short = (t) => t && hook(t).length <= 62;
+  const all = [...areas().values()].filter((a) => a.n >= 2 && short(T.guides.area[a.k]));
+  const cards = prefs.map((p) => pick(all.filter((a) => a.pref === p), (a) => a.k, 'a')).filter(Boolean).map((a) => areaCard(a));
+  const p = pick(prefs.filter((x) => PREF_FACTS[x]), (x) => x, 'p');
+  if (p) cards.push({ href: T.prefUrl(p), color: townColor(`p${p}`), over: '都道府県', name: p, hook: PREF_FACTS[p], tag: `${T.STATIONS.filter((s) => s.pref === p).length}駅` });
+  const P = new Set(prefs), ls = {};
+  for (const st of T.STATIONS) if (P.has(st.pref)) for (const l of st.lines || []) ls[l] = (ls[l] || 0) + 1;
+  const LL = _shuffled(Object.keys(ls).filter((x) => ls[x] >= 3 && short(T.guides.line[x])), (x) => x, 'l');   // 路線は2つ（ともき）
+  for (const l of new Set([LL[(no * 2) % LL.length], LL[(no * 2 + 1) % LL.length]])) if (l) cards.push(lineCard(l));
+  return _shuffled(cards, (c) => c.name, day);   // 並びも日替わり
 }
 
 const CSS = `
