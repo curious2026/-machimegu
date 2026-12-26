@@ -1991,7 +1991,7 @@ function nearbyOf(st) {
 // ═══ ★v20：サイト共通のデザイン（明るい昼の空・駅名標がモチーフ）═══
 const FONT_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">`;
-const D = require('./design').init({ esc, stationUrl, lineUrl, areaUrl, scoreOf, textOf, RANK_COLOR, STATIONS, guides });
+const D = require('./design').init({ esc, stationUrl, lineUrl, areaUrl, prefUrl, scoreOf, textOf, RANK_COLOR, STATIONS, guides });
 const SITE_CSS = `
 :root{--sky:#EAF4FA;--paper:#FFFFFF;--ink:#1F2A44;--sub:#5B687B;--line:#D6E3EB;--pin:#F26B3A;--blue:#2F8CC6;--sun:#FFD66B;--leaf:#4FA877;--tile:#F4F9FC}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -3052,7 +3052,7 @@ app.get('/', (req, res) => {
 <div class="hero-copy"><h1>駅で5分、<br>カードを集める散歩アプリ。</h1><p>駅から500m以内で5分立ち止まると、その街のカードが1枚。季節と時間で色が変わるカードを集めながら、まだ降りたことのない駅へ。</p>${storeBadges(ua, 46)}</div><img class="hmg" src="/assets/mp_walk.webp" alt="" width="67" height="108">`;
       const body = `
 ${storeInfo.shots.length ? `<section><h2>アプリの画面</h2><div class="shots" tabindex="0" aria-label="アプリの画面（横にスクロール）">${storeInfo.shots.map((u, i) => `<img src="${esc(u)}" alt="街巡-まちめぐ- のアプリ画面 ${i + 1}" loading="lazy" width="230" height="498">`).join('')}</div></section>` : ''}
-${D.nextCards('今日の「知ってた？」', D.todayHooks(PREFS.filter((x) => regionOfPref(x) === region), jd, 10))}
+${D.nextCards('今日の「知ってた？」', D.todayHooks(PREFS.filter((x) => regionOfPref(x) === region), jd))}
 ${todayPick(region)}
 ${seasonBlock(region)}
 <section><h2>こんな街が、1枚のカードに<small style="font-size:14px;color:var(--sub);margin-left:8px">${esc(REGION_BY_KEY[region].n)}</small></h2><p class="note">全国8,981駅すべてに、街力の点数と、その街ならではのひとことがあります。</p>
@@ -4147,7 +4147,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v75c',
+  server: 'v76',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
