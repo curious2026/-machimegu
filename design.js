@@ -46,9 +46,8 @@ function sign(o) {
 
 // ── めぐぴょん付きの紹介文 ─────────────────────────
 const POSES = ['camera', 'jump', 'map', 'phone', 'surprise', 'think', 'walk', 'wave', 'hello', 'star', 'dreamy'];
-const SAYS = { camera: '見つけた！', jump: 'わーい！', map: 'ここ、行こう', phone: 'これ見て！', surprise: 'えっ、ほんと？', think: '知ってた？', walk: '歩いてみよう', wave: 'おーい！', hello: '知ってた？', star: 'とっておき！', dreamy: 'いいなあ' };
 const poseOf = (key) => POSES[hashOf(key) % POSES.length];
-function megu(key, cls) { const p = poseOf(key); return `<span class="mg ${cls || ''}" aria-hidden="true"><b>${SAYS[p]}</b><img src="/assets/mp_${p}.webp" alt="" width="104" height="180" decoding="async"></span>`; }
+function megu(key, cls) { const p = poseOf(key); return `<span class="mg ${cls || ''}" aria-hidden="true"><img src="/assets/mp_${p}.webp" alt="" decoding="async"></span>`; }
 // 文の中の駅名を、その駅のページへの入口にする（最初の1回だけ。「東京ドーム」の東京などは除く）
 function linkStations(text, stations, skip) {
   const W = '々一-龠ァ-ヶーA-Za-z0-9';
@@ -71,13 +70,13 @@ function sentences(text) {   // 「」や（）の中の。では切らない
 }
 function story(o) {   // { key, title, text, stations, skip, extra }
   const s = sentences(o.text); if (!s.length) return '';
-  let lead = s.shift(); if (lead.length < 14 && s.length) lead += s.shift();
+  let lead = s.shift(); if (lead.length < 11 && s.length) lead += s.shift();
   const paras = []; let b = '';
   for (const x of s) { b += x; if (b.length >= 62) { paras.push(b); b = ''; } }
   if (b) { if (paras.length && b.length < 24) paras[paras.length - 1] += b; else paras.push(b); }
   const all = paras.join('\n');
   const linked = linkStations(all, o.stations, o.skip).split('\n');
-  return `<section class="story"><h2>${T.esc(o.title)}</h2><div class="stc">${megu(o.key)}<p class="stl${lead.length > 44 ? ' s' : ''}"><span>${T.esc(lead.replace(/。$/, ''))}</span></p>${linked.map((x) => `<p>${x}</p>`).join('')}${o.extra || ''}</div></section>`;
+  return `<section class="story"><h2>${T.esc(o.title)}</h2><div class="stc"><div class="sth"><p class="stl${lead.length > 44 ? ' s' : ''}"><span>${T.esc(lead.replace(/。$/, ''))}</span></p>${megu(o.key)}</div>${linked.map((x) => `<p>${x}</p>`).join('')}${o.extra || ''}</div></section>`;
 }
 
 // ── 街なみ（駅を並べて、街力の高さのビルを建てる）──────────
@@ -215,16 +214,16 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .sgl a,.bx,.pod a,.nxc{transition:transform .12s}
 /* めぐぴょんと紹介文 */
 .story{margin-top:26px!important}
-.stc{position:relative;background:#fff;border-radius:20px;padding:24px 20px 20px;margin-top:50px;box-shadow:0 10px 28px rgba(31,42,68,.07)}
-.stc>p{margin:0 0 14px;font-size:16px;line-height:1.95}.stc>p:last-child{margin-bottom:0}
+.stc{position:relative;background:#fff;border-radius:20px;padding:24px 20px 20px;margin-top:40px;box-shadow:0 10px 28px rgba(31,42,68,.07)}
+.stc>p{margin:0 0 14px;clear:both;font-size:16px;line-height:1.95}.stc>p:last-child{margin-bottom:0}
 .stc>p a{color:var(--cd);font-weight:700;text-decoration-color:var(--c3);text-decoration-thickness:3px;text-underline-offset:4px}
-.stc .stl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px;line-height:1.62;margin:0 0 18px;padding-top:2px}
+.stc .stl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px;line-height:1.62;margin:0}
 .stc .stl.s{font-size:20px}
 .stc .stl span{background:linear-gradient(transparent 62%,var(--c3) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.mg{float:right;position:relative;width:88px;margin:-58px -6px 6px 10px;text-align:center;shape-outside:margin-box}
-.mg img{display:block;width:88px;height:152px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 6px rgba(31,42,68,.16))}
-.mg b{position:absolute;right:82px;top:-4px;white-space:nowrap;background:var(--cd);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-size:13px;line-height:1;padding:8px 12px;border-radius:14px}
-.mg b:after{content:"";position:absolute;right:-7px;top:9px;border:5px solid transparent;border-left-color:var(--cd);border-right:0}
+/* 文字とめぐぴょんは別々の列（回り込みは iPhone の Safari で1行目が重なるので使わない） */
+.sth{display:grid;grid-template-columns:minmax(0,1fr) 72px;column-gap:12px;align-items:start;margin:0 0 16px}
+.mg{position:relative;display:block;width:72px;margin:-56px 0 0}
+.mg img{display:block;width:auto;height:auto;max-width:72px;max-height:122px;margin:0 auto}
 /* 街なみ */
 .town{margin:34px calc(50% - 50vw)!important;background:linear-gradient(#BFE2F5,#E3F3FB 62%,var(--sky));padding:26px 0 16px;overflow:hidden}
 .twh{max-width:760px;margin:0 auto;padding:0 18px}.twh h2{margin:0 0 6px}.twh p{margin:0;font-size:14.5px;color:#3E4B60}
@@ -303,7 +302,7 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .stc .feats{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:2px dashed var(--line)}.stc .feats li{border:0;padding:5px 0 5px 24px;font-weight:700;font-size:15.5px;line-height:1.65}.stc .feats li:before{top:12px;background:var(--c)}
 .info .ln{grid-column:1/-1}.info .ln a{display:inline-flex;align-items:center;gap:7px;margin:5px 14px 3px 0;color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px}.info .ln i{width:18px;height:9px;border-radius:9px}
 .info div{background:#fff;font-weight:700}.info small{font-weight:400}
-.hmg{position:absolute;left:max(18px,calc(50% - 330px));bottom:20px;height:128px;width:auto;filter:drop-shadow(0 4px 6px rgba(31,42,68,.2))}
+.hmg{position:absolute;left:max(18px,calc(50% - 330px));bottom:20px;height:108px;width:auto}
 /* ランキングの入口 */
 .rkcs{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:640px){.rkcs{grid-template-columns:repeat(4,1fr)}}
 .rkc{display:block;background:#fff;border-radius:18px;padding:14px 14px 13px;border-top:9px solid var(--c);color:var(--ink);text-decoration:none;line-height:1.5;box-shadow:0 8px 20px rgba(31,42,68,.08)}
