@@ -41,6 +41,8 @@ const RK = ['S', 'A', 'B', 'C', 'D'];
 
 // 日本語の改行位置：ひらがな・句読点のあとに漢字・カタカナ・英数が来る所でだけ折り返す
 const phr = (t) => T.esc(t).replace(/([ぁ-ん、。」』）！？])(?=[々一-龠ァ-ヶA-Za-z0-9「『（])/g, '$1<wbr>').replace(/（[^（）<>]{1,12}）|「[^「」<>]{1,12}」/g, '<span class="nb">$&</span>');
+// 2つに分かれる見出し（「有楽町線」「街力ランキング」）。入るなら1行、入らなければ切れ目で2行
+const h2two = (a, b) => `<h2 class="h2t"><span>${T.esc(a)}</span><span>${T.esc(b)}</span></h2>`;
 // ── 駅名標（全ページの頭）──────────────────────────
 //   o = { over, name, under, colors[], left, right }  left/right = { href, t, s }
 function sign(o) {
@@ -331,6 +333,8 @@ h1{text-wrap:balance}
 .chips a i.lc{display:inline-block;width:16px;height:8px;border-radius:8px;margin-right:7px;vertical-align:middle}.rkc small span{white-space:nowrap;display:inline-block;margin-right:.8em}
 .plc em{white-space:nowrap}@media(max-width:360px){.plc b{font-size:22px}.plc em{font-size:11px}.plc>*{padding:11px 11px}}
 .rls .rm small{display:inline-block}.bonus li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;line-height:1.55}.bonus li>span{float:none!important;flex:none}.bonus li small{display:block;color:var(--sub);font-size:13px}.bonus .fbtn{flex:none}
+.h2t{background:none!important;width:auto!important;padding:0!important}.h2t span{display:inline-block;padding-right:.35em;background:linear-gradient(var(--sun),var(--sun)) left calc(100% - 2px)/100% 9px no-repeat}
+@media(max-width:350px){.h2t{font-size:20.5px}}
 /* ランキングの入口 */
 .rkcs{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:640px){.rkcs{grid-template-columns:repeat(4,1fr)}}
 .rkc{display:block;background:#fff;border-radius:18px;padding:14px 14px 13px;border-top:9px solid var(--c);color:var(--ink);text-decoration:none;line-height:1.5;box-shadow:0 8px 20px rgba(31,42,68,.08)}
@@ -350,4 +354,4 @@ h1{text-wrap:balance}
 `;
 
 function init(tools) { T = tools; return module.exports; }
-module.exports = { init, phr, CSS, LOOPS, LINE_INFO, RK, lineColor, themeVars, inkOn, splitLine, sign, story, megu, streetscape, stats, rankList, nextCards, lineCard, areaCard, townColor, areas, nearAreas, orderOf, around, rowList, lost, transfers, todayHooks, hook, linkStations, sentences };
+module.exports = { init, phr, h2two, CSS, LOOPS, LINE_INFO, RK, lineColor, themeVars, inkOn, splitLine, sign, story, megu, streetscape, stats, rankList, nextCards, lineCard, areaCard, townColor, areas, nearAreas, orderOf, around, rowList, lost, transfers, todayHooks, hook, linkStations, sentences };
