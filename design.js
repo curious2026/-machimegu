@@ -319,7 +319,7 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .stc .feats{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:2px dashed var(--line)}.stc .feats li{border:0;padding:5px 0 5px 24px;font-weight:700;font-size:15.5px;line-height:1.65}.stc .feats li:before{top:12px;background:var(--c)}
 .info .ln{grid-column:1/-1}.info .ln a{display:inline-flex;align-items:center;gap:7px;margin:5px 14px 3px 0;color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px}.info .ln i{width:18px;height:9px;border-radius:9px}
 .info div{background:#fff;font-weight:700}.info small{font-weight:400}
-.hmg{position:absolute;left:max(18px,calc(50% - 330px));bottom:20px;height:108px;width:auto}
+.hmg{position:absolute;left:max(18px,calc(50% - 330px));bottom:3px;height:108px;width:auto}
 .lnb{list-style:none;margin:0;padding:0;display:grid;gap:10px}@media(min-width:640px){.lnb{grid-template-columns:1fr 1fr}}
 .lnb li{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(31,42,68,.06)}
 .lnb .lnh{display:block;background:var(--c);color:var(--ct);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;line-height:1.4;padding:6px 14px;text-decoration:none}
