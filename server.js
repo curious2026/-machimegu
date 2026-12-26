@@ -3457,17 +3457,18 @@ function featurePhoto(st, e, k) {
   return `<figure class="fph"><img src="${esc(p.src)}" width="${+p.w || 640}" height="${+p.h || 480}" alt="${esc(e.spot)}の写真" loading="lazy" decoding="async"><figcaption>写真：<a href="${esc(p.page)}" target="_blank" rel="noopener nofollow">${who}</a>／${lic}<span class="nb">（Wikimedia Commons）</span></figcaption></figure>`;
 }
 
+// ★v78（ともき 2026-12-26）：全部の特集を厳選だけに。駅のひとことの字で拾うと、馬喰横山（花火師の町）・桜島フェリー・桜通線まで名所として並んでいた
 const FEATURES = {
-  momiji:    { t: '紅葉が楽しめる駅', s: '秋', kw: ['紅葉', 'もみじ', 'イチョウ', '銀杏並木'], w: '紅葉・イチョウ', e: '🍁' },
+  momiji:    { t: '紅葉が楽しめる駅', s: '秋', kw: ['紅葉', 'もみじ', 'イチョウ', '銀杏並木'], w: '紅葉・イチョウ', e: '🍁', curatedOnly: true },
   // ★v68：温泉は厳選だけ（curatedOnly）・名の知れた温泉地を先に（fame）
   onsen:     { t: '温泉がある駅', s: '冬', kw: ['温泉', '湯けむり', '足湯', '共同浴場'], w: '温泉', e: '♨️', curatedOnly: true, fame: true,
     lead: (where) => `${where}で、駅から歩いて行ける温泉地を選びました。温泉街・共同浴場・古くからの湯を中心にしていて、街なかのスーパー銭湯や日帰り施設は入れていません。歩く時間は目安です。営業時間や入浴料は、出かける前に地元の案内でご確認ください。` },
-  sakura:    { t: '桜の名所がある駅', s: '春', kw: ['桜', 'さくら', '花見'], w: '桜', e: '🌸' },
-  umi:       { t: '海が近い駅', s: '夏', kw: ['海水浴', 'ビーチ', '砂浜', '海岸'], w: '海', e: '🌊' },
-  castle:    { t: 'お城が近い駅', s: '', kw: ['城跡', '城址', '天守', 'お城'], w: 'お城', e: '🏯' },
-  shotengai: { t: '商店街が楽しい駅', s: '', kw: ['商店街', 'アーケード', '横丁'], w: '商店街・横丁', e: '🏮' },
+  sakura:    { t: '桜の名所がある駅', s: '春', kw: ['桜', 'さくら', '花見'], w: '桜', e: '🌸', curatedOnly: true },
+  umi:       { t: '海が近い駅', s: '夏', kw: ['海水浴', 'ビーチ', '砂浜', '海岸'], w: '海', e: '🌊', curatedOnly: true },
+  castle:    { t: 'お城が近い駅', s: '', kw: ['城跡', '城址', '天守', 'お城'], w: 'お城', e: '🏯', curatedOnly: true },
+  shotengai: { t: '商店街が楽しい駅', s: '', kw: ['商店街', 'アーケード', '横丁'], w: '商店街・横丁', e: '🏮', curatedOnly: true },
   // ★v30：季節の入口を2本追加（駅コメントに書いてある駅だけ＝花火17駅・初詣143駅）
-  hanabi:    { t: '花火大会がある駅', s: '夏', kw: ['花火'], w: '花火大会', e: '🎆' },
+  hanabi:    { t: '花火大会がある駅', s: '夏', kw: ['花火'], w: '花火大会', e: '🎆', curatedOnly: true },
   // ★v68（ともき 2026-12-17 レビュー①）：初詣も厳選だけに。字で拾うと「神宮球場」「〜八幡宮へバスで」「駅名の由来」まで入っていた
   hatsumode: { t: '初詣に行きたい駅', s: '冬', kw: ['初詣', '神宮', '大社', '天満宮', '稲荷', '八幡宮'], w: '初詣の神社・お寺', e: '⛩️', curatedOnly: true, fame: true,
     lead: (where) => `${where}で、駅から歩いて行ける初詣の神社・お寺を選びました。三が日はとても混みあいます。参拝の時間や交通規制は、出かける前に各社寺の案内でご確認ください。` },
@@ -3513,7 +3514,7 @@ function featureRows(k, region) {
   // ★v63：厳選だけの特集（登山口・公園）は地方50まで（関東・近畿の公園50選）。ほかは今までどおり30
   // ★v68：fame の特集（温泉）は、名の知れた温泉地（fame:1）を先に、そのあとを街力順
   const fameOf = (r) => (r[3] && r[3].fame) || 2;
-  const all = (region ? rows.concat(more).slice(0, F.only ? 50 : 30) : rows.concat(more))
+  const all = (region ? rows.concat(more).slice(0, 50) : rows.concat(more))
     .sort((x, y) => (F.fame ? fameOf(x) - fameOf(y) : 0) || y[1].score - x[1].score);
   _featCache.set(ck, { rows: all, tv: stationText.version, b: scoresCache.builtAt });
   return all;
@@ -4160,7 +4161,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v77c',
+  server: 'v78',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
