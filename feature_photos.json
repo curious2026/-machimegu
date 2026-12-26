@@ -1,5 +1,5 @@
 {
- "version": "2026-12-27a",
+ "version": "2026-12-27b",
  "note": "特集の写真（キー＝駅ID|名所名）。Wikimedia Commons の自由ライセンスの写真だけ。表示時に撮影者・ライセンス・元ページを必ず出す。★キーの頭に「特集名:」を付けたもの（例 momiji:駅ID|名所名）は、その特集だけで使う写真（server.js v50〜）。",
  "photos": {
   "中島公園_北海道|中島公園": {
@@ -5970,10 +5970,10 @@
    "artist": "mt"
   },
   "yama:大山崎_京都府|天王山": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/%E5%A4%A9%E7%8E%8B%E5%B1%B13037.jpg/500px-%E5%A4%A9%E7%8E%8B%E5%B1%B13037.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/%E3%81%9F%E3%81%91%E3%81%AE%E3%81%933008.jpg/500px-%E3%81%9F%E3%81%91%E3%81%AE%E3%81%933008.jpg",
    "w": 500,
    "h": 375,
-   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E7%8E%8B%E5%B1%B13037.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%81%9F%E3%81%91%E3%81%AE%E3%81%933008.jpg",
    "lic": "CC BY 3.0",
    "licUrl": "https://creativecommons.org/licenses/by/3.0",
    "artist": "mariemon"
@@ -6429,10 +6429,10 @@
    "artist": "663highland"
   },
   "koen:来宮_静岡県|熱海梅園": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Atami_baien_-_March_7_2021_various_14_34_49_754000.jpeg/500px-Atami_baien_-_March_7_2021_various_14_34_49_754000.jpeg",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Atami_baien_-_March_7_2021_various_14_33_47_137000.jpeg/500px-Atami_baien_-_March_7_2021_various_14_33_47_137000.jpeg",
    "w": 500,
-   "h": 666,
-   "page": "https://commons.wikimedia.org/wiki/File:Atami_baien_-_March_7_2021_various_14_34_49_754000.jpeg",
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Atami_baien_-_March_7_2021_various_14_33_47_137000.jpeg",
    "lic": "CC BY 4.0",
    "licUrl": "https://creativecommons.org/licenses/by/4.0",
    "artist": "Nesnad"
@@ -6600,13 +6600,13 @@
    "artist": "Saigen Jiro"
   },
   "koen:夙川_兵庫県|夙川公園": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/%E5%A4%99%E5%B7%9D%E5%85%AC%E5%9C%92.jpg/500px-%E5%A4%99%E5%B7%9D%E5%85%AC%E5%9C%92.jpg",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/%E5%A4%99%E5%B7%9D%E6%B2%B3%E5%B7%9D%E6%95%B7%E7%B7%91%E5%9C%B0_20050219.JPG/500px-%E5%A4%99%E5%B7%9D%E6%B2%B3%E5%B7%9D%E6%95%B7%E7%B7%91%E5%9C%B0_20050219.JPG",
    "w": 500,
-   "h": 460,
-   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%99%E5%B7%9D%E5%85%AC%E5%9C%92.jpg",
-   "lic": "CC BY-SA 3.0",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "artist": "ルラル"
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%99%E5%B7%9D%E6%B2%B3%E5%B7%9D%E6%95%B7%E7%B7%91%E5%9C%B0_20050219.JPG",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Myochu"
   },
   "koen:県庁前_兵庫県|相楽園": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Lake_at_the_Sorakuen_Garden%2C_Kobe.jpg/500px-Lake_at_the_Sorakuen_Garden%2C_Kobe.jpg",
@@ -8202,10 +8202,10 @@
    "artist": "663highland"
   },
   "momiji:武蔵嵐山_埼玉県|嵐山渓谷": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Ranzan_Ranzan-Valley_1.JPG/500px-Ranzan_Ranzan-Valley_1.JPG",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Ranzan_Ranzan-Valley_3.JPG/500px-Ranzan_Ranzan-Valley_3.JPG",
    "w": 500,
    "h": 375,
-   "page": "https://commons.wikimedia.org/wiki/File:Ranzan_Ranzan-Valley_1.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Ranzan_Ranzan-Valley_3.JPG",
    "lic": "CC BY-SA 3.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "artist": "京浜にけ"
@@ -8229,13 +8229,13 @@
    "artist": "eitarov"
   },
   "momiji:保津峡_京都府|保津峡": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Hozukyo_%28Katsuragawa_River%29_at_dusk.JPG/500px-Hozukyo_%28Katsuragawa_River%29_at_dusk.JPG",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/%E4%BF%9D%E6%B4%A5%E5%B3%A1_%282081757749%29.jpg/500px-%E4%BF%9D%E6%B4%A5%E5%B3%A1_%282081757749%29.jpg",
    "w": 500,
-   "h": 375,
-   "page": "https://commons.wikimedia.org/wiki/File:Hozukyo_(Katsuragawa_River)_at_dusk.JPG",
-   "lic": "CC BY-SA 3.0",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "artist": "そらみみ"
+   "h": 335,
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E6%B4%A5%E5%B3%A1_(2081757749).jpg",
+   "lic": "CC BY-SA 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "ketou-daisuki from Kyoto, japansko"
   },
   "momiji:宇治（京阪）_京都府|平等院・宇治川": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Byodoin_Phoenix_Hall_Uji_2009.jpg/500px-Byodoin_Phoenix_Hall_Uji_2009.jpg",
@@ -8589,13 +8589,13 @@
    "artist": "kahusi (會話)"
   },
   "sakura:金沢_石川県|兼六園": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/View_towards_Hanami-bashi_with_sakura%2C_Kenroku-en%2C_Kanazawa%2C_2016.jpg/500px-View_towards_Hanami-bashi_with_sakura%2C_Kenroku-en%2C_Kanazawa%2C_2016.jpg",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Kanazawa_Sakura_3_%282398715758%29.jpg/500px-Kanazawa_Sakura_3_%282398715758%29.jpg",
    "w": 500,
-   "h": 332,
-   "page": "https://commons.wikimedia.org/wiki/File:View_towards_Hanami-bashi_with_sakura,_Kenroku-en,_Kanazawa,_2016.jpg",
-   "lic": "CC0",
-   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "artist": "DimiTalen"
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Kanazawa_Sakura_3_(2398715758).jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Stéphane Gallay from Laconnex, Switzerland"
   },
   "sakura:福井_福井県|足羽川の桜並木": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Row_of_sakura%2C_Asuwa_River%2C_Fukui.jpg/500px-Row_of_sakura%2C_Asuwa_River%2C_Fukui.jpg",
@@ -8814,13 +8814,13 @@
    "artist": "kanesue"
   },
   "umi:二色浜_大阪府|二色の浜": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Nishikinohama_Park_%285%29.jpg/500px-Nishikinohama_Park_%285%29.jpg",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%E6%B5%B7%E6%B5%9C%E7%B7%91%E5%9C%B0%E3%83%A4%E3%82%B7%E3%81%AE%E6%9C%A8.JPG/500px-%E6%B5%B7%E6%B5%9C%E7%B7%91%E5%9C%B0%E3%83%A4%E3%82%B7%E3%81%AE%E6%9C%A8.JPG",
    "w": 500,
    "h": 375,
-   "page": "https://commons.wikimedia.org/wiki/File:Nishikinohama_Park_(5).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E6%B5%9C%E7%B7%91%E5%9C%B0%E3%83%A4%E3%82%B7%E3%81%AE%E6%9C%A8.JPG",
    "lic": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "artist": "Tokumeigakarinoaoshima"
+   "artist": "Nishikinoakira"
   },
   "umi:今井浜海岸_静岡県|今井浜": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Kawazu%2C_Imaihama_20111016.jpg/500px-Kawazu%2C_Imaihama_20111016.jpg",
@@ -9003,13 +9003,13 @@
    "artist": "Histwr"
   },
   "hanabi:篠崎_東京都|江戸川区花火大会": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Edogawa_Fireworks_Festival_2023_%2853329311539%29.jpg/500px-Edogawa_Fireworks_Festival_2023_%2853329311539%29.jpg",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Chiba-Ichikawa_fireworks_festival-xl.jpg/500px-Chiba-Ichikawa_fireworks_festival-xl.jpg",
    "w": 500,
    "h": 333,
-   "page": "https://commons.wikimedia.org/wiki/File:Edogawa_Fireworks_Festival_2023_(53329311539).jpg",
-   "lic": "CC BY 2.0",
-   "licUrl": "https://creativecommons.org/licenses/by/2.0",
-   "artist": "Dick Thomas Johnson from Tokyo, Japan"
+   "page": "https://commons.wikimedia.org/wiki/File:Chiba-Ichikawa_fireworks_festival-xl.jpg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Ichikawa city"
   },
   "hanabi:松戸_千葉県|松戸花火大会": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Fireworks_-_panoramio_%283%29.jpg/500px-Fireworks_-_panoramio_%283%29.jpg",
@@ -9192,13 +9192,13 @@
    "artist": "kanesue"
   },
   "umi:旭橋_沖縄県|波の上ビーチ": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_distant_view_of_Naminoueg%C5%AB_Honden.jpg/500px-The_distant_view_of_Naminoueg%C5%AB_Honden.jpg",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/2021-04-08_Beach_Naminoue%2CNaha%2COkinawa%28%E6%B3%A2%E3%81%AE%E4%B8%8A%E3%83%93%E3%83%BC%E3%83%81%29_DJI_Mini2-0005.jpg/500px-2021-04-08_Beach_Naminoue%2CNaha%2COkinawa%28%E6%B3%A2%E3%81%AE%E4%B8%8A%E3%83%93%E3%83%BC%E3%83%81%29_DJI_Mini2-0005.jpg",
    "w": 500,
-   "h": 334,
-   "page": "https://commons.wikimedia.org/wiki/File:The_distant_view_of_Naminoueg%C5%AB_Honden.jpg",
-   "lic": "CC BY-SA 3.0",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "artist": "ChiefHira"
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:2021-04-08_Beach_Naminoue,Naha,Okinawa(%E6%B3%A2%E3%81%AE%E4%B8%8A%E3%83%93%E3%83%BC%E3%83%81)_DJI_Mini2-0005.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "松岡明芳"
   },
   "umi:指宿_鹿児島県|指宿の海": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ibusuki_hot_sands-_coast_-_panoramio.jpg/500px-Ibusuki_hot_sands-_coast_-_panoramio.jpg",
@@ -9622,6 +9622,1095 @@
    "lic": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "artist": "そらみみ"
+  },
+  "umi:上総一ノ宮_千葉県|一宮海岸・釣ヶ崎海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Tsurigasaki_Surfing_Beach.jpg/500px-Tsurigasaki_Surfing_Beach.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Tsurigasaki_Surfing_Beach.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Xser21"
+  },
+  "umi:下浜_秋田県|下浜海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/ShimohamaBeach2.jpg/500px-ShimohamaBeach2.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:ShimohamaBeach2.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Ippukucho"
+  },
+  "umi:越中宮崎_富山県|ヒスイ海岸（宮崎・境海岸）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/%E5%AE%AE%E5%B4%8E%E3%83%BB%E5%A2%83%E6%B5%B7%E5%B2%B8.jpg/500px-%E5%AE%AE%E5%B4%8E%E3%83%BB%E5%A2%83%E6%B5%B7%E5%B2%B8.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%AE%AE%E5%B4%8E%E3%83%BB%E5%A2%83%E6%B5%B7%E5%B2%B8.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Ubuhouse"
+  },
+  "umi:東浜_鳥取県|東浜海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%E6%9D%B1%E6%B5%9C%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4%EF%BC%88%E6%9D%B1%E6%B5%9C%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%82%88%E3%82%8A%EF%BC%89.png/500px-%E6%9D%B1%E6%B5%9C%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4%EF%BC%88%E6%9D%B1%E6%B5%9C%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%82%88%E3%82%8A%EF%BC%89.png",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B5%9C%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4%EF%BC%88%E6%9D%B1%E6%B5%9C%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%82%88%E3%82%8A%EF%BC%89.png",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Nawaika"
+  },
+  "umi:折生迫_宮崎県|鬼の洗濯板と堀切峠": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/2021-01-07_Aoshima_Island_%28Miyazaki%29Aerial_photography%E9%9D%92%E5%B3%B6_%28%E5%AE%AE%E5%B4%8E%E7%9C%8C%29DJI_0246_%282%29%E7%A9%BA%E6%92%AE.jpg/500px-2021-01-07_Aoshima_Island_%28Miyazaki%29Aerial_photography%E9%9D%92%E5%B3%B6_%28%E5%AE%AE%E5%B4%8E%E7%9C%8C%29DJI_0246_%282%29%E7%A9%BA%E6%92%AE.jpg",
+   "w": 500,
+   "h": 278,
+   "page": "https://commons.wikimedia.org/wiki/File:2021-01-07_Aoshima_Island_(Miyazaki)Aerial_photography%E9%9D%92%E5%B3%B6_(%E5%AE%AE%E5%B4%8E%E7%9C%8C)DJI_0246_(2)%E7%A9%BA%E6%92%AE.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "松岡明芳"
+  },
+  "umi:網田_熊本県|御輿来海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/%E5%BE%A1%E8%BC%BF%E6%9D%A5%E6%B5%B7%E5%B2%B8%E5%B1%95%E6%9C%9B%E6%89%8020210924-IMG_6952.jpg/500px-%E5%BE%A1%E8%BC%BF%E6%9D%A5%E6%B5%B7%E5%B2%B8%E5%B1%95%E6%9C%9B%E6%89%8020210924-IMG_6952.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%BE%A1%E8%BC%BF%E6%9D%A5%E6%B5%B7%E5%B2%B8%E5%B1%95%E6%9C%9B%E6%89%8020210924-IMG_6952.jpg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "くろふね"
+  },
+  "umi:西新_福岡県|シーサイドももち": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Seaside-momochi_20160731.jpg/500px-Seaside-momochi_20160731.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Seaside-momochi_20160731.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "新幹線"
+  },
+  "sakura:御成門_東京都|芝公園・増上寺": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/20110405-TokyoTower-Sakura01.jpg/500px-20110405-TokyoTower-Sakura01.jpg",
+   "w": 500,
+   "h": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:20110405-TokyoTower-Sakura01.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "東京太郎"
+  },
+  "sakura:茗荷谷_東京都|播磨坂さくら並木": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Myogadani%27s_sakura_alley_%2833005926908%29.jpg/500px-Myogadani%27s_sakura_alley_%2833005926908%29.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Myogadani%27s_sakura_alley_(33005926908).jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Raita Futo from Tokyo, Japan"
+  },
+  "sakura:江戸川橋_東京都|江戸川公園・神田川": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Kanda_River_and_cherry_blossoms_at_Edogawa_Bridge.jpg/500px-Kanda_River_and_cherry_blossoms_at_Edogawa_Bridge.jpg",
+   "w": 500,
+   "h": 343,
+   "page": "https://commons.wikimedia.org/wiki/File:Kanda_River_and_cherry_blossoms_at_Edogawa_Bridge.jpg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Kirin7739"
+  },
+  "sakura:清水公園_千葉県|清水公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Gate_of_Konj%C5%8D-in_temple%2C_Noda_-_Mar_20%2C_2016.jpg/500px-Gate_of_Konj%C5%8D-in_temple%2C_Noda_-_Mar_20%2C_2016.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Gate_of_Konj%C5%8D-in_temple,_Noda_-_Mar_20,_2016.jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Jose Mª Izquierdo Galiot"
+  },
+  "sakura:東山_京都府|平安神宮・岡崎疏水": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Cherry_blossoms_around_Lake_Biwa_Canal_from_Keiryu_Bridge.jpg/500px-Cherry_blossoms_around_Lake_Biwa_Canal_from_Keiryu_Bridge.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_around_Lake_Biwa_Canal_from_Keiryu_Bridge.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Kirin7739"
+  },
+  "sakura:近鉄郡山_奈良県|郡山城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/%E5%A4%A7%E5%92%8C%E9%83%A1%E5%B1%B1%E5%9F%8E_-_panoramio.jpg/500px-%E5%A4%A7%E5%92%8C%E9%83%A1%E5%B1%B1%E5%9F%8E_-_panoramio.jpg",
+   "w": 500,
+   "h": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%92%8C%E9%83%A1%E5%B1%B1%E5%9F%8E_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "shikabane taro"
+  },
+  "sakura:上野市_三重県|上野公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E4%BC%8A%E8%B3%80%E4%B8%8A%E9%87%8E%E5%9F%8E_-_panoramio_%283%29.jpg/500px-%E4%BC%8A%E8%B3%80%E4%B8%8A%E9%87%8E%E5%9F%8E_-_panoramio_%283%29.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%BC%8A%E8%B3%80%E4%B8%8A%E9%87%8E%E5%9F%8E_-_panoramio_(3).jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Toshimasa Kaige (tka…"
+  },
+  "sakura:東岡崎_愛知県|岡崎公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E5%B2%A1%E5%B4%8E%E5%85%AC%E5%9C%92_-_panoramio.jpg/500px-%E5%B2%A1%E5%B4%8E%E5%85%AC%E5%9C%92_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%B2%A1%E5%B4%8E%E5%85%AC%E5%9C%92_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "gundam2345"
+  },
+  "sakura:大垣_岐阜県|水門川の桜": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/%E5%A5%A5%E3%81%AE%E7%B4%B0%E9%81%93%E3%82%80%E3%81%99%E3%81%B3%E3%81%AE%E5%9C%B0%E3%81%AE%E6%98%A5%28Canal_in_Ogaki_with_Cherry_blossom%29_31_Mar%2C_2015_-_panoramio.jpg/500px-%E5%A5%A5%E3%81%AE%E7%B4%B0%E9%81%93%E3%82%80%E3%81%99%E3%81%B3%E3%81%AE%E5%9C%B0%E3%81%AE%E6%98%A5%28Canal_in_Ogaki_with_Cherry_blossom%29_31_Mar%2C_2015_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A5%A5%E3%81%AE%E7%B4%B0%E9%81%93%E3%82%80%E3%81%99%E3%81%B3%E3%81%AE%E5%9C%B0%E3%81%AE%E6%98%A5(Canal_in_Ogaki_with_Cherry_blossom)_31_Mar,_2015_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Hiroaki Kaneko"
+  },
+  "sakura:円山公園_北海道|円山公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Maruyama_Park_-_panoramio.jpg/500px-Maruyama_Park_-_panoramio.jpg",
+   "w": 500,
+   "h": 139,
+   "page": "https://commons.wikimedia.org/wiki/File:Maruyama_Park_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "t-konno"
+  },
+  "sakura:津山_岡山県|津山城跡（鶴山公園）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Kakuzan-Koen%2C_Park_-_panoramio.jpg/500px-Kakuzan-Koen%2C_Park_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Kakuzan-Koen,_Park_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Koichi Shibata"
+  },
+  "sakura:原爆ドーム前_広島県|平和記念公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/%E5%8E%9F%E7%88%86%E3%83%89%E3%83%BC%E3%83%A0%E3%81%AE%E6%A1%9C_%28Cherry_Blossoms_and_Atomic_Bomb_Dome%29_05_Apr%2C_2008_-_panoramio.jpg/500px-%E5%8E%9F%E7%88%86%E3%83%89%E3%83%BC%E3%83%A0%E3%81%AE%E6%A1%9C_%28Cherry_Blossoms_and_Atomic_Bomb_Dome%29_05_Apr%2C_2008_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%8E%9F%E7%88%86%E3%83%89%E3%83%BC%E3%83%A0%E3%81%AE%E6%A1%9C_(Cherry_Blossoms_and_Atomic_Bomb_Dome)_05_Apr,_2008_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Hiroaki Kaneko"
+  },
+  "sakura:道後公園_愛媛県|道後公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/%E3%81%8A%E8%8A%B1%E8%A6%8B_%2846762723974%29.jpg/500px-%E3%81%8A%E8%8A%B1%E8%A6%8B_%2846762723974%29.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%81%8A%E8%8A%B1%E8%A6%8B_(46762723974).jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "jens kuu from Dortmund, Germany"
+  },
+  "sakura:北上_岩手県|北上展勝地": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/%E5%8C%97%E4%B8%8A%E5%B1%95%E5%8B%9D%E5%9C%B0_%28Kitakami_Tensho-chi_Park%29_01_May%2C_2012_-_panoramio.jpg/500px-%E5%8C%97%E4%B8%8A%E5%B1%95%E5%8B%9D%E5%9C%B0_%28Kitakami_Tensho-chi_Park%29_01_May%2C_2012_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%B8%8A%E5%B1%95%E5%8B%9D%E5%9C%B0_(Kitakami_Tensho-chi_Park)_01_May,_2012_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Hiroaki Kaneko"
+  },
+  "sakura:井川さくら_秋田県|日本国花苑": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Blossom_of_the_Cerasus_serrulata_%E2%80%98Mollis%E2%80%99_%28aka._Prunus_%27Youkihi%27%29_2018.jpg/500px-Blossom_of_the_Cerasus_serrulata_%E2%80%98Mollis%E2%80%99_%28aka._Prunus_%27Youkihi%27%29_2018.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Blossom_of_the_Cerasus_serrulata_%E2%80%98Mollis%E2%80%99_(aka._Prunus_%27Youkihi%27)_2018.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "掬茶"
+  },
+  "sakura:大町西公園_宮城県|西公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/West_Park_%28Sendai%29_in_the_cherry_blossom_season.jpg/500px-West_Park_%28Sendai%29_in_the_cherry_blossom_season.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:West_Park_(Sendai)_in_the_cherry_blossom_season.jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "allegro Takahi"
+  },
+  "sakura:比治山下_広島県|比治山公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Rai_Sany%C5%8D_Buntoku-den_Memorial_Hall%2C_No.1.jpg/500px-Rai_Sany%C5%8D_Buntoku-den_Memorial_Hall%2C_No.1.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Rai_Sany%C5%8D_Buntoku-den_Memorial_Hall,_No.1.jpg",
+   "lic": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "かるちる"
+  },
+  "sakura:院庄_岡山県|作楽神社": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Sakura_jinja_-01.jpg/500px-Sakura_jinja_-01.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Sakura_jinja_-01.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Aimaimyi"
+  },
+  "sakura:安芸津_広島県|正福寺山公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/%E6%AD%A3%E7%A6%8F%E5%AF%BA%E5%B1%B1%E5%85%AC%E5%9C%92%E3%81%AE%E6%A1%9C%E3%81%A8%E4%B8%89%E6%B4%A5%E6%B9%BE_-_panoramio.jpg/500px-%E6%AD%A3%E7%A6%8F%E5%AF%BA%E5%B1%B1%E5%85%AC%E5%9C%92%E3%81%AE%E6%A1%9C%E3%81%A8%E4%B8%89%E6%B4%A5%E6%B9%BE_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A3%E7%A6%8F%E5%AF%BA%E5%B1%B1%E5%85%AC%E5%9C%92%E3%81%AE%E6%A1%9C%E3%81%A8%E4%B8%89%E6%B4%A5%E6%B9%BE_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Tillfirst Soilbackba…"
+  },
+  "sakura:備後庄原_広島県|上野公園（庄原）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/%E4%B8%8A%E9%87%8E%E7%B7%8F%E5%90%88%E5%85%AC%E5%9C%92_Ueno_park_-_panoramio.jpg/500px-%E4%B8%8A%E9%87%8E%E7%B7%8F%E5%90%88%E5%85%AC%E5%9C%92_Ueno_park_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E9%87%8E%E7%B7%8F%E5%90%88%E5%85%AC%E5%9C%92_Ueno_park_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "OS6"
+  },
+  "sakura:吾桑_高知県|桑田山の雪割り桜": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%E9%A0%88%E5%B4%8E%E5%B8%82%E6%A1%91%E7%94%B0%E5%B1%B1%E9%9B%AA%E5%89%B2%E3%82%8A%E6%A1%9C.jpg/500px-%E9%A0%88%E5%B4%8E%E5%B8%82%E6%A1%91%E7%94%B0%E5%B1%B1%E9%9B%AA%E5%89%B2%E3%82%8A%E6%A1%9C.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%A0%88%E5%B4%8E%E5%B8%82%E6%A1%91%E7%94%B0%E5%B1%B1%E9%9B%AA%E5%89%B2%E3%82%8A%E6%A1%9C.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Localguides tosa"
+  },
+  "sakura:家地川_高知県|家地川公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Iejigawa_Dam_2010.jpg/500px-Iejigawa_Dam_2010.jpg",
+   "w": 500,
+   "h": 374,
+   "page": "https://commons.wikimedia.org/wiki/File:Iejigawa_Dam_2010.jpg",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Navian"
+  },
+  "sakura:長者原_福岡県|駕与丁公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Hanami_at_Kayoichou_Park%2C_Fukuoka%3B_April_2016_%2811%29.jpg/500px-Hanami_at_Kayoichou_Park%2C_Fukuoka%3B_April_2016_%2811%29.jpg",
+   "w": 500,
+   "h": 331,
+   "page": "https://commons.wikimedia.org/wiki/File:Hanami_at_Kayoichou_Park,_Fukuoka;_April_2016_(11).jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "yuki5287"
+  },
+  "sakura:牧_大分県|大分縣護國神社": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Oita_Ken_Gokoku_Shrine_20200408_03.jpg/500px-Oita_Ken_Gokoku_Shrine_20200408_03.jpg",
+   "w": 500,
+   "h": 355,
+   "page": "https://commons.wikimedia.org/wiki/File:Oita_Ken_Gokoku_Shrine_20200408_03.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Project Kei"
+  },
+  "sakura:筑前垣生_福岡県|垣生公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Enjubashi_Bridge_on_pond_of_Habu_Shrine.jpg/500px-Enjubashi_Bridge_on_pond_of_Habu_Shrine.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Enjubashi_Bridge_on_pond_of_Habu_Shrine.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ (Soramimi)"
+  },
+  "sakura:大村_長崎県|大村公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%E5%A4%A7%E6%9D%91%E5%85%AC%E5%9C%922_-_panoramio.jpg/500px-%E5%A4%A7%E6%9D%91%E5%85%AC%E5%9C%922_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%9D%91%E5%85%AC%E5%9C%922_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "sk01"
+  },
+  "sakura:本川越_埼玉県|新河岸川の桜": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Kawagoe_Boating_In_Shingashi_River_1.jpg/500px-Kawagoe_Boating_In_Shingashi_River_1.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Kawagoe_Boating_In_Shingashi_River_1.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Original uploader was 京浜にけ at ja.wikipedia"
+  },
+  "sakura:近鉄奈良_奈良県|奈良公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Nara_Japan_1.jpg/500px-Nara_Japan_1.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Nara_Japan_1.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Humanoid one"
+  },
+  "sakura:江波_広島県|江波山公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/%E3%83%92%E3%83%AD%E3%82%B7%E3%83%9E%E3%82%A8%E3%83%90%E3%83%A4%E3%83%9E%E3%82%B6%E3%82%AF%E3%83%A901.JPG/500px-%E3%83%92%E3%83%AD%E3%82%B7%E3%83%9E%E3%82%A8%E3%83%90%E3%83%A4%E3%83%9E%E3%82%B6%E3%82%AF%E3%83%A901.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%83%92%E3%83%AD%E3%82%B7%E3%83%9E%E3%82%A8%E3%83%90%E3%83%A4%E3%83%9E%E3%82%B6%E3%82%AF%E3%83%A901.JPG",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Taisyo"
+  },
+  "sakura:木次_島根県|斐伊川堤防桜並木": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/%E6%96%90%E4%BC%8A%E5%B7%9D%E5%A0%A4%E9%98%B2%E6%A1%9C%E4%B8%A6%E6%9C%A8%EF%BC%92.JPG/500px-%E6%96%90%E4%BC%8A%E5%B7%9D%E5%A0%A4%E9%98%B2%E6%A1%9C%E4%B8%A6%E6%9C%A8%EF%BC%92.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%96%90%E4%BC%8A%E5%B7%9D%E5%A0%A4%E9%98%B2%E6%A1%9C%E4%B8%A6%E6%9C%A8%EF%BC%92.JPG",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "（Boowytakuya）"
+  },
+  "sakura:石手川公園_愛媛県|石手川公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ishitegawa_Park_Station_20240522_%283%29.jpg/500px-Ishitegawa_Park_Station_20240522_%283%29.jpg",
+   "w": 500,
+   "h": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Ishitegawa_Park_Station_20240522_(3).jpg",
+   "lic": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "CT-May"
+  },
+  "hanabi:西立川_東京都|立川まつり 国営昭和記念公園花火大会": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/140726_%E7%AB%8B%E5%B7%9D%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A-150_%2814771282052%29.jpg/500px-140726_%E7%AB%8B%E5%B7%9D%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A-150_%2814771282052%29.jpg",
+   "w": 500,
+   "h": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:140726_%E7%AB%8B%E5%B7%9D%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A-150_(14771282052).jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "ajari"
+  },
+  "hanabi:池田_大阪府|猪名川花火大会": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Inagawa_Hanabi.jpeg/500px-Inagawa_Hanabi.jpeg",
+   "w": 500,
+   "h": 459,
+   "page": "https://commons.wikimedia.org/wiki/File:Inagawa_Hanabi.jpeg",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Skate-song at Japanese Wikipedia"
+  },
+  "hanabi:大波止_長崎県|ながさきみなとまつり": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/FireworksInNagasaki.JPG/500px-FireworksInNagasaki.JPG",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:FireworksInNagasaki.JPG",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Luck-one,Japanese Luckone"
+  },
+  "hanabi:北柏_千葉県|手賀沼花火大会": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Lake_Teganuma_Fireworks_Festival_2014.jpg/500px-Lake_Teganuma_Fireworks_Festival_2014.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Lake_Teganuma_Fireworks_Festival_2014.jpg",
+   "lic": "CC BY-SA 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Takarkey"
+  },
+  "hanabi:小見川_千葉県|水郷おみがわ花火大会": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Omigawa-fireworks.JPG/500px-Omigawa-fireworks.JPG",
+   "w": 500,
+   "h": 548,
+   "page": "https://commons.wikimedia.org/wiki/File:Omigawa-fireworks.JPG",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "アリオト"
+  },
+  "hanabi:柏崎_新潟県|ぎおん柏崎まつり 海の大花火大会": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Kashiwazaki_fireworks_1.jpg/500px-Kashiwazaki_fireworks_1.jpg",
+   "w": 500,
+   "h": 336,
+   "page": "https://commons.wikimedia.org/wiki/File:Kashiwazaki_fireworks_1.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Nihongo1234"
+  },
+  "hanabi:小坂井_愛知県|菟足神社の風まつり 手筒花火": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Toyokawatezutsu.jpg/500px-Toyokawatezutsu.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Toyokawatezutsu.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Bariston"
+  },
+  "momiji:長谷寺_奈良県|長谷寺": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%E9%95%B7%E8%B0%B7%E5%AF%BA_-_panoramio_%283%29.jpg/500px-%E9%95%B7%E8%B0%B7%E5%AF%BA_-_panoramio_%283%29.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%95%B7%E8%B0%B7%E5%AF%BA_-_panoramio_(3).jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "alonfloc"
+  },
+  "momiji:養老_岐阜県|養老公園・養老の滝": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Yoro_Falls_11-12_%282024%29.jpg/500px-Yoro_Falls_11-12_%282024%29.jpg",
+   "w": 500,
+   "h": 666,
+   "page": "https://commons.wikimedia.org/wiki/File:Yoro_Falls_11-12_(2024).jpg",
+   "lic": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Alpsdake"
+  },
+  "momiji:奥大井湖上_静岡県|奥大井湖上駅": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Hikyo_wo_Hashiru_20210923.jpg/500px-Hikyo_wo_Hashiru_20210923.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Hikyo_wo_Hashiru_20210923.jpg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "9689tatsuya"
+  },
+  "momiji:高岡_富山県|高岡古城公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/001103%E9%AB%98%E5%B2%A1%E5%8F%A4%E5%9F%8E%E5%85%AC%E5%9C%92_-_panoramio.jpg/500px-001103%E9%AB%98%E5%B2%A1%E5%8F%A4%E5%9F%8E%E5%85%AC%E5%9C%92_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:001103%E9%AB%98%E5%B2%A1%E5%8F%A4%E5%9F%8E%E5%85%AC%E5%9C%92_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "daizukan"
+  },
+  "momiji:大街道_愛媛県|松山城": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Matsuyama_Castle_Tower_3_%28Iyo%29_JAPAN.JPG/500px-Matsuyama_Castle_Tower_3_%28Iyo%29_JAPAN.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Matsuyama_Castle_Tower_3_(Iyo)_JAPAN.JPG",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Jyo81 (ja:User)"
+  },
+  "momiji:北金ヶ沢_青森県|北金ヶ沢のイチョウ": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Kitakanegasawa_no_Ooichou_Big_Yellow2019_B.jpg/500px-Kitakanegasawa_no_Ooichou_Big_Yellow2019_B.jpg",
+   "w": 500,
+   "h": 355,
+   "page": "https://commons.wikimedia.org/wiki/File:Kitakanegasawa_no_Ooichou_Big_Yellow2019_B.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "あおもりくま(Aomorikuma)"
+  },
+  "momiji:ゆだ錦秋湖_岩手県|錦秋湖": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Lake_kinshuko.JPG/500px-Lake_kinshuko.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Lake_kinshuko.JPG",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "河川一等兵"
+  },
+  "momiji:来迎寺_新潟県|もみじ園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Momijien_2006_004.jpg/500px-Momijien_2006_004.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Momijien_2006_004.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "artist": "Kropsoq"
+  },
+  "momiji:三滝_広島県|三瀧寺": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Mitaki-dera_Taho-to.jpg/500px-Mitaki-dera_Taho-to.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Mitaki-dera_Taho-to.jpg",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "大江万里"
+  },
+  "momiji:中多久_佐賀県|西渓公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Autumn_garden_at_Seikei_Park_2016-10-14.jpg/500px-Autumn_garden_at_Seikei_Park_2016-10-14.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Autumn_garden_at_Seikei_Park_2016-10-14.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Pekachu"
+  },
+  "momiji:甲府_山梨県|舞鶴城公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/%E8%88%9E%E9%B6%B4%E5%9F%8E_-_panoramio_%284%29.jpg/500px-%E8%88%9E%E9%B6%B4%E5%9F%8E_-_panoramio_%284%29.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%88%9E%E9%B6%B4%E5%9F%8E_-_panoramio_(4).jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "funk bass"
+  },
+  "momiji:尾道_広島県|千光寺公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Senkouji_Temple%2C_Onomichi_City%3B_November_2018_%2801%29.jpg/500px-Senkouji_Temple%2C_Onomichi_City%3B_November_2018_%2801%29.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Senkouji_Temple,_Onomichi_City;_November_2018_(01).jpg",
+   "lic": "CC BY-SA 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "wongwt"
+  },
+  "onsen:登別_北海道|登別温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Noboribetsu_hot_spring_jigokudani_20130503.jpg/500px-Noboribetsu_hot_spring_jigokudani_20130503.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Noboribetsu_hot_spring_jigokudani_20130503.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "メルビル"
+  },
+  "onsen:大石田_山形県|銀山温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg/500px-Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "さかおり"
+  },
+  "onsen:湯河原_神奈川県|湯河原温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Fujiki_river_-_Yugawara_onsen.jpg/500px-Fujiki_river_-_Yugawara_onsen.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Fujiki_river_-_Yugawara_onsen.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Quercus acuta"
+  },
+  "onsen:長野原草津口_群馬県|草津温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/2023.04.26_Yubatake_%28Kusatsu_Onsen%29.jpg/500px-2023.04.26_Yubatake_%28Kusatsu_Onsen%29.jpg",
+   "w": 500,
+   "h": 220,
+   "page": "https://commons.wikimedia.org/wiki/File:2023.04.26_Yubatake_(Kusatsu_Onsen).jpg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "YedidyaPopper"
+  },
+  "onsen:渋川_群馬県|伊香保温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Ikaho_Onsen_Stone_Steps.jpg/500px-Ikaho_Onsen_Stone_Steps.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Ikaho_Onsen_Stone_Steps.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Qurren"
+  },
+  "onsen:中之条_群馬県|四万温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/%E7%A9%8D%E5%96%84%E9%A4%A8%E6%9C%AC%E9%A4%A8_%E4%B8%AD%E4%B9%8B%E6%9D%A1_2013_%289994399714%29.jpg/500px-%E7%A9%8D%E5%96%84%E9%A4%A8%E6%9C%AC%E9%A4%A8_%E4%B8%AD%E4%B9%8B%E6%9D%A1_2013_%289994399714%29.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%A9%8D%E5%96%84%E9%A4%A8%E6%9C%AC%E9%A4%A8_%E4%B8%AD%E4%B9%8B%E6%9D%A1_2013_(9994399714).jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Kentaro Ohno from Tokyo, Japan"
+  },
+  "onsen:那須塩原_栃木県|塩原温泉郷": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Yuppo_no_Sato.JPG/500px-Yuppo_no_Sato.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Yuppo_no_Sato.JPG",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Abasaa"
+  },
+  "onsen:東武日光_栃木県|奥日光湯元温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Yumoto%2C_Nikko_National_Park%2C_Tochigi%2C_Japan.jpg/500px-Yumoto%2C_Nikko_National_Park%2C_Tochigi%2C_Japan.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Yumoto,_Nikko_National_Park,_Tochigi,_Japan.jpg",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Daderot"
+  },
+  "onsen:湯西川温泉_栃木県|湯西川温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Heikesyuraku2011-10-23.jpg/500px-Heikesyuraku2011-10-23.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Heikesyuraku2011-10-23.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Sidelines"
+  },
+  "onsen:網代_静岡県|網代温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Entrance_to_Ajiro_Onsen.JPG/500px-Entrance_to_Ajiro_Onsen.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Entrance_to_Ajiro_Onsen.JPG",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Abasaa"
+  },
+  "onsen:川根温泉笹間渡_静岡県|川根温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/JNR_C11_190_20140824_001.jpg/500px-JNR_C11_190_20140824_001.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:JNR_C11_190_20140824_001.jpg",
+   "lic": "CC BY 2.1 jp",
+   "licUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en",
+   "artist": "ウツダー"
+  },
+  "onsen:接岨峡温泉_静岡県|接岨峡温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Sessobikyo-Onsen-Kaikan.JPG/500px-Sessobikyo-Onsen-Kaikan.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Sessobikyo-Onsen-Kaikan.JPG",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "NY066"
+  },
+  "onsen:葭池温泉前_山梨県|葭之池温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Yosinoike.jpg/500px-Yosinoike.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Yosinoike.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Yatukiyurei"
+  },
+  "onsen:湯田中_長野県|渋温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/%E6%B8%8B%E6%B8%A9%E6%B3%89_%E9%87%91%E5%85%B7%E5%B1%8B%E3%83%BB%E5%A4%9C%E6%99%AF.jpg/500px-%E6%B8%8B%E6%B8%A9%E6%B3%89_%E9%87%91%E5%85%B7%E5%B1%8B%E3%83%BB%E5%A4%9C%E6%99%AF.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B8%8B%E6%B8%A9%E6%B3%89_%E9%87%91%E5%85%B7%E5%B1%8B%E3%83%BB%E5%A4%9C%E6%99%AF.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "ほっきー"
+  },
+  "onsen:修善寺_静岡県|修善寺温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/181124_Shuzenji_Onsen_Izu_Shizuoka_pref_Japan01s3.jpg/500px-181124_Shuzenji_Onsen_Izu_Shizuoka_pref_Japan01s3.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:181124_Shuzenji_Onsen_Izu_Shizuoka_pref_Japan01s3.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "663highland"
+  },
+  "onsen:飯山_長野県|野沢温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%22Oyu%22_in_Nozawa_Onsen.jpg/500px-%22Oyu%22_in_Nozawa_Onsen.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%22Oyu%22_in_Nozawa_Onsen.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "小石川人晃"
+  },
+  "onsen:加賀温泉_石川県|山代温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Ko-Soyu_ac_%281%29.jpg/500px-Ko-Soyu_ac_%281%29.jpg",
+   "w": 500,
+   "h": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:Ko-Soyu_ac_(1).jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Asturio Cantabrio"
+  },
+  "onsen:加賀温泉_石川県|山中温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/260606_Kikuno-yu_Yamanaka_Onsen_Kaga_Ishikawa_pref_Japan01s3.jpg/500px-260606_Kikuno-yu_Yamanaka_Onsen_Kaga_Ishikawa_pref_Japan01s3.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:260606_Kikuno-yu_Yamanaka_Onsen_Kaga_Ishikawa_pref_Japan01s3.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "663highland"
+  },
+  "onsen:浜坂_兵庫県|浜坂温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hamasaka_onsen06nt3200.jpg/500px-Hamasaka_onsen06nt3200.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Hamasaka_onsen06nt3200.jpg",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "onsen:松江しんじ湖温泉_島根県|松江しんじ湖温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Matsue-shinjiko-onsen_sta01s4592.jpg/500px-Matsue-shinjiko-onsen_sta01s4592.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Matsue-shinjiko-onsen_sta01s4592.jpg",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "onsen:浜村_鳥取県|浜村温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Hamamura_onsen05nt3200.jpg/500px-Hamamura_onsen05nt3200.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Hamamura_onsen05nt3200.jpg",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "onsen:松崎_鳥取県|東郷温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Togo_Onsen05bs3200.jpg/500px-Togo_Onsen05bs3200.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Togo_Onsen05bs3200.jpg",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "onsen:人吉温泉_熊本県|人吉温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Hitoyoshi_Onsen_Moto-yu_2024.jpg/500px-Hitoyoshi_Onsen_Moto-yu_2024.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Hitoyoshi_Onsen_Moto-yu_2024.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "ja:User:Sanjo"
+  },
+  "onsen:亀川_大分県|亀川温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Beppu_Chinoike-jigoku01n4272.jpg/500px-Beppu_Chinoike-jigoku01n4272.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Beppu_Chinoike-jigoku01n4272.jpg",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "onsen:京町温泉_宮崎県|京町温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Hutsuka-ichi_Market%2CKyomachi-Spa%2CEbino-city%2CJapan.jpg/500px-Hutsuka-ichi_Market%2CKyomachi-Spa%2CEbino-city%2CJapan.jpg",
+   "w": 500,
+   "h": 335,
+   "page": "https://commons.wikimedia.org/wiki/File:Hutsuka-ichi_Market,Kyomachi-Spa,Ebino-city,Japan.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Katorisi"
+  },
+  "onsen:日当山_鹿児島県|日当山温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Hinatayama_Kagoshima_Japan.jpg/500px-Hinatayama_Kagoshima_Japan.jpg",
+   "w": 500,
+   "h": 615,
+   "page": "https://commons.wikimedia.org/wiki/File:Hinatayama_Kagoshima_Japan.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "artist": "Amoriver Information"
+  },
+  "onsen:湯之元_鹿児島県|湯之元温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Yunomoto_Onsen_5.jpg/500px-Yunomoto_Onsen_5.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Yunomoto_Onsen_5.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "島児鹿"
+  },
+  "onsen:島原港_長崎県|島原温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/140321_Hotel_Nampuro_Shimabara_Nagasaki_pref_Japan01s5.jpg/500px-140321_Hotel_Nampuro_Shimabara_Nagasaki_pref_Japan01s5.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:140321_Hotel_Nampuro_Shimabara_Nagasaki_pref_Japan01s5.jpg",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "onsen:嬉野温泉_佐賀県|嬉野温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Ureshino_Onsen_Siebold-no-yu.jpg/500px-Ureshino_Onsen_Siebold-no-yu.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Ureshino_Onsen_Siebold-no-yu.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "STA3816"
+  },
+  "onsen:ほっとゆだ_岩手県|湯田温泉峡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/JR_Hottoyuda_sta_001.jpg/500px-JR_Hottoyuda_sta_001.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:JR_Hottoyuda_sta_001.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "東京特許許可局"
+  },
+  "onsen:小涌谷_神奈川県|小涌谷温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Chisuji_Falls_04.jpg/500px-Chisuji_Falls_04.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Chisuji_Falls_04.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Σ64"
+  },
+  "onsen:熱海_静岡県|熱海温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/230127_Oyu_Atami_Onsen_Atami_Japan01s3.jpg/500px-230127_Oyu_Atami_Onsen_Atami_Japan01s3.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:230127_Oyu_Atami_Onsen_Atami_Japan01s3.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "663highland"
+  },
+  "onsen:越後湯沢_新潟県|越後湯沢温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Echigo-Yuzawa%2C_Niigata_2022-08-10.jpg/500px-Echigo-Yuzawa%2C_Niigata_2022-08-10.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Echigo-Yuzawa,_Niigata_2022-08-10.jpg",
+   "lic": "CC BY-SA 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Koichi Hayakawa"
+  },
+  "onsen:長門湯本_山口県|長門湯本温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Otani_Sanso_ryokan.jpg/500px-Otani_Sanso_ryokan.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Otani_Sanso_ryokan.jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Raita Futo"
+  },
+  "castle:国府多賀城_宮城県|多賀城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Reconstructed_south_gate_of_Taga_Castle_%28Tagajo%29_202409b.jpg/500px-Reconstructed_south_gate_of_Taga_Castle_%28Tagajo%29_202409b.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Reconstructed_south_gate_of_Taga_Castle_(Tagajo)_202409b.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "掬茶"
+  },
+  "castle:矢幅_岩手県|徳丹城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Tokutan_Castle_site.jpg/500px-Tokutan_Castle_site.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Tokutan_Castle_site.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "MChew"
+  },
+  "castle:二戸_岩手県|九戸城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Kunohejou001.jpg/500px-Kunohejou001.jpg",
+   "w": 500,
+   "h": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:Kunohejou001.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Satoshin at Japanese Wikipedia"
+  },
+  "castle:浪岡_青森県|浪岡城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Namioka_Castle_site.jpg/500px-Namioka_Castle_site.jpg",
+   "w": 500,
+   "h": 357,
+   "page": "https://commons.wikimedia.org/wiki/File:Namioka_Castle_site.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "MChew"
+  },
+  "castle:センター南_神奈川県|茅ヶ崎城址公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Chigasaki-castle_Park%28Yokohama%29.JPG/500px-Chigasaki-castle_Park%28Yokohama%29.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Chigasaki-castle_Park(Yokohama).JPG",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "おにく"
+  },
+  "castle:京王片倉_東京都|片倉城跡公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Katakura_castle_karabori.jpg/500px-Katakura_castle_karabori.jpg",
+   "w": 500,
+   "h": 335,
+   "page": "https://commons.wikimedia.org/wiki/File:Katakura_castle_karabori.jpg",
+   "lic": "CC BY-SA 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "artist": "by Monado"
+  },
+  "castle:早川_神奈川県|石垣山一夜城": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ishigakiyama_Castle_Park_05.JPG/500px-Ishigakiyama_Castle_Park_05.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Ishigakiyama_Castle_Park_05.JPG",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Tak1701d"
+  },
+  "castle:市役所前_愛知県|吉田城（豊橋公園）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Yoshida_Castle_%28Aichi%29_5.jpg/500px-Yoshida_Castle_%28Aichi%29_5.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Yoshida_Castle_(Aichi)_5.jpg",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Lombroso"
+  },
+  "castle:膳所本町_滋賀県|膳所城跡公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Zeze_castle_2.jpg/500px-Zeze_castle_2.jpg",
+   "w": 500,
+   "h": 335,
+   "page": "https://commons.wikimedia.org/wiki/File:Zeze_castle_2.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "by Monado"
+  },
+  "castle:玉江_山口県|萩城跡（指月公園）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Hagi_Castle_-Honmaru.jpg/500px-Hagi_Castle_-Honmaru.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Hagi_Castle_-Honmaru.jpg",
+   "lic": "CC BY-SA 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "renfield kuroda from Tokyo, Japan"
+  },
+  "castle:道後公園_愛媛県|湯築城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Yuzukijo_11.JPG/500px-Yuzukijo_11.JPG",
+   "w": 500,
+   "h": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:Yuzukijo_11.JPG",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Reggaeman"
+  },
+  "castle:大村_長崎県|玖島城跡（大村公園）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Omura_Jinja_nagasaki_Jpn_2008.jpg/500px-Omura_Jinja_nagasaki_Jpn_2008.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Omura_Jinja_nagasaki_Jpn_2008.jpg",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "ja:User:Sanjo"
+  },
+  "castle:竹橋_東京都|江戸城跡（皇居東御苑）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Fujimi-yagura_191009a.jpg/500px-Fujimi-yagura_191009a.jpg",
+   "w": 500,
+   "h": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Fujimi-yagura_191009a.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "江戸村のとくぞう"
+  },
+  "shotengai:新豊橋_愛知県|水上ビル": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Toyohashi_Buildings_ac.jpg/500px-Toyohashi_Buildings_ac.jpg",
+   "w": 500,
+   "h": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:Toyohashi_Buildings_ac.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Asturio Cantabrio"
+  },
+  "shotengai:尼ヶ坂_愛知県|SAKUMACHI商店街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/SAKUMACHI_Shopping_Street_20190328-02.jpg/500px-SAKUMACHI_Shopping_Street_20190328-02.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:SAKUMACHI_Shopping_Street_20190328-02.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "円周率３パーセント"
+  },
+  "shotengai:名古屋城_愛知県|金シャチ横丁": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kinshachi_Yokocho.jpg/500px-Kinshachi_Yokocho.jpg",
+   "w": 500,
+   "h": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:Kinshachi_Yokocho.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Bariston"
+  },
+  "shotengai:東山_京都府|古川町商店街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Furukawachosyoutenngai.jpg/500px-Furukawachosyoutenngai.jpg",
+   "w": 500,
+   "h": 282,
+   "page": "https://commons.wikimedia.org/wiki/File:Furukawachosyoutenngai.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Simiwiki55"
+  },
+  "shotengai:立町_広島県|金座街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/%E9%87%91%E5%BA%A7%E8%A1%97.jpg/500px-%E9%87%91%E5%BA%A7%E8%A1%97.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E5%BA%A7%E8%A1%97.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Carpryobi"
+  },
+  "shotengai:平和通_福岡県|魚町銀天街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Uomachi_Gintengai-02.JPG/500px-Uomachi_Gintengai-02.JPG",
+   "w": 500,
+   "h": 379,
+   "page": "https://commons.wikimedia.org/wiki/File:Uomachi_Gintengai-02.JPG",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Wiki591801"
+  },
+  "shotengai:佐世保中央_長崎県|さるくシティ4○3": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Saseboyonkachou.jpg/500px-Saseboyonkachou.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Saseboyonkachou.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "artist": "Own work"
+  },
+  "shotengai:西新_福岡県|西新商店街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Nishijin_shopping_street_by_LWY_in_Fukuoka.jpg/500px-Nishijin_shopping_street_by_LWY_in_Fukuoka.jpg",
+   "w": 500,
+   "h": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:Nishijin_shopping_street_by_LWY_in_Fukuoka.jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "LWY from Nishijin Chuo Shotengai (Nishijin Central Shopping "
+  },
+  "shotengai:吉原本町_静岡県|吉原商店街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Research_survey_Honichi_Building_1961_2.png/500px-Research_survey_Honichi_Building_1961_2.png",
+   "w": 500,
+   "h": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:Research_survey_Honichi_Building_1961_2.png",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "文化庁"
+  },
+  "shotengai:高山_岐阜県|飛騨高山の古い町並み": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/260923_Sanmachi_Takayama_Japan04s3.jpg/500px-260923_Sanmachi_Takayama_Japan04s3.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:260923_Sanmachi_Takayama_Japan04s3.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "663highland"
+  },
+  "yama:会津蒲生_福島県|蒲生岳": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Tadamigawa.jpg/500px-Tadamigawa.jpg",
+   "w": 500,
+   "h": 373,
+   "page": "https://commons.wikimedia.org/wiki/File:Tadamigawa.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "artist": "Kouchiumi"
+  },
+  "yama:芦屋川_兵庫県|六甲山": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Mt_rokko01s2816.jpg/500px-Mt_rokko01s2816.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Mt_rokko01s2816.jpg",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "yama:中山観音_兵庫県|中山（中山最高峰）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nakayama_%28Hyogo%291.jpg/500px-Nakayama_%28Hyogo%291.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Nakayama_(Hyogo)1.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "KENPEI"
+  },
+  "yama:教育大前_福岡県|城山（宗像）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Kumanokoshiike_Pond_and_Mount_Joyama_2.jpg/500px-Kumanokoshiike_Pond_and_Mount_Joyama_2.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Kumanokoshiike_Pond_and_Mount_Joyama_2.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ"
+  },
+  "yama:久留米大学前_福岡県|高良山": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Koura_san.JPG/500px-Koura_san.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Koura_san.JPG",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Nissy-KITAQ"
+  },
+  "yama:柏原_滋賀県|霊仙山": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Mount_Ibuki_from_Mount_Ryozen_%282015-02-21_s2%29.JPG/500px-Mount_Ibuki_from_Mount_Ryozen_%282015-02-21_s2%29.JPG",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Mount_Ibuki_from_Mount_Ryozen_(2015-02-21_s2).JPG",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Alpsdake"
+  },
+  "koen:一ノ関_岩手県|釣山公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Ichinoseki_City_Center_from_Tsuriyama_Park_202606.jpg/500px-Ichinoseki_City_Center_from_Tsuriyama_Park_202606.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Ichinoseki_City_Center_from_Tsuriyama_Park_202606.jpg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "とらもん192"
   }
  }
 }
