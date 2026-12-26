@@ -19,8 +19,13 @@ const _lum = (h) => { const [r, g, b] = _rgb(h).map((v) => { v /= 255; return v 
 const mix = (h, w, t) => '#' + _rgb(h).map((v, i) => Math.round(v + (_rgb(w)[i] - v) * t).toString(16).padStart(2, '0')).join('');
 const inkOn = (h) => (_lum(h) > 0.38 ? '#1F2A44' : '#FFFFFF');
 // 路線の色から、そのページの色を作る（薄い下地・蛍光ペン・文字に使える濃さ）
+const _hs = (h) => { const [r, g, b] = _rgb(h).map((v) => v / 255), x = Math.max(r, g, b), d = x - Math.min(r, g, b); const u = !d ? 0 : x === r ? ((g - b) / d + 6) % 6 : x === g ? (b - r) / d + 2 : (r - g) / d + 4; return { h: u * 60, s: x ? d / x : 0, v: x }; };
 function themeVars(c) {
-  let d = c; for (let i = 0; i < 12 && _lum(d) > 0.17; i++) d = mix(d, '#1F2A44', 0.14);
+  const q = _hs(c);
+  // 灰色や黒の路線：帯は路線の色のまま、文字と蛍光ペンだけ青にする（灰色の文字は「押せない」ように見える）
+  if (q.s < 0.2 || q.v < 0.2) return `--c:${c};--ct:${inkOn(c)};--cd:#26698F;--c1:#EDF5FA;--c3:#C6E0F0`;
+  const to = q.h > 38 && q.h < 74 ? '#A34E00' : '#1F2A44';   // 黄色は、にごったオリーブ色にせず、こげた琥珀色へ
+  let d = c; for (let i = 0; i < 14 && _lum(d) > 0.17; i++) d = mix(d, to, 0.14);
   return `--c:${c};--ct:${inkOn(c)};--cd:${d};--c1:${mix(c, '#FFFFFF', 0.86)};--c3:${mix(c, '#FFFFFF', 0.62)}`;
 }
 const hashOf = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
@@ -34,6 +39,8 @@ function splitLine(l) {
 let T = null;   // server.js の道具
 const RK = ['S', 'A', 'B', 'C', 'D'];
 
+// 日本語の改行位置：ひらがな・句読点のあとに漢字・カタカナ・英数が来る所でだけ折り返す
+const phr = (t) => T.esc(t).replace(/([ぁ-ん、。」』）！？])(?=[々一-龠ァ-ヶA-Za-z0-9「『（])/g, '$1<wbr>').replace(/（[^（）<>]{1,12}）|「[^「」<>]{1,12}」/g, '<span class="nb">$&</span>');
 // ── 駅名標（全ページの頭）──────────────────────────
 //   o = { over, name, under, colors[], left, right }  left/right = { href, t, s }
 function sign(o) {
@@ -76,7 +83,9 @@ function story(o) {   // { key, title, text, stations, skip, extra }
   if (b) { if (paras.length && b.length < 24) paras[paras.length - 1] += b; else paras.push(b); }
   const all = paras.join('\n');
   const linked = linkStations(all, o.stations, o.skip).split('\n');
-  return `<section class="story"><h2>${T.esc(o.title)}</h2><div class="stc"><div class="sth"><p class="stl${lead.length > 44 ? ' s' : ''}"><span>${T.esc(lead.replace(/。$/, ''))}</span></p>${megu(o.key)}</div>${linked.map((x) => `<p>${x}</p>`).join('')}${o.extra || ''}</div></section>`;
+  // 書き出しの最後の（2026年現在）は小さく
+  const m = lead.replace(/。$/, '').match(/^(.*?)(（\d{4}年(?:現在)?）)?$/);
+  return `<section class="story"><div class="sth"><h2 class="phr">${phr(o.title)}</h2>${megu(o.key)}</div><div class="stc"><p class="stl phr${m[1].length > 44 ? ' s' : ''}"><span>${phr(m[1])}</span>${m[2] ? `<small>${m[2]}</small>` : ''}</p>${linked.map((x) => `<p>${x.replace(/([^<>&;]{6})$/, '<span class="nw">$1</span>')}</p>`).join('')}${o.extra || ''}</div></section>`;
 }
 
 // ── 街なみ（駅を並べて、街力の高さのビルを建てる）──────────
@@ -90,14 +99,15 @@ function around(st, by, k) {
   }
   return best && best.g.length >= 3 ? best : null;
 }
-function streetscape(groups, o) {   // groups=[[station…]…]  o={title,sub,color,me}
+function streetscape(groups, o) {
+  if (groups.flat().length <= 6) o = { ...o, sub: String(o.sub).replace('横にすべらせて、ひと駅ずつ。', '').replace('横にすべらせて、', '') };   // groups=[[station…]…]  o={title,sub,color,me}
   const color = o.color || GREY;
   const cell = (st) => {
     const s = T.scoreOf(st.id) || { score: 0, rank: 'D' };
     const h = Math.round(18 + (s.score / 1000) * 122);
     return `<a class="bx${st.id === o.me ? ' me' : ''}" href="${T.stationUrl(st)}" style="--h:${h}px;--r:${T.RANK_COLOR[s.rank] || '#888'}"><b>${s.score}</b><i class="t${hashOf(st.id) % 5}"></i><u></u><span${st.name.length > 7 ? ' class="s"' : ''}>${T.esc(st.name)}</span></a>`;
   };
-  return `<section class="town" style="${themeVars(color)}"><div class="twh"><h2>${T.esc(o.title)}</h2><p>${T.esc(o.sub)}</p></div>
+  return `<section class="town" style="${themeVars(color)}"><div class="twh"><h2>${T.esc(o.title)}</h2><p class="phr">${phr(o.sub)}</p></div>
 <div class="tws" tabindex="0" role="group" aria-label="${T.esc(o.title)}（横にスクロール）" style="--nh:${Math.max(...groups.flat().map((s) => Math.min(170, 12 + s.name.length * (s.name.length > 7 ? 12.8 : 16.8)))).toFixed(0)}px;--mh:${Math.max(...groups.flat().map((s) => Math.round(30 + ((T.scoreOf(s.id) || { score: 0 }).score / 1000) * 122)))}px"><div class="twr"><div class="trn" aria-hidden="true"><svg viewBox="0 0 92 34" width="92" height="34"><rect x="1" y="3" width="90" height="25" rx="9" fill="#fff"/><path d="M10 3h72a9 9 0 0 1 9 9v7H1v-7a9 9 0 0 1 9-9Z" fill="${color}"/><g fill="#fff"><rect x="8" y="8" width="13" height="8" rx="2"/><rect x="25" y="8" width="13" height="8" rx="2"/><rect x="42" y="8" width="13" height="8" rx="2"/><rect x="59" y="8" width="13" height="8" rx="2"/></g><path d="M77 8h5a5 5 0 0 1 5 5v3H77z" fill="#1F2A44" opacity=".75"/><circle cx="87" cy="23" r="1.8" fill="#FFD66B"/><g fill="#1F2A44"><circle cx="19" cy="29" r="4"/><circle cx="31" cy="29" r="4"/><circle cx="61" cy="29" r="4"/><circle cx="73" cy="29" r="4"/></g></svg></div>${groups.map((g, i) => `<div class="twg">${i && o.branch !== false ? '<em>ここから分かれる</em>' : ''}${g.map(cell).join('')}</div>`).join('')}</div></div>
 <p class="twk"><span>ビルの高さ＝街力</span>${RK.map((r) => `<i style="background:${T.RANK_COLOR[r]}">${r}</i>`).join('')}</p>${o.me ? "<script>(function(){var m=document.querySelector('.bx.me');if(m){var s=m.closest('.tws');s.scrollLeft=m.offsetLeft+m.offsetParent.offsetLeft+25-s.clientWidth/2;}})();</script>" : ''}</section>`;
 }
@@ -116,22 +126,26 @@ const MEDAL = ['#F2B632', '#A9B8C6', '#CE8F5A'];
 function medal(i) { return `<svg class="md" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M9 0h9l4 15h-7zM31 0h-9l-4 15h7z" fill="${['#F26B3A', '#2F8CC6', '#4FA877'][i]}"/><circle cx="20" cy="29" r="17" fill="${MEDAL[i]}"/><circle cx="20" cy="29" r="13" fill="#fff" opacity=".35"/><text x="20" y="36" text-anchor="middle" font-size="19" font-weight="900" fill="#1F2A44" font-family="Zen Maru Gothic,sans-serif">${i + 1}</text></svg>`; }
 function rankList(rows, open) {
   const rk = (r) => r ? `<span class="rk" style="background:${T.RANK_COLOR[r] || '#888'}">${T.esc(r)}</span>` : '';
-  const pod = rows.slice(0, 3).map((x, i) => `<li class="p${i + 1}"><a href="${x.href}">${medal(i)}<span class="pn">${T.esc(x.name)}</span><span class="pv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span>${x.hook ? `<span class="ph">${T.esc(x.hook)}</span>` : ''}${x.sub ? `<span class="pa">${T.esc(x.sub)}</span>` : ''}</a></li>`).join('');
-  const li = (x, i) => `<li><a href="${x.href}"><span class="rn">${i + 1}</span><span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `<span>${T.esc(x.hook)}</span>` : ''}</span><span class="rv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span></a></li>`;
+  const pod = rows.slice(0, 3).map((x, i) => `<li class="p${i + 1}"><a href="${x.href}">${medal(i)}<span class="pn">${T.esc(x.name)}</span><span class="pv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span>${x.hook ? `<span class="ph phr">${phr(x.hook)}</span>` : ''}${x.sub ? `<span class="pa">${T.esc(x.sub)}</span>` : ''}</a></li>`).join('');
+  const li = (x, i) => `<li><a href="${x.href}"><span class="rn">${i + 1}</span><span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `<span class="phr">${phr(x.hook)}</span>` : ''}</span><span class="rv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span></a></li>`;
   const k = open || 10; const rest = rows.slice(3);
   const a = rest.slice(0, k - 3), b = rest.slice(k - 3);
   const more = b.length > 3;
   return `<ol class="pod n${Math.min(3, rows.length)}">${pod}</ol>${a.length ? `<ol class="rls" start="4">${a.concat(more ? [] : b).map((x, i) => li(x, i + 3)).join('')}</ol>` : ''}${more ? `<details class="mr"><summary><span>${k + 1}位から${rows.length}位までひらく</span></summary><ol class="rls" start="${k + 1}">${b.map((x, i) => li(x, i + k)).join('')}</ol></details>` : ''}`;
 }
 
+// 見つからなかったとき・まだ調べていないとき
+function lost(title, msg, q) {
+  return `<section class="lost"><img src="/assets/mp_think.webp" alt="" width="89" height="170"><h1 class="phr">${phr(title)}</h1><p class="phr">${phr(msg)}</p><form class="find" action="/search" method="get"><input type="search" name="q" value="${T.esc(q || '')}" placeholder="駅名・路線名・市区町村" aria-label="駅名・路線名・市区町村"><button type="submit">調べる</button></form><p class="chips"><a href="/">トップへ</a><a href="/ranking">ランキング</a></p></section>`;
+}
 function rowList(rows) {
-  return `<ul class="rls">${rows.map((x) => `<li><a href="${x.href}"><span class="rn km">${x.left}</span><span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `<span>${T.esc(x.hook)}</span>` : ''}</span><span class="rv"><span class="rk" style="background:${T.RANK_COLOR[x.rank] || '#888'}">${T.esc(x.rank)}</span><b>${x.val}</b><small>点</small></span></a></li>`).join('')}</ul>`;
+  return `<ul class="rls">${rows.map((x) => `<li><a href="${x.href}">${x.left ? `<span class="rn km">${x.left}</span>` : ''}<span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `<span class="phr">${phr(x.hook)}</span>` : ''}</span><span class="rv"><span class="rk" style="background:${T.RANK_COLOR[x.rank] || '#888'}">${T.esc(x.rank)}</span><b>${x.val}</b><small>点</small></span></a></li>`).join('')}</ul>`;
 }
 // ── つぎのページへのカード（路線・街）────────────────────
 //   cards = [{ href, color, over, name, hook, tag }]
 function nextCards(title, cards, more) {
   if (!cards.length) return '';
-  return `<section class="nx"><h2>${T.esc(title)}</h2><div class="nxs" tabindex="0" role="group" aria-label="${T.esc(title)}（横にスクロール）">${cards.map((c) => `<a class="nxc" href="${c.href}" style="${themeVars(c.color || GREY)}"><span class="nxh"><small>${T.esc(c.over || '')}</small><b>${T.esc(c.name)}</b></span><span class="nxb">${T.esc(c.hook || '')}</span><span class="nxt">${T.esc(c.tag || '')}</span></a>`).join('')}</div>${more || ''}</section>`;
+  return `<section class="nx"><h2>${T.esc(title)}</h2><div class="nxs" tabindex="0" role="group" aria-label="${T.esc(title)}（横にスクロール）">${cards.map((c) => `<a class="nxc" href="${c.href}" style="${themeVars(c.color || GREY)}"><span class="nxh"><small>${T.esc(c.over || '')}</small><b class="phr">${phr(c.name)}</b></span><span class="nxb">${T.esc(c.hook || '')}</span><span class="nxt">${T.esc(c.tag || '')}</span></a>`).join('')}</div>${more || ''}</section>`;
 }
 const hook = (text) => { const s = sentences(text); let h = s[0] || ''; for (let i = 1; i < s.length && (h.length < 16 || (h + s[i]).length <= 74); i++) h += s[i]; return h; };
 const hook1 = (text) => { const s = sentences(text); let h = s[0] || ''; if (h.length < 14 && s[1]) h += s[1]; return h; };
@@ -214,16 +228,18 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .sgl a,.bx,.pod a,.nxc{transition:transform .12s}
 /* めぐぴょんと紹介文 */
 .story{margin-top:26px!important}
-.stc{position:relative;background:#fff;border-radius:20px;padding:24px 20px 20px;margin-top:40px;box-shadow:0 10px 28px rgba(31,42,68,.07)}
-.stc>p{margin:0 0 14px;clear:both;font-size:16px;line-height:1.95}.stc>p:last-child{margin-bottom:0}
+.stc{position:relative;background:#fff;border-radius:20px;padding:22px 20px 20px;box-shadow:0 10px 28px rgba(31,42,68,.07)}
+.stc>p{margin:0 0 14px;font-size:16px;line-height:1.95}.stc>p:last-child{margin-bottom:0}
 .stc>p a{color:var(--cd);font-weight:700;text-decoration-color:var(--c3);text-decoration-thickness:3px;text-underline-offset:4px}
-.stc .stl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px;line-height:1.62;margin:0}
+.stc .stl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px;line-height:1.62;margin:0 0 16px}
+.stl small{display:inline-block;font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:13px;color:var(--sub);line-height:1.6}
 .stc .stl.s{font-size:20px}
 .stc .stl span{background:linear-gradient(transparent 62%,var(--c3) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-/* 文字とめぐぴょんは別々の列（回り込みは iPhone の Safari で1行目が重なるので使わない） */
-.sth{display:grid;grid-template-columns:minmax(0,1fr) 72px;column-gap:12px;align-items:start;margin:0 0 16px}
-.mg{position:relative;display:block;width:72px;margin:-56px 0 0}
-.mg img{display:block;width:auto;height:auto;max-width:72px;max-height:122px;margin:0 auto}
+/* めぐぴょんは、見出しの右で紹介文のカードの上に立つ（文字のある所には入れない） */
+.sth{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sth h2{margin:0 0 16px;width:auto;max-width:none;flex:0 1 auto;min-width:0;padding:0 .3em 0 0;background:linear-gradient(var(--sun),var(--sun)) left calc(100% - 2px)/100% 9px no-repeat;line-height:1.45}
+.mg{flex:none;position:relative;z-index:1;margin:0 8px -5px 0}
+.mg img{display:block;width:auto;height:104px;max-width:82px;object-fit:contain;object-position:bottom}
 /* 街なみ */
 .town{margin:34px calc(50% - 50vw)!important;background:linear-gradient(#BFE2F5,#E3F3FB 62%,var(--sky));padding:26px 0 16px;overflow:hidden}
 .twh{max-width:760px;margin:0 auto;padding:0 18px}.twh h2{margin:0 0 6px}.twh p{margin:0;font-size:14.5px;color:#3E4B60}
@@ -235,7 +251,6 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .bx>b{position:absolute;left:0;right:0;bottom:calc(var(--nh) + 34px + var(--h));font-family:"Zen Maru Gothic",sans-serif;font-size:13px;font-weight:900;line-height:1.5}
 .bx>i{position:absolute;left:6px;right:6px;bottom:calc(var(--nh) + 32px);height:var(--h);border-radius:7px 7px 0 0;background:linear-gradient(var(--r),var(--r)) 0 0/100% 9px no-repeat,repeating-linear-gradient(transparent 0 7px,var(--r) 7px 14px) 0 9px,linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.82) 6px 13px,transparent 13px 25px,rgba(255,255,255,.82) 25px 32px,transparent 32px) 0 0,var(--r)}
 .bx>i.t1{border-radius:19px 19px 0 0}.bx>i.t2{border-radius:19px 5px 0 0}.bx>i.t3{border-radius:3px}.bx>i.t4{border-radius:5px 19px 0 0}
-.bx>i.t3:before{content:"";position:absolute;left:50%;top:-8px;width:3px;height:8px;margin-left:-1.5px;background:var(--r)}
 .bx>u{position:absolute;left:0;right:0;bottom:calc(var(--nh) + 16px);height:9px;background:var(--c)}
 .twg .bx:first-of-type>u{border-radius:9px 0 0 9px;left:14px}.twg .bx:last-of-type>u{border-radius:0 9px 9px 0;right:14px}
 .bx>u:after,.sgl i:before{box-sizing:border-box}
@@ -275,7 +290,7 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .rls li+li{border-top:1px dashed var(--line)}
 .rls a{display:flex;align-items:center;gap:12px;padding:12px 0;color:var(--ink);text-decoration:none;line-height:1.5}
 .rls .rn{flex:none;width:30px;text-align:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;color:var(--sub)}
-.rls .rm{flex:1;min-width:0}.rls .rm b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px}.rls .rm small{color:var(--sub);font-size:12.5px;margin-left:7px}.rls .rm span{display:block;font-size:14px;color:#3E4B60}
+.rls .rm{flex:1;min-width:0}.rls .rm b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px}.rls .rm small{color:var(--sub);font-size:12.5px;margin-left:0}.rls .rm b{margin-right:7px}.rls .rm span{display:block;font-size:14px;color:#3E4B60}
 .rls .rv{flex:none;display:flex;align-items:center}.rls .rv b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px}.rls .rv small{font-size:12px;color:var(--sub);margin-left:2px}
 .mr{margin-top:12px}.mr>summary{list-style:none;cursor:pointer;text-align:center}.mr>summary::-webkit-details-marker{display:none}
 .mr>summary span{display:inline-block;background:var(--cd);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:16px;border-radius:99px;padding:12px 26px;box-shadow:0 5px 0 rgba(31,42,68,.16)}
@@ -303,11 +318,30 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .info .ln{grid-column:1/-1}.info .ln a{display:inline-flex;align-items:center;gap:7px;margin:5px 14px 3px 0;color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px}.info .ln i{width:18px;height:9px;border-radius:9px}
 .info div{background:#fff;font-weight:700}.info small{font-weight:400}
 .hmg{position:absolute;left:max(18px,calc(50% - 330px));bottom:20px;height:108px;width:auto}
+.lnb{list-style:none;margin:0;padding:0;display:grid;gap:10px}@media(min-width:640px){.lnb{grid-template-columns:1fr 1fr}}
+.lnb li{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(31,42,68,.06)}
+.lnb .lnh{display:block;background:var(--c);color:var(--ct);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;line-height:1.4;padding:6px 14px;text-decoration:none}
+.lnb div{display:grid;grid-template-columns:1fr 1fr}.lnb div>*{padding:9px 14px;color:var(--ink);text-decoration:none;line-height:1.4;min-width:0}.lnb div>*+*{border-left:1px solid var(--line);text-align:right}
+.lnb div b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px}.lnb div b:before{content:"‹ ";color:var(--cd)}.lnb div .r b:before{content:none}.lnb div .r b:after{content:" ›";color:var(--cd)}
+.lnb small{font-size:13px;color:var(--sub)}.lnb .rk{font-size:11px;min-width:20px;margin-right:5px}.lnb .no1{font-size:13px;color:var(--sub);align-self:center}
+.bdg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.bdg li{background:#fff;border-radius:99px;padding:7px 15px 7px 11px;font-size:14px;font-weight:700;line-height:1.5}.bdg li:before{content:"🏅";margin-right:6px}.bdg small{color:var(--sub);font-weight:500;font-size:12.5px;margin-left:7px}
+.mj{margin:0 0 14px}.mj>b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:15px;margin-bottom:2px}
+.lost{text-align:center;padding:8px 0}.lost img{height:150px;width:auto}.lost h1{font-size:25px;font-weight:900;line-height:1.5;margin:10px 0 6px}.lost p{color:var(--sub);margin:0 0 18px}.lost .chips{margin-top:18px}
+h1{text-wrap:balance}
+.chips a i.lc{display:inline-block;width:16px;height:8px;border-radius:8px;margin-right:7px;vertical-align:middle}.rkc small span{white-space:nowrap;display:inline-block;margin-right:.8em}
+.plc em{white-space:nowrap}@media(max-width:360px){.plc b{font-size:22px}.plc em{font-size:11px}.plc>*{padding:11px 11px}}
+.rls .rm small{display:inline-block}.bonus li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;line-height:1.55}.bonus li>span{float:none!important;flex:none}.bonus li small{display:block;color:var(--sub);font-size:13px}.bonus .fbtn{flex:none}
 /* ランキングの入口 */
 .rkcs{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:640px){.rkcs{grid-template-columns:repeat(4,1fr)}}
 .rkc{display:block;background:#fff;border-radius:18px;padding:14px 14px 13px;border-top:9px solid var(--c);color:var(--ink);text-decoration:none;line-height:1.5;box-shadow:0 8px 20px rgba(31,42,68,.08)}
 .rke{display:block;font-size:32px;line-height:1.2}.rkc b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;line-height:1.35;margin:4px 0 6px}
 .rk1{display:block;font-size:13px}.rk1 strong{font-family:"Zen Maru Gothic",sans-serif;font-size:18px;font-weight:900;color:var(--cd)}.rkc small{display:block;font-size:12px;color:var(--sub)}
+.nw{white-space:nowrap}
+/* 改行は言葉の切れ目で（phr() が <wbr> を入れる） */
+.phr{word-break:keep-all;overflow-wrap:anywhere}
+.sgl span{text-wrap:balance}
+.fh2{background:none!important;width:auto!important}.fh2 .nb{display:table;font-size:17px}.fh2 .nb+.nb{margin:0;font-size:23px;padding-right:.3em;background:linear-gradient(var(--sun),var(--sun)) left calc(100% - 2px)/100% 9px no-repeat}
+.fi .fn>a{color:var(--ink);text-decoration-color:var(--c3);text-decoration-thickness:3px;text-underline-offset:4px}
 /* 今までの部品も、同じ手ざわりに */
 .list li>a{color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px;text-decoration-color:var(--c3);text-decoration-thickness:3px;text-underline-offset:4px}
 .chips a{font-weight:700;transition:transform .12s}.chips a:active{transform:scale(.96)}
@@ -316,4 +350,4 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 `;
 
 function init(tools) { T = tools; return module.exports; }
-module.exports = { init, CSS, LOOPS, LINE_INFO, RK, lineColor, themeVars, inkOn, splitLine, sign, story, megu, streetscape, stats, rankList, nextCards, lineCard, areaCard, townColor, areas, nearAreas, orderOf, around, rowList, transfers, todayHooks, hook, linkStations, sentences };
+module.exports = { init, phr, CSS, LOOPS, LINE_INFO, RK, lineColor, themeVars, inkOn, splitLine, sign, story, megu, streetscape, stats, rankList, nextCards, lineCard, areaCard, townColor, areas, nearAreas, orderOf, around, rowList, lost, transfers, todayHooks, hook, linkStations, sentences };

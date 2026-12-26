@@ -1,5 +1,9 @@
 // ═══════════════════════════════════════════════════════════════
-// 街巡 server.js v74（2026-12-26 JST：見た目の作り直し。部品は design.js、路線の色と並びは line_info.json）
+// 街巡 server.js v75（2026-12-26 JST：ページはいつも最新を出す・めぐぴょんはカードの上に立つ）
+// ─────────────────────────────────────────────
+// v74b → v75（ともき・2026-12-26 スクショ3枚）：直したのに前の画面が出ていた（1時間おぼえさせる設定だった）
+//
+// 前の版 v74（2026-12-26 JST：見た目の作り直し。部品は design.js、路線の色と並びは line_info.json）
 // ─────────────────────────────────────────────
 // v73 → v74（ともき・2026-12-26「可愛くてセンスあって、もっとページを次々開きたくなるHPに」）：
 //   ・路線・市区町村・県・ランキングも「駅名標」から始まる。左右でとなりへ
@@ -540,6 +544,16 @@ const ASSET_LINKS = [{
 }];
 const AASA = { applinks: { details: [{ appIDs: ['9R9AH357S3.com.machimegu.app'], components: [{ '/': '/station/*', comment: '駅ページ' }] }] } };
 // ★v46（SEO）：末尾に「/」が付いたアドレスは「/」なしへ301（同じページが2つあると見られないように）
+// ★v75：ページを「覚えて使い回す」をやめた（毎回たしかめる）。それより前に覚えられた古い画面は、
+//   Safari に1回だけ捨ててもらう（12/28 まで。あとは消してよい）
+app.use((req, res, next) => {
+  const ua = req.headers['user-agent'] || '';
+  if (req.method === 'GET' && Date.now() < Date.parse('2026-12-28T00:00:00+09:00') && /text\/html/.test(req.headers.accept || '')
+    && /Version\/\d+.*Safari/.test(ua) && !/Chrome|CriOS|bot/i.test(ua) && !/mm_v75=1/.test(req.headers.cookie || '')) {
+    res.set('Clear-Site-Data', '"cache"'); res.append('Set-Cookie', 'mm_v75=1; Path=/; Max-Age=604800; SameSite=Lax; Secure');
+  }
+  next();
+});
 app.use((req, res, next) => {
   if (req.method === 'GET' && req.path.length > 1 && req.path.endsWith('/') && !req.path.startsWith('/.well-known') && !req.path.startsWith('/api/')) {
     const q = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
@@ -2185,7 +2199,7 @@ function renderStationPage(st, ua) {
   const bonusItems = ((d['ボーナス'] || {}).items || []).slice(0, 12);
   // ★v37：季節の楽しみ（特集に入っている名所）
   const seasonFeats = stationFeats(st.id);
-  const featHtml = seasonFeats.length ? `<div class="block"><h2>季節の楽しみ</h2><div class="panel"><ul class="bonus">${seasonFeats.map(({ k, r, e }) => `<li><a href="${featureUrl(k, r)}">${FEATURES[k].e} ${esc(FEATURES[k].t)}</a>：${esc(e.spot)}${e.bus ? `<span>🚌 ${esc(e.bus)}</span>` : ''}${e.best ? `<span>${k === 'hanabi' ? '開催' : '見頃'} ${esc(e.best)}</span>` : ''}</li>`).join('')}</ul></div></div>` : '';
+  const featHtml = seasonFeats.length ? `<div class="block"><h2>季節の楽しみ</h2><div class="panel"><ul class="bonus">${seasonFeats.map(({ k, r, e }) => `<li><div><b>${esc(e.spot)}</b>${e.bus || e.best ? `<small>${[e.bus ? `🚌 ${esc(e.bus)}` : '', e.best ? `${k === 'hanabi' ? '開催' : '見頃'} ${esc(e.best)}` : ''].filter(Boolean).join('　')}</small>` : ''}</div><a class="fbtn" href="${featureUrl(k, r)}">${FEATURES[k].e} ${esc(FEATURES[k].t)}</a></li>`).join('')}</ul></div></div>` : '';
   const bonusHtml = bonusItems.length ? `<div class="block"><h2>近くの名所・施設</h2><div class="panel"><ul class="bonus">${bonusItems.map((b) => `<li>${esc(b.name)}<span>駅から${b.dist}m</span></li>`).join('')}</ul></div></div>` : '';
 
   const rAll = idx.all.m.get(st.id), rPref = idx.pref[st.pref] && idx.pref[st.pref].m.get(st.id);
@@ -2221,7 +2235,7 @@ function renderStationPage(st, ua) {
     [`${esc(st.pref)}の制覇`, idx.pref[st.pref] ? `全${idx.pref[st.pref].n}駅` : ''],
     [`${esc(rank)}ランクの制覇`, ''],
   ];
-  const badges = badgeRows.map(([a, b]) => `<li>${a}${b ? `<b>${b}</b>` : ''}</li>`).join('');
+  const badges = badgeRows.map(([a, b]) => `<li>${a}${b ? `<small>${b}</small>` : ''}</li>`).join('');
   const isIOS = /iPhone|iPad|iPod/i.test(ua || ''), isAnd = /Android/i.test(ua || '');
   const storeBtns = storeBadges(ua, 46);
   const topBtns = storeBadges(ua, 30);
@@ -2260,9 +2274,11 @@ function renderStationPage(st, ua) {
     const [pn, nn] = v.split('|');
     const pv = findNeighbor(pn, l, st), nx = findNeighbor(nn, l, st);
     if (!pv && !nx) return '';
-    return `<li><a class="nb-line" href="${lineUrl(l)}">${esc(l)}</a> <span class="nb-row">${_chip(pv)}<span class="nb-arrow">←</span><b class="nb-me">${esc(st.name)}<small> ${score}点 <span class="rk" style="background:${rc}">${esc(rank)}</span></small></b><span class="nb-arrow">→</span>${_chip(nx)}</span></li>`;
+    const cell = (o, right) => { if (!o) return '<span class="no1">はしの駅</span>'; const q = scoreOf(o.id) || { score: 0, rank: 'D' }; return `<a class="${right ? 'r' : ''}" href="${stationUrl(o)}"><b>${esc(o.name)}</b><small><span class="rk" style="background:${RANK_COLOR[q.rank] || '#888'}">${esc(q.rank)}</span>${q.score}点</small></a>`; };
+    return `<li style="${D.themeVars(D.lineColor(l))}"><a class="lnh" href="${lineUrl(l)}">${esc(l)}</a><div>${cell(pv)}${cell(nx, 1)}</div></li>`;
   }).filter(Boolean);
-  const lineNbHtml = lineNbRows.length ? `<div class="block"><h2>路線ごとの隣の駅</h2><div class="panel"><ul class="nbl">${lineNbRows.join('')}</ul></div></div>` : '';
+  // 1路線だけの駅は、駅名標と街なみに同じことが出ているので省く
+  const lineNbHtml = lineNbRows.length > 1 ? `<div class="block"><h2>路線ごとの、となりの駅</h2><ul class="lnb">${lineNbRows.join('')}</ul></div>` : '';
   const _city = t.location || '';
   let areaNearHtml = '';
   if (_city) {
@@ -2342,8 +2358,8 @@ ${FLOAT_CSS}${D.CSS}
 <div class="sgw">${D.sign({ over: yomi, name: st.name, under: `${st.pref}${t.location || ''}の駅`, colors: lines.map(D.lineColor), left: _side(0), right: _side(1) })}</div></header>
 <main>
 <p class="crumbs"><a href="/">街巡-まちめぐ-</a> › <a href="${prefUrl(st.pref)}">${esc(st.pref)}</a>${areaN0 >= 2 ? ` › <a href="${areaUrl(st.pref, t.location)}">${esc(t.location)}</a>` : ''} › ${esc(ekiName(st.name))}</p>
-<div class="scb"><div class="n"><span class="rkbig" style="background:${rc}">${esc(rank)}ランク</span><b style="color:${rc}">${score}</b><small>街力／1,000点</small></div>${catchy ? `<p>${esc(catchy)}</p>` : ''}</div>
-${about ? D.story({ key: `s${st.id}`, title: `${ekiName(st.name)}はどんな街？`, text: about, stations: near.map(([o]) => o), skip: [st.name], extra: rest2.length ? `<ul class="feats">${rest2.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '' }) : rest2.length ? `<div class="block"><h2>${esc(ekiName(st.name))}はどんな街？</h2><div class="panel"><ul class="feats">${rest2.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div></div>` : ''}
+<div class="scb"><div class="n"><span class="rkbig" style="background:${rc}">${esc(rank)}ランク</span><b style="color:${rc}">${score}</b><small>街力／1,000点</small></div>${catchy ? `<p class="phr">${D.phr(catchy)}</p>` : ''}</div>
+${about ? D.story({ key: `s${st.id}`, title: `${ekiName(st.name)}はどんな街？`, text: about, stations: near.map(([o]) => o), skip: [st.name], extra: rest2.length ? `<ul class="feats">${rest2.map((f) => `<li class="phr">${D.phr(f)}</li>`).join('')}</ul>` : '' }) : rest2.length ? `<div class="block"><h2>${esc(ekiName(st.name))}はどんな街？</h2><div class="panel"><ul class="feats">${rest2.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div></div>` : ''}
 ${townHtml}
 <div class="block"><h2>街力の内訳</h2><div class="panel">${bars}</div>${DATA_SRC_HTML}</div>
 <div class="block"><h2>順位</h2><div class="plc">${place('全国', rAll, idx.all.n)}${place(st.pref, rPref, idx.pref[st.pref] && idx.pref[st.pref].n, prefUrl(st.pref))}${areaN0 >= 2 ? place(t.location, areaRankOf(st, t.location), areaN0, areaUrl(st.pref, t.location)) : ''}${lineRanks}${place('利用者数（全国）', rRid)}${place(`${st.pref}で古い駅`, rOld, 0, '', '番目')}</div></div>
@@ -2359,7 +2375,7 @@ ${areaNearHtml}
 <div class="block"><h2>近くの駅</h2><p class="note">${esc(ekiName(st.name))}は${score}点。くらべてみて。</p>${nearHtml}</div>
 ${moreHtml}
 ${sameHtml}
-<div class="block"><h2>この駅で進むバッジ</h2><div class="panel"><ul class="rks">${badges}</ul></div></div>
+<div class="block"><h2>この駅で進むバッジ</h2><ul class="bdg">${badges}</ul></div>
 <div class="block"><h2>地図</h2><iframe class="map" loading="lazy" src="${osm}" title="${esc(ekiName(st.name))}の地図"></iframe></div>
 <div class="block invite" id="app"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2>
 <p class="pitch">全国8,981駅のチェックイン型・街歩きアプリ（無料）</p>
@@ -2472,13 +2488,13 @@ function serveStationPage(req, res, viaApp) {
     const key = `${id}|${dev}${viaApp ? '|app' : ''}`;
     const hit = _pageCache.get(key);
     if (hit && hit.builtAt === scoresCache.builtAt && hit.tv === stationText.version && Date.now() - hit.t < PAGE_TTL) {
-      res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
+      res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, no-cache');
       return res.send(hit.html);
     }
     const html = viaApp ? toAppStationLinks(renderStationPage(st, ua)) : renderStationPage(st, ua);
     if (_pageCache.size > 3000) _pageCache.clear();
     _pageCache.set(key, { html, t: Date.now(), builtAt: scoresCache.builtAt, tv: stationText.version });
-    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
+    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, no-cache');
     res.send(html);
   } catch (e) {
     console.error('[v15] 駅ページ失敗:', e.message);
@@ -2496,9 +2512,7 @@ function stationNotFound(name, pref, ua) {
       .sort((a, b) => (b.pref === pref) - (a.pref === pref) || a.name.length - b.name.length).slice(0, 12);
   }
   const list = cand.length ? `<p>もしかして：</p><p class="chips">${cand.map((o) => `<a href="${stationUrl(o)}">${esc(o.name)}（${esc(o.pref)}）</a>`).join('')}</p>` : '';
-  const body = `<section style="margin-top:18px"><h1 style="font-size:24px">「${esc(q)}」駅は見つかりませんでした</h1>${list}
-<form action="/search" method="get" style="display:flex;gap:8px;margin-top:14px"><input type="search" name="q" value="${esc(q)}" aria-label="駅名"><button type="submit">調べる</button></form>
-<p style="margin-top:14px"><a href="/">トップへ戻る</a></p></section>`;
+  const body = D.lost(`「${q}」駅は見つかりませんでした`, 'ひらがなや、名前の一部でも探せます。', q) + (list ? `<section><h2>もしかして、この駅？</h2>${list}</section>` : '');
   return pageShell('駅が見つかりませんでした｜街巡-まちめぐ-', '', body, '', '', ua, '<meta name="robots" content="noindex">');
 }
 
@@ -2810,7 +2824,7 @@ function majorStationsBlock() {
       const prefs = PREFS.slice(r.a, r.b);
       const top = STATIONS.filter((o) => prefs.includes(o.pref)).map((o) => [o, (scoreOf(o.id) || { score: 0 }).score]).sort((a, b) => b[1] - a[1]).slice(0, 6);
       const nm = (REGION_BY_KEY[r.k] || {}).n || r.k;
-      return `<p style="margin:6px 0"><b style="margin-right:8px">${esc(nm)}</b>${top.map(([o]) => `<a href="${stationUrl(o)}" style="margin-right:10px">${esc(o.name)}</a>`).join('')}</p>`;
+      return `<div class="mj"><b>${esc(nm)}</b><p class="chips">${top.map(([o]) => `<a href="${stationUrl(o)}">${esc(o.name)}</a>`).join('')}</p></div>`;
     }).join('');
     return `<section><h2>全国の主な駅</h2>${rows}<p class="note"><a href="/ranking/machiryoku">栄えている駅・便利な駅 全国ランキングTOP100</a></p></section>`;
   } catch (e) { return ''; }
@@ -3086,7 +3100,7 @@ ${updatesBlock()}
 //   駅ページ同士をつなぐハブ。「東西線 駅 一覧」「江東区 駅 ランキング」の検索の受け皿。
 // ═══════════════════════════════════════════════════════════════
 const _hook1 = (st) => ((textOf(st.id) || {}).features || [])[0] || '';
-const _inviteHtml = (ua, pitch) => `<section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">${pitch}</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
+const _inviteHtml = (ua, pitch) => `<section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch phr">${D.phr(pitch)}</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
 function listPage(req, res, { title, h1, lead, stations, canonical, crumbs, badge, noindex, guide, guideTitle, region, sign, color, town, next, key, skip }) {
   const rows = stations.map((st) => [st, scoreOf(st.id) || { score: 0, rank: 'D', details: {} }])
     .sort((a, b) => b[1].score - a[1].score);
@@ -3110,7 +3124,7 @@ ${notesBelow(lead)}
 ${next}
 ${badge ? `<section><h2>制覇バッジ</h2><div class="badge-note"><span>${badge}</span></div></section>` : ''}
 ${_inviteHtml(ua, '駅から500m以内で5分立ち止まると、その街のカードが1枚（無料）')}`;
-  res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
+  res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, no-cache');
   res.send(pageShell(title, guide ? `${aboutLead(guide, 80)}${h1}（全${n}駅）。` : `${h1}。${lead.replace(/<[^>]+>/g, '')}`, body, canonical, `<div class="sgw">${sign}</div>`, ua, regionMemo(region) + (noindex ? '<meta name="robots" content="noindex,follow">' : '') + itemListLd(h1, rows.slice(0, 20).map((x) => x[0])), { noScene: true, theme: D.themeVars(color) }));
 }
 
@@ -3126,7 +3140,7 @@ app.get('/line/:line', pageLimiter, (req, res) => {
   try {
     const l = req.params.line;
     const sts = STATIONS.filter((st) => (st.lines || []).includes(l));
-    if (!sts.length) return res.status(404).send(pageShell('路線が見つかりません｜街巡-まちめぐ-', '', '<p>路線が見つかりませんでした。<a href="/">トップへ</a></p>'));
+    if (!sts.length) return res.status(404).send(pageShell('路線が見つかりません｜街巡-まちめぐ-', '', D.lost('路線が見つかりませんでした', '路線名の一部でも探せます。')));
     const prefs = [...new Set(sts.map((st) => st.pref))];
     listPage(req, res, {
       title: `${l}の栄えている駅・便利な駅ランキング｜街力順・全${sts.length}駅｜街巡-まちめぐ-`,
@@ -3162,7 +3176,7 @@ app.get('/about', pageLimiter, (req, res) => {
 <section><h2>お問い合わせ</h2><p>X（旧Twitter）の <a href="https://x.com/machimegux" rel="noopener">@machimegux</a> へのメッセージ、またはアプリの中の「ご意見・ご要望」からお送りください。</p></section>
 <section><h2>関連するページ</h2><p class="chips"><a href="/ranking/machiryoku">栄えている駅・便利な駅 全国ランキング</a><a href="/ranking">ランキング一覧</a><a href="/privacy.html">プライバシーポリシー</a><a href="/terms.html">利用規約</a></p></section>`;
     const ld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'AboutPage', name: '運営者について', url: `${SITE}/about`, mainEntity: { '@type': 'Organization', name: '街巡-まちめぐ-開発者', url: SITE, sameAs: ['https://x.com/machimegux', 'https://www.instagram.com/machimegu2026/'] } })}</script>`;
-    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
+    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, no-cache');
     res.send(pageShell('運営者について｜街巡-まちめぐ-', `街巡-まちめぐ-の運営者と、全国${nSt}駅の街力・駅情報のデータについて。`, body, `${SITE}/about`, '', ua, ld));
   } catch (e) { console.error('[v47] about失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
@@ -3182,7 +3196,7 @@ app.get('/area/:pref/:city', pageLimiter, (req, res) => {
   try {
     const { pref, city } = req.params;
     const sts = stationsOfArea(pref, city);
-    if (!sts.length) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', '<p>見つかりませんでした。<a href="/">トップへ</a></p>'));
+    if (!sts.length) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', D.lost('ページが見つかりませんでした', '駅名や路線名、街の名前で探せます。')));
     listPage(req, res, {
       title: `${city}（${pref}）の栄えている駅・便利な駅ランキング｜街力順・全${sts.length}駅｜街巡-まちめぐ-`,
       h1: `${city}の駅 街力ランキング`,
@@ -3232,11 +3246,11 @@ app.get('/ranking', pageLimiter, (req, res) => {
     const body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › ランキング</p>
 <section><h2>どの一番が気になる？</h2><div class="rkcs">${Object.entries(RANKINGS).map(([k, R]) => {
   const top = rankingRows(k).slice(0, 3);
-  return `<a class="rkc" href="${rankingUrl(k)}" style="${D.themeVars(RANK_LOOK[k][1])}"><span class="rke" aria-hidden="true">${RANK_LOOK[k][0]}</span><b>${esc(R.t)}</b><span class="rk1">1位 <strong>${esc(top[0] ? top[0][0].name : '')}</strong></span><small>${top.slice(1).map(([st], i) => `${i + 2}位 ${esc(st.name)}`).join('　')}</small></a>`;
+  return `<a class="rkc" href="${rankingUrl(k)}" style="${D.themeVars(RANK_LOOK[k][1])}"><span class="rke" aria-hidden="true">${RANK_LOOK[k][0]}</span><b class="phr">${D.phr(R.t)}</b><span class="rk1">1位 <strong>${esc(top[0] ? top[0][0].name : '')}</strong></span><small>${top.slice(1).map(([st], i) => `<span>${i + 2}位 ${esc(st.name)}</span>`).join('')}</small></a>`;
 }).join('')}</div>${notesBelow('駅のまわりのお店や施設、利用者数、開業年から、全国の駅を並べました。')}</section>
 ${_inviteHtml(ua, 'ランキングの駅にも、5分立ち止まればカードが1枚（無料）')}`;
     const hero = `<div class="sgw">${D.sign({ over: '全国8,981駅', name: 'ランキング', under: '8つの「いちばん」' })}</div>`;
-    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
+    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, no-cache');
     res.send(pageShell('全国8,981駅 ランキング（街力・飲食店・利用者数・開業年）｜街巡-まちめぐ-', '飲食店が多い駅、生活施設が多い駅、名所が近い駅、開業が古い駅など、全国8,981駅のランキング。', body, `${SITE}/ranking`, hero, ua, '', { noScene: true }));
   } catch (e) { console.error('[v18] ランキング一覧失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
@@ -3244,7 +3258,7 @@ ${_inviteHtml(ua, 'ランキングの駅にも、5分立ち止まればカード
 app.get('/ranking/:kind', pageLimiter, (req, res) => {
   try {
     const R = RANKINGS[req.params.kind];
-    if (!R) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', '<p>見つかりませんでした。<a href="/ranking">ランキング一覧へ</a></p>'));
+    if (!R) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', D.lost('ランキングが見つかりませんでした', '下のボタンから一覧へ行けます。')));
     const ua = req.get('user-agent') || '';
     const rows = rankingRows(req.params.kind);
     const kind = req.params.kind, ks = Object.keys(RANKINGS), ki = ks.indexOf(kind);
@@ -3258,7 +3272,7 @@ ${_inviteHtml(ua, 'ランキングの駅にも、5分立ち止まればカード
     const color = RANK_LOOK[kind][1];
     const hero = `<div class="sgw">${D.sign({ over: `${RANK_LOOK[kind][0]} 全国`, name: R.t, under: 'TOP100', left: side(ks[(ki + ks.length - 1) % ks.length], '前のランキング'), right: side(ks[(ki + 1) % ks.length], '次のランキング') })}</div>`;
     const top3 = rows.slice(0, 3).map(([st]) => st.name).join('・');
-    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
+    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, no-cache');
     // ★v30：順位つき一覧の印（上位20駅）
     const itemLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: `${R.t} 全国ランキング`, itemListElement: rows.slice(0, 20).map(([st], i) => ({ '@type': 'ListItem', position: i + 1, name: `${ekiName(st.name)}`, url: stationUrl(st) })) })}</script>`;
     res.send(pageShell(req.params.kind === 'machiryoku' ? '栄えている駅・便利な駅 全国ランキングTOP100（街力）｜街巡-まちめぐ-' : `${R.t} 全国ランキングTOP100｜街巡-まちめぐ-`, `${R.d}で全国8,981駅を比べたランキング。1位〜3位は${top3}。`, body, rankingUrl(req.params.kind), hero, ua, itemLd, { noScene: true, theme: D.themeVars(color) }));
@@ -3290,18 +3304,12 @@ app.get('/near', pageLimiter, (req, res) => {
     } else {
       const list = STATIONS.filter((st) => Math.abs(st.lat - lat) < 0.2 && Math.abs(st.lng - lng) < 0.25)
         .map((st) => [st, distM(lat, lng, st.lat, st.lng)]).sort((a, b) => a[1] - b[1]).slice(0, 8);
-      const rows = list.map(([st, d], i) => {
-        const s = scoreOf(st.id) || { score: 0, rank: 'D' }; const t = textOf(st.id) || {};
-        const c = RANK_COLOR[s.rank] || '#888';
-        const dist = d < 1000 ? `${Math.round(d / 10) * 10}m` : `${(d / 1000).toFixed(1)}km`;
-        const f = (t.features || [])[0] ? `<br><small style="margin:0">${esc(t.features[0])}</small>` : '';
-        return `<li><span class="no${i === 0 ? ' hi' : ''}">${i + 1}</span><span class="rk" style="background:${c}">${esc(s.rank)}</span><a href="${stationUrl(st)}">${esc(st.name)}</a><small>${esc(st.pref)}・${s.score}点</small><b style="float:right">${dist}</b>${f}</li>`;
-      }).join('');
+      const rows = list.length ? D.rowList(list.map(([st, d]) => { const s = scoreOf(st.id) || { score: 0, rank: 'D' }; return { href: stationUrl(st), left: d < 1000 ? `${Math.round(d / 10) * 10}<br>m` : `${(d / 1000).toFixed(1)}<br>km`, name: st.name, sub: st.pref, hook: _hook1(st), rank: s.rank, val: s.score }; })) : '';
       const first = list[0] && list[0][1] <= 500
         ? `<p class="note">${esc(ekiName(list[0][0].name))}から${Math.round(list[0][1] / 10) * 10}m。アプリなら、あと5分ここにいれば${esc(list[0][0].name)}のカードが1枚もらえる距離です。</p>` : '';
       body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › 近くの駅</p>
 <section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px">今いる場所の近くの駅</h1>${first}
-${rows ? `<ul class="list">${rows}</ul>` : '<p class="note">近くに駅が見つかりませんでした。</p>'}</section>
+${rows ? rows : '<p class="note">近くに駅が見つかりませんでした。</p>'}</section>
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">駅から500m以内で5分立ち止まると、その街のカードが1枚（無料）</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
     }
     res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'no-store'); res.set('X-Robots-Tag', 'noindex');
@@ -3318,7 +3326,7 @@ function prefUrl(p) { return `${SITE}/pref/${encodeURIComponent(p)}`; }
 app.get('/pref/:pref', pageLimiter, (req, res) => {
   try {
     const p = req.params.pref;
-    if (!PREFS.includes(p)) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', '<p>見つかりませんでした。<a href="/">トップへ</a></p>'));
+    if (!PREFS.includes(p)) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', D.lost('ページが見つかりませんでした', '駅名や路線名、街の名前で探せます。')));
     const ua = req.get('user-agent') || '';
     const rows = STATIONS.filter((st) => st.pref === p).map((st) => [st, scoreOf(st.id) || { score: 0, rank: 'D', details: {} }])
       .sort((a, b) => b[1].score - a[1].score);
@@ -3329,7 +3337,7 @@ app.get('/pref/:pref', pageLimiter, (req, res) => {
     rows.forEach(([st]) => { const c = (textOf(st.id) || {}).location; if (c) cities[c] = (cities[c] || 0) + 1; (st.lines || []).forEach((l) => { lines[l] = (lines[l] || 0) + 1; }); });
     const oldest = rows.map(([st]) => [st, yearNum((textOf(st.id) || {}).opened)]).filter(([, y]) => y).sort((a, b) => a[1] - b[1])[0];
     const cityChips = Object.entries(cities).sort((a, b) => b[1] - a[1]).map(([c, k]) => `<a href="${areaUrl(p, c)}">${esc(c)}（${k}）</a>`).join('');
-    const lineChips = Object.entries(lines).sort((a, b) => b[1] - a[1]).slice(0, 40).map(([l, k]) => `<a href="${lineUrl(l)}">${esc(l)}</a>`).join('');
+    const lineChips = Object.entries(lines).sort((a, b) => b[1] - a[1]).slice(0, 40).map(([l, k]) => `<a href="${lineUrl(l)}"><i class="lc" style="background:${D.lineColor(l)}"></i>${esc(l)}</a>`).join('');
     const pi = PREFS.indexOf(p); const go = (x, t) => x && { href: prefUrl(x), t: x, s: t };
     const color = D.townColor(`p${p}`);
     const foodTop = rows.slice().sort((a, b) => (((b[1].details || {})['飲食'] || {}).count || 0) - (((a[1].details || {})['飲食'] || {}).count || 0))[0];
@@ -3348,7 +3356,7 @@ ${D.nextCards(`${p}を走る路線`, lineCards)}
 <section><h2>路線から探す</h2><p class="chips">${lineChips}</p></section>
 ${_inviteHtml(ua, `${esc(p)}の${n}駅、どこでも5分立ち止まればカードが1枚（無料）`)}`;
     const hero = `<div class="sgw">${D.sign({ over: REGION_BY_KEY[regionOfPref(p)].n, name: p, under: '栄えている駅・便利な駅ランキング', left: go(PREFS[pi - 1], '前の都道府県'), right: go(PREFS[pi + 1], '次の都道府県') })}</div>`;
-    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
+    res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, no-cache');
     res.send(pageShell(`${p}の栄えている駅・便利な駅ランキング｜街力順・全${n}駅｜街巡-まちめぐ-`, `${p}の全${n}駅の街力ランキング。1位は${rows[0] ? rows[0][0].name : ''}。市区町村・路線からも探せます。`, body, prefUrl(p), hero, ua, regionMemo(regionOfPref(p)) + itemListLd(`${p}の栄えている駅・便利な駅ランキング`, rows.slice(0, 20).map(([st]) => st)), { noScene: true, theme: D.themeVars(color) }));
   } catch (e) { console.error('[v25] 都道府県ページ失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
@@ -3591,12 +3599,12 @@ function seasonBlock(region) {
     : `<li class="fi"><div class="fn"><a href="${stationUrl(st)}"><b>${esc(st.name)}</b></a><small>${esc(st.pref)}</small></div><p class="fnote" style="margin-left:0">${esc(hit)}</p></li>`).join('');
   const others = otherFeatures(k).map(([kk, f]) => `<a href="${featureUrl(kk, r)}">${f.e} ${esc(f.t)}</a>`).join('');
   const hasCur = rows.some((x) => x[3]);
-  return `<section><h2 class="fh2">${nb(`${F.e} ${F.s}の特集`)}${nb(`${esc(REGION_BY_KEY[r].n)}の${esc(hasCur ? F.w : F.t)}`)}</h2><div class="card"><ul class="list" style="padding:0">${pick}</ul><p style="margin:14px 0 0;text-align:center"><a class="fbtn big" href="${featureUrl(k, r)}">${hasCur ? `駅から歩ける${esc(F.w)}${rows.length}選を見る` : `${esc(F.t)}をすべて見る（${rows.length}駅）`} →</a></p></div><p class="chips" style="margin-top:12px">${others}</p></section>`;
+  return `<section><h2 class="fh2">${nb(`${F.e} ${F.s}の特集`)}${nb(`${esc(REGION_BY_KEY[r].n)}の${esc(hasCur ? F.w : F.t)}`)}</h2><div class="card"><ul class="list" style="padding:0">${pick}</ul><p style="margin:14px 0 0;text-align:center"><a class="fbtn big phr" href="${featureUrl(k, r)}">${hasCur ? D.phr(`駅から歩ける${F.w}${rows.length}選を見る`) : `${esc(F.t)}をすべて見る（${rows.length}駅）`} →</a></p></div><p class="chips" style="margin-top:12px">${others}</p></section>`;
 }
 // ★v32：特集ページ。/feature/◯◯ は全国（地方への入口つき）、/feature/◯◯/kanto は地方別（最大30駅）
 function featurePage(req, res, k, region) {
   const F = FEATURES[k];
-  if (!F || (region && !REGION_BY_KEY[region])) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', '<p>見つかりませんでした。<a href="/">トップへ</a></p>'));
+  if (!F || (region && !REGION_BY_KEY[region])) return res.status(404).send(pageShell('見つかりません｜街巡-まちめぐ-', '', D.lost('ページが見つかりませんでした', '駅名や路線名、街の名前で探せます。')));
   const ua = req.get('user-agent') || '';
   const rows = featureRows(k, region || null);
   const R = region ? REGION_BY_KEY[region] : null;
@@ -3657,7 +3665,7 @@ function featurePage(req, res, k, region) {
   const title = R
     ? (hasCur ? `【${yr}年】駅から歩ける${R.n}の${F.w}${rows.length}選｜最寄り駅${rows.some((r) => r[3] && r[3].best) ? `と${BL}` : 'つき'}｜街巡-まちめぐ-` : `${R.n}の${F.t}${rows.length}選｜街巡-まちめぐ-`)
     : `${F.t}（全国${rows.length}${(F.only || F.curatedOnly) ? 'か所' : '駅'}）｜街巡-まちめぐ-`;
-  res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
+  res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, no-cache');
   const itemLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: title.split('｜')[0], itemListElement: rows.slice(0, 30).map(([st, , , e], i) => ({ '@type': 'ListItem', position: i + 1, name: e ? e.spot : `${ekiName(st.name)}`, url: stationUrl(st) })) }).replace(/</g, '\\u003c')}</script>`;
   res.send(pageShell(title, `${where}の${F.t}。${top3}など${rows.length}か所を最寄り駅つきで。`, body, featureUrl(k, region), hero, ua, itemLd, { noScene: true, theme: D.themeVars(FEAT_COLOR[k] || D.townColor(k)) }));
 }
@@ -3730,10 +3738,10 @@ app.get('/search', pageLimiter, (req, res) => {
       const cc = {}; hits.forEach(([st]) => { const c = (textOf(st.id) || {}).location; if (c) cc[c] = (cc[c] || 0) + 1; });
       cityLinks = `<p class="chips" style="margin:14px 0 0">${Object.entries(cc).sort((a, b) => b[1] - a[1]).map(([c, k]) => `<a href="${areaUrl(pref, c)}">${esc(c)}（${k}）</a>`).join('')}</p>`;
     }
-    const lineBlock = lineHits.length ? `<h2 style="font-size:17px;margin:18px 0 8px">路線</h2><p class="chips" style="margin:0">${lineHits.map(([l, n]) => `<a href="${lineUrl(l)}">${esc(l)}（${n}駅）</a>`).join('')}</p>` : '';
-    const cityBlock = cityHits.length ? `<h2 style="font-size:17px;margin:18px 0 8px">市区町村</h2><p class="chips" style="margin:0">${cityHits.map(([p, c, n]) => `<a href="${areaUrl(p, c)}">${esc(c)}<small>（${esc(p)}・${n}駅）</small></a>`).join('')}</p>` : '';
-    const list = hits.map(([st, s]) => `<li>${s ? `<span class="rk" style="background:${RANK_COLOR[s.rank] || '#888'}">${esc(s.rank)}</span>` : ''}<a href="${stationUrl(st)}">${esc(st.name)}</a><small>${esc(st.pref)}${s ? `・${s.score}点` : ''}</small></li>`).join('');
-    const stationBlock = list ? `${q && (lineBlock || cityBlock) ? '<h2 style="font-size:17px;margin:18px 0 8px">駅</h2>' : ''}<ul class="list" style="margin-top:${q && (lineBlock || cityBlock) ? 0 : 14}px">${list}</ul>` : '';
+    const lineBlock = lineHits.length ? `<h2 style="margin:26px 0 10px">路線</h2><p class="chips" style="margin:0">${lineHits.map(([l, n]) => `<a href="${lineUrl(l)}"><i class="lc" style="background:${D.lineColor(l)}"></i>${esc(l)}（${n}駅）</a>`).join('')}</p>` : '';
+    const cityBlock = cityHits.length ? `<h2 style="margin:26px 0 10px">市区町村</h2><p class="chips" style="margin:0">${cityHits.map(([p, c, n]) => `<a href="${areaUrl(p, c)}">${esc(c)}<small>（${esc(p)}・${n}駅）</small></a>`).join('')}</p>` : '';
+    const list = hits.length ? D.rowList(hits.map(([st, s]) => ({ href: stationUrl(st), name: st.name, sub: `${st.pref}${pref ? '・' + ((textOf(st.id) || {}).location || '') : ''}`.replace(/^.*・(?=.)/, pref ? '' : '$&'), hook: _hook1(st), rank: (s || {}).rank || 'D', val: (s || {}).score || 0 }))) : '';
+    const stationBlock = list ? `${q && (lineBlock || cityBlock) ? '<h2 style="margin:26px 0 0">駅</h2>' : ''}<div style="margin-top:14px">${list}</div>` : '';
     const nothing = q && !list && !lineBlock && !cityBlock ? '<p class="note" style="margin-top:12px">見つかりませんでした。ひらがなや、駅名・路線名の一部でも探せます。</p>' : '';
     const body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › ${esc(title || '駅を調べる')}</p><section style="margin-top:14px"><h1 style="font-size:clamp(22px,5.4vw,30px);font-weight:900;margin:0 0 12px">${esc(title || '駅を調べる')}</h1>
 ${!q && !pref ? NEAR_BUTTON + '<div style="height:14px"></div>' : ''}<form class="find" action="/search" method="get"><input type="search" name="q" value="${esc(q)}" placeholder="駅名・路線名・市区町村" aria-label="駅名・路線名・市区町村"><button type="submit">調べる</button></form>
@@ -4139,7 +4147,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v74b',
+  server: 'v75',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
