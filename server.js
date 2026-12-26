@@ -1,5 +1,11 @@
 // ═══════════════════════════════════════════════════════════════
-// 街巡 server.js v72（2026-12-25 JST：駅ページは文章を先に・題名にその街のひとこと・路線と市区町村の紹介文・地方の自動切り替え・パンくず・更新日）
+// 街巡 server.js v73（2026-12-26 JST：計算の説明とデータ元の注釈を、一覧の下へ）
+// ─────────────────────────────────────────────
+// v72 → v73（ともき・2026-12-26「重要な情報でなくただの注釈なんだから、ランキングの下で良くない？」）：
+//   路線・市区町村・県・全国ランキング・特集・トップの「データ元」「〜で並べました」を一覧の下に移した。
+//   駅ページは前から「街力の内訳」の下なので変えていない。
+//
+// 前の版 v72（2026-12-25 JST：駅ページは文章を先に・題名にその街のひとこと・路線と市区町村の紹介文・地方の自動切り替え・パンくず・更新日）
 // v71 → v72（ともき・2026-12-25 HPの提案から採用）：
 //   ・駅ページ：「この街のこと」（文章）を、街力の内訳（数字）より前へ。
 //   ・駅ページの題名：「街力○点・○ランク」をやめて、その駅だけのひとことに（点数は説明文の後ろに残る）。
@@ -2529,7 +2535,7 @@ app.get('/api/updates', (req, res) => {
 // ★v72：ページごとの更新日。中身の指紋（sha1）を控えておき、変わったページだけ今日の日付にする。
 //   PAGE_VER … ページの作りを変えたら数字を上げる（その種類のページは全部、新しい日になる）
 const PAGE_DATES_FILE = path.join(CACHE_DIR, 'page_dates.json');
-const PAGE_VER = { station: 2, line: 1, area: 1, pref: 1, ranking: 1, feature: 1, page: 1 };
+const PAGE_VER = { station: 2, line: 2, area: 2, pref: 2, ranking: 2, feature: 1, page: 1 };
 let _pd = null, _pdKey = '';
 const _sha = (v) => require('crypto').createHash('sha1').update(JSON.stringify(v)).digest('base64').slice(0, 12);
 function _areasForMap() {
@@ -2769,6 +2775,8 @@ body.appbar-room{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 `;
 // ★v30：街力の「データ元」。数字が出るところに必ず添える（初めての人の「この数字どこから？」に答える）
 const DATA_SRC_HTML = '<p class="src">データ元：お店・施設の位置は <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> と <a href="https://overturemaps.org/" rel="nofollow">Overture Maps</a>。駅から500m以内の飲食・商業・生活・医療の施設を数え、近くの名所の加点を足して「街力」（1,000点満点）にしています。</p>';
+// ★v73：計算のしかたとデータ元は注釈なので、一覧の下に置く（上は紹介文と順位を先に見せる）
+const notesBelow = (t) => `<p class="note" style="margin-top:16px">${t}</p>${DATA_SRC_HTML}`;
 
 // ★v41：トップ（アプリの説明）への導線
 const ABOUT_BTN = `<a class="aboutbtn" href="${SITE}/">HOME画面へ</a>`;
@@ -3039,7 +3047,7 @@ ${TRACK_SVG}
 ${NEAR_BUTTON}
 <form class="find" action="/search" method="get" style="margin-top:14px"><input type="search" name="q" placeholder="駅名（例：東陽町）" aria-label="駅名"><button type="submit">調べる</button></form>
 <p class="chips" style="margin-top:12px">${picks}</p></section>
-<section><div class="h2row"><h2>街力の高い駅<small style="font-size:14px;color:var(--sub);margin-left:8px">${esc(REGION_BY_KEY[region].n)}</small></h2><a class="more" href="/ranking">全国ランキング →</a></div>${regionTabs(region, '/')}${DATA_SRC_HTML}<ul class="list">${topHtml}</ul>
+<section><div class="h2row"><h2>街力の高い駅<small style="font-size:14px;color:var(--sub);margin-left:8px">${esc(REGION_BY_KEY[region].n)}</small></h2><a class="more" href="/ranking">全国ランキング →</a></div>${regionTabs(region, '/')}<ul class="list">${topHtml}</ul>${DATA_SRC_HTML}
 <p class="chips strong" style="margin-top:12px"><a href="/ranking/food">飲食店が多い駅</a><a href="/ranking/life">生活施設が多い駅</a><a href="/ranking/sights">名所が近い駅</a><a href="/ranking/oldest">開業が古い駅</a></p></section>
 <section><h2>都道府県から探す</h2><div class="regions">${[['北海道・東北', 0, 7], ['関東', 7, 14], ['中部', 14, 23], ['近畿', 23, 30], ['中国', 30, 35], ['四国', 35, 39], ['九州・沖縄', 39, 47]].map(([name, a, b]) => `<details><summary>${name}<small>${b - a}都道府県</small></summary><p class="chips">${PREFS.slice(a, b).map((p) => `<a href="${prefUrl(p)}">${p}</a>`).join('')}</p></details>`).join('')}</div></section>
 ${majorStationsBlock()}
@@ -3079,14 +3087,14 @@ function listPage(req, res, { title, h1, lead, stations, canonical, crumbs, badg
   }).join('');
   const ua = req.get('user-agent') || '';
   const body = `<p class="crumbs">${crumbs}</p>
-<section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px;line-height:1.35">${esc(h1)}</h1>${guide ? `<h2 style="margin-top:18px">${esc(guideTitle)}</h2><div class="card" style="font-size:15.5px;line-height:1.95">${esc(guide)}</div>` : ''}<p class="note"${guide ? ' style="margin-top:18px"' : ''}>${lead}</p>${DATA_SRC_HTML}
-<ul class="list"><li>駅の数<b style="float:right">${n}駅</b></li>
+<section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px;line-height:1.35">${esc(h1)}</h1>${guide ? `<h2 style="margin-top:18px">${esc(guideTitle)}</h2><div class="card" style="font-size:15.5px;line-height:1.95">${esc(guide)}</div>` : ''}
+<ul class="list" style="margin-top:18px"><li>駅の数<b style="float:right">${n}駅</b></li>
 <li>街力の平均<b style="float:right">${avg}点</b></li>
 <li>ランク別<b style="float:right">S ${cnt.S}／A ${cnt.A}／B ${cnt.B}／C ${cnt.C}／D ${cnt.D}</b></li>
 ${rows[0] ? `<li>いちばん街力が高い駅<b style="float:right">${esc(rows[0][0].name)}（${rows[0][1].score}点）</b></li>` : ''}
 ${food ? `<li>飲食店がいちばん多い駅<b style="float:right">${esc(food[0].name)}（${((food[1].details || {})['飲食'] || {}).count || 0}店）</b></li>` : ''}
 </ul></section>
-<section><h2>街力ランキング（全${n}駅）</h2><ul class="list">${list}</ul></section>
+<section><h2>街力ランキング（全${n}駅）</h2><ul class="list">${list}</ul>${notesBelow(lead)}</section>
 ${badge ? `<section><h2>制覇バッジ</h2><div class="card">${badge}</div></section>` : ''}
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">駅から500m以内で5分立ち止まると、その街のカードが1枚（無料）</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
   res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
@@ -3183,14 +3191,14 @@ app.get('/ranking', pageLimiter, (req, res) => {
   try {
     const ua = req.get('user-agent') || '';
     const body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › ランキング</p>
-<section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px">全国8,981駅 ランキング</h1><p class="note">駅のまわりのお店や施設、利用者数、開業年から、全国の駅を並べました。</p>
-<ul class="list">${Object.entries(RANKINGS).map(([k, R]) => {
+<section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px">全国8,981駅 ランキング</h1>
+<ul class="list" style="margin-top:18px">${Object.entries(RANKINGS).map(([k, R]) => {
   const top = rankingRows(k).slice(0, 3).map(([st]) => esc(st.name)).join('、');
   return `<li><a href="${rankingUrl(k)}" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px">${esc(R.t)} TOP100</a><br><small style="margin:0">${esc(R.d)}。1位〜3位は${top}</small></li>`;
-}).join('')}</ul></section>
+}).join('')}</ul>${notesBelow('駅のまわりのお店や施設、利用者数、開業年から、全国の駅を並べました。')}</section>
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">ランキングの駅にも、5分立ち止まればカードが1枚（無料）</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
     res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
-    res.send(pageShell('全国8,981駅 ランキング（街力・飲食店・利用者数・開業年）｜街巡-まちめぐ-', '飲食店が多い駅、生活施設が多い駅、名所が近い駅、開業が古い駅など、全国8,981駅のランキング。', body.replace('</h1>', `</h1>${DATA_SRC_HTML}`), `${SITE}/ranking`, '', ua));
+    res.send(pageShell('全国8,981駅 ランキング（街力・飲食店・利用者数・開業年）｜街巡-まちめぐ-', '飲食店が多い駅、生活施設が多い駅、名所が近い駅、開業が古い駅など、全国8,981駅のランキング。', body, `${SITE}/ranking`, '', ua));
   } catch (e) { console.error('[v18] ランキング一覧失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
 
@@ -3207,15 +3215,15 @@ app.get('/ranking/:kind', pageLimiter, (req, res) => {
     }).join('');
     const others = Object.entries(RANKINGS).filter(([k]) => k !== req.params.kind).map(([k, r]) => `<a href="${rankingUrl(k)}">${esc(r.t)}</a>`).join('');
     const body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › <a href="/ranking">ランキング</a> › ${esc(R.t)}</p>
-<section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px">${esc(R.t)} 全国TOP100</h1><p class="note">${esc(R.d)}で、全国8,981駅を並べました。</p>
-<ul class="list">${list}</ul></section>
+<section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px">${esc(R.t)} 全国TOP100</h1>
+<ul class="list" style="margin-top:18px">${list}</ul>${notesBelow(`${esc(R.d)}で、全国8,981駅を並べました。`)}</section>
 <section><h2>ほかのランキング</h2><p class="chips">${others}</p></section>
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">ランキングの駅にも、5分立ち止まればカードが1枚（無料）</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
     const top3 = rows.slice(0, 3).map(([st]) => st.name).join('・');
     res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
     // ★v30：順位つき一覧の印（上位20駅）
     const itemLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: `${R.t} 全国ランキング`, itemListElement: rows.slice(0, 20).map(([st], i) => ({ '@type': 'ListItem', position: i + 1, name: `${ekiName(st.name)}`, url: stationUrl(st) })) })}</script>`;
-    res.send(pageShell(req.params.kind === 'machiryoku' ? '栄えている駅・便利な駅 全国ランキングTOP100（街力）｜街巡-まちめぐ-' : `${R.t} 全国ランキングTOP100｜街巡-まちめぐ-`, `${R.d}で全国8,981駅を比べたランキング。1位〜3位は${top3}。`, body.replace('</h1>', `</h1>${DATA_SRC_HTML}`), rankingUrl(req.params.kind), '', ua, itemLd));
+    res.send(pageShell(req.params.kind === 'machiryoku' ? '栄えている駅・便利な駅 全国ランキングTOP100（街力）｜街巡-まちめぐ-' : `${R.t} 全国ランキングTOP100｜街巡-まちめぐ-`, `${R.d}で全国8,981駅を比べたランキング。1位〜3位は${top3}。`, body, rankingUrl(req.params.kind), '', ua, itemLd));
   } catch (e) { console.error('[v18] ランキング失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
 
@@ -3291,18 +3299,17 @@ app.get('/pref/:pref', pageLimiter, (req, res) => {
     const lineChips = Object.entries(lines).sort((a, b) => b[1] - a[1]).slice(0, 40).map(([l, k]) => `<a href="${lineUrl(l)}">${esc(l)}</a>`).join('');
     const body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › ${esc(p)}</p>
 <section style="margin-top:14px"><h1 style="font-size:clamp(24px,5.6vw,32px);font-weight:900;margin:0 0 8px">${esc(p)}の栄えている駅・便利な駅ランキング（街力）</h1>
-<p class="note">${esc(p)}にある全${n}駅を、駅から500m以内のお店や施設から計算した「街力」（1,000点満点）で比べました。</p>
-<ul class="list"><li>駅の数<b style="float:right">${n}駅</b></li><li>街力の平均<b style="float:right">${avg}点</b></li>
+<ul class="list" style="margin-top:18px"><li>駅の数<b style="float:right">${n}駅</b></li><li>街力の平均<b style="float:right">${avg}点</b></li>
 <li>ランク別<b style="float:right">S ${cnt.S}／A ${cnt.A}／B ${cnt.B}／C ${cnt.C}／D ${cnt.D}</b></li>
 ${rows[0] ? `<li>いちばん街力が高い駅<b style="float:right">${esc(rows[0][0].name)}（${rows[0][1].score}点）</b></li>` : ''}
 ${oldest ? `<li>いちばん古い駅<b style="float:right">${esc(oldest[0].name)}（${oldest[1]}年開業）</b></li>` : ''}
 </ul></section>
-<section><h2>街力TOP${Math.min(100, n)}</h2><ul class="list">${top}</ul><p class="chips" style="margin-top:12px"><a href="/search?pref=${encodeURIComponent(p)}">${esc(p)}の全${n}駅を見る</a></p></section>
+<section><h2>街力TOP${Math.min(100, n)}</h2><ul class="list">${top}</ul><p class="chips" style="margin-top:12px"><a href="/search?pref=${encodeURIComponent(p)}">${esc(p)}の全${n}駅を見る</a></p>${notesBelow(`${esc(p)}にある全${n}駅を、駅から500m以内のお店や施設から計算した「街力」（1,000点満点）で比べました。`)}</section>
 <section><h2>市区町村から探す</h2><p class="chips">${cityChips}</p></section>
 <section><h2>路線から探す</h2><p class="chips">${lineChips}</p></section>
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">${esc(p)}の${n}駅、どこでも5分立ち止まればカードが1枚（無料）</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
     res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, max-age=3600');
-    res.send(pageShell(`${p}の栄えている駅・便利な駅ランキング｜街力順・全${n}駅｜街巡-まちめぐ-`, `${p}の全${n}駅の街力ランキング。1位は${rows[0] ? rows[0][0].name : ''}。市区町村・路線からも探せます。`, body.replace('</h1>', `</h1>${DATA_SRC_HTML}`), prefUrl(p), '', ua, regionMemo(regionOfPref(p)) + itemListLd(`${p}の栄えている駅・便利な駅ランキング`, rows.slice(0, 20).map(([st]) => st))));
+    res.send(pageShell(`${p}の栄えている駅・便利な駅ランキング｜街力順・全${n}駅｜街巡-まちめぐ-`, `${p}の全${n}駅の街力ランキング。1位は${rows[0] ? rows[0][0].name : ''}。市区町村・路線からも探せます。`, body, prefUrl(p), '', ua, regionMemo(regionOfPref(p)) + itemListLd(`${p}の栄えている駅・便利な駅ランキング`, rows.slice(0, 20).map(([st]) => st))));
   } catch (e) { console.error('[v25] 都道府県ページ失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
 
@@ -3601,9 +3608,9 @@ function featurePage(req, res, k, region) {
     ? `<span class="walkpill">駅から歩ける</span><span class="ft">${nb(`${F.e} ${esc(where)}の`)}${nb(esc(F.w))}${nb(`${rows.length}選`)}</span>`
     : `<span class="ft">${nb(`${F.e} ${esc(where)}の`)}${nb(esc(F.t))}${R ? nb(`${rows.length}選`) : ''}</span>`;
   const body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › <a href="${featureUrl(k)}">${esc(F.t)}</a>${R ? ` › ${esc(R.n)}` : ''}</p>
-<section style="margin-top:14px"><h1 class="fh1">${h1}</h1>${hasCur ? '' : DATA_SRC_HTML}
+<section style="margin-top:14px"><h1 class="fh1">${h1}</h1>
 <p class="note">${lead}</p>${orderNote}
-<ul class="list">${list || '<li>この地方はまだ準備中です。</li>'}</ul>${busHtml}
+<ul class="list">${list || '<li>この地方はまだ準備中です。</li>'}</ul>${hasCur ? '' : DATA_SRC_HTML}${busHtml}
 <h2 style="margin-top:22px">ほかの地方を見る</h2>${tabs}</section>
 <section><h2>ほかの特集</h2><p class="chips">${others}</p></section>
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>街巡-まちめぐ-</h2><p class="pitch">行ってみたい駅に、5分立ち止まればカードが1枚（無料）</p>${storeBadges(ua, 46)}${MORE_LINK}${EVENING_SVG}</section>`;
@@ -4096,7 +4103,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v72',
+  server: 'v73',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
