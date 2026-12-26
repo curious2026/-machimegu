@@ -1,5 +1,5 @@
 {
- "version": "2026-12-17",
+ "version": "2026-12-27a",
  "note": "特集の写真（キー＝駅ID|名所名）。Wikimedia Commons の自由ライセンスの写真だけ。表示時に撮影者・ライセンス・元ページを必ず出す。★キーの頭に「特集名:」を付けたもの（例 momiji:駅ID|名所名）は、その特集だけで使う写真（server.js v50〜）。",
  "photos": {
   "中島公園_北海道|中島公園": {
@@ -8805,13 +8805,13 @@
    "artist": "ほっきー"
   },
   "umi:葛西臨海公園_東京都|葛西臨海公園": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%E8%91%9B%E8%A5%BF%E8%87%A8%E6%B5%B7%E5%85%AC%E5%9C%92_Kasai_Rinkai_K%C5%8Den_2022-07-02_T%C5%8Dky%C5%8D_01.jpg/500px-%E8%91%9B%E8%A5%BF%E8%87%A8%E6%B5%B7%E5%85%AC%E5%9C%92_Kasai_Rinkai_K%C5%8Den_2022-07-02_T%C5%8Dky%C5%8D_01.jpg",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/%E8%91%9B%E8%A5%BF%E8%87%A8%E6%B5%B7%E5%85%AC%E5%9C%92_-_panoramio_%285%29.jpg/500px-%E8%91%9B%E8%A5%BF%E8%87%A8%E6%B5%B7%E5%85%AC%E5%9C%92_-_panoramio_%285%29.jpg",
    "w": 500,
    "h": 375,
-   "page": "https://commons.wikimedia.org/wiki/File:%E8%91%9B%E8%A5%BF%E8%87%A8%E6%B5%B7%E5%85%AC%E5%9C%92_Kasai_Rinkai_K%C5%8Den_2022-07-02_T%C5%8Dky%C5%8D_01.jpg",
-   "lic": "Public domain",
-   "licUrl": "",
-   "artist": "ウィキ太郎(WikiTaro)"
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%91%9B%E8%A5%BF%E8%87%A8%E6%B5%B7%E5%85%AC%E5%9C%92_-_panoramio_(5).jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "kanesue"
   },
   "umi:二色浜_大阪府|二色の浜": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Nishikinohama_Park_%285%29.jpg/500px-Nishikinohama_Park_%285%29.jpg",
@@ -9145,6 +9145,483 @@
    "lic": "CC BY 4.0",
    "licUrl": "https://creativecommons.org/licenses/by/4.0/",
    "artist": "Drph17"
+  },
+  "umi:三浦海岸_神奈川県|三浦海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/%E5%A4%8F%E3%81%AE%E4%B8%89%E6%B5%A6%E6%B5%B7%E5%B2%B8%2C_Miura_Coast_in_Summer_-_panoramio.jpg/500px-%E5%A4%8F%E3%81%AE%E4%B8%89%E6%B5%A6%E6%B5%B7%E5%B2%B8%2C_Miura_Coast_in_Summer_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%8F%E3%81%AE%E4%B8%89%E6%B5%A6%E6%B5%B7%E5%B2%B8,_Miura_Coast_in_Summer_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "xezna"
+  },
+  "umi:大磯_神奈川県|大磯の海": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Oiso_beach_-_Kanagawa_-_2023_July_9_afternoon_various_14_52_44_681000.jpeg/500px-Oiso_beach_-_Kanagawa_-_2023_July_9_afternoon_various_14_52_44_681000.jpeg",
+   "w": 500,
+   "h": 235,
+   "page": "https://commons.wikimedia.org/wiki/File:Oiso_beach_-_Kanagawa_-_2023_July_9_afternoon_various_14_52_44_681000.jpeg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Nesnad"
+  },
+  "umi:勝浦_千葉県|勝浦の港と朝市": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Around_Katsuura_beach_25.jpg/500px-Around_Katsuura_beach_25.jpg",
+   "w": 500,
+   "h": 376,
+   "page": "https://commons.wikimedia.org/wiki/File:Around_Katsuura_beach_25.jpg",
+   "lic": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Syced"
+  },
+  "umi:大洗_茨城県|大洗の海": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Sunrise_of_the_Pacific_Ocean_-_Oarai_coast.jpg/500px-Sunrise_of_the_Pacific_Ocean_-_Oarai_coast.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Sunrise_of_the_Pacific_Ocean_-_Oarai_coast.jpg",
+   "lic": "CC BY-SA 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "t.kunikuni"
+  },
+  "umi:天橋立_京都府|天橋立": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/%E5%A4%A9%E6%A9%8B%E7%AB%8B%E3%83%93%E3%83%A5%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89_-_panoramio_%283%29.jpg/500px-%E5%A4%A9%E6%A9%8B%E7%AB%8B%E3%83%93%E3%83%A5%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89_-_panoramio_%283%29.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%A9%8B%E7%AB%8B%E3%83%93%E3%83%A5%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89_-_panoramio_(3).jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "kanesue"
+  },
+  "umi:旭橋_沖縄県|波の上ビーチ": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_distant_view_of_Naminoueg%C5%AB_Honden.jpg/500px-The_distant_view_of_Naminoueg%C5%AB_Honden.jpg",
+   "w": 500,
+   "h": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:The_distant_view_of_Naminoueg%C5%AB_Honden.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "ChiefHira"
+  },
+  "umi:指宿_鹿児島県|指宿の海": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ibusuki_hot_sands-_coast_-_panoramio.jpg/500px-Ibusuki_hot_sands-_coast_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Ibusuki_hot_sands-_coast_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "BirdsEyeLV"
+  },
+  "umi:矢田前_青森県|合浦公園": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Gappo_Park_south_entrance.jpg/500px-Gappo_Park_south_entrance.jpg",
+   "w": 500,
+   "h": 500,
+   "page": "https://commons.wikimedia.org/wiki/File:Gappo_Park_south_entrance.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Mccunicano"
+  },
+  "umi:蘭島_北海道|蘭島海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Shakotan%EF%BC%8F%E7%A9%8D%E4%B8%B9%E5%8D%8A%E5%B3%B6_-_panoramio.jpg/500px-Shakotan%EF%BC%8F%E7%A9%8D%E4%B8%B9%E5%8D%8A%E5%B3%B6_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Shakotan%EF%BC%8F%E7%A9%8D%E4%B8%B9%E5%8D%8A%E5%B3%B6_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "T DMY"
+  },
+  "umi:出戸浜_秋田県|出戸浜海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Sunset_scene_of_Akita_Bay_20170924.jpg/500px-Sunset_scene_of_Akita_Bay_20170924.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Sunset_scene_of_Akita_Bay_20170924.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "掬茶"
+  },
+  "umi:滝ノ間_秋田県|滝ノ間海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hachimori_Beach.jpg/500px-Hachimori_Beach.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Hachimori_Beach.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "掬茶"
+  },
+  "umi:陸奥白浜_青森県|白浜海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Summer_Hrizon_-_panoramio.jpg/500px-Summer_Hrizon_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Summer_Hrizon_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Ryuetsu Kato"
+  },
+  "umi:辻堂_神奈川県|辻堂海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/%E6%B9%98%E5%8D%97%E6%B5%B7%E5%B2%B8%E3%82%88%E3%82%8A%E6%B1%9F%E3%83%8E%E5%B3%B6%E3%82%92%E6%9C%9B%E3%82%80%2C_A_way_along_the_Shonan_Coast_-_panoramio.jpg/500px-%E6%B9%98%E5%8D%97%E6%B5%B7%E5%B2%B8%E3%82%88%E3%82%8A%E6%B1%9F%E3%83%8E%E5%B3%B6%E3%82%92%E6%9C%9B%E3%82%80%2C_A_way_along_the_Shonan_Coast_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B9%98%E5%8D%97%E6%B5%B7%E5%B2%B8%E3%82%88%E3%82%8A%E6%B1%9F%E3%83%8E%E5%B3%B6%E3%82%92%E6%9C%9B%E3%82%80,_A_way_along_the_Shonan_Coast_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "xe zna"
+  },
+  "umi:野島公園_神奈川県|野島公園の海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Nojima_Beach.jpg/500px-Nojima_Beach.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Nojima_Beach.jpg",
+   "lic": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Quercus acuta"
+  },
+  "umi:磯原_茨城県|磯原海岸・二ツ島": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Rikuzenhama_Highway%2C_Kitaibaraki-shi%2C_Ibaraki-ken%2C_Japan_-_panoramio.jpg/500px-Rikuzenhama_Highway%2C_Kitaibaraki-shi%2C_Ibaraki-ken%2C_Japan_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Rikuzenhama_Highway,_Kitaibaraki-shi,_Ibaraki-ken,_Japan_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "taro gen"
+  },
+  "umi:糸魚川_新潟県|糸魚川のヒスイ海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/%E6%97%A5%E6%9C%AC%E6%B5%B7%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E9%A2%A8%E6%99%AF_-_panoramio.jpg/500px-%E6%97%A5%E6%9C%AC%E6%B5%B7%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E9%A2%A8%E6%99%AF_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E6%9C%AC%E6%B5%B7%E5%B1%95%E6%9C%9B%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E9%A2%A8%E6%99%AF_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "くろふね"
+  },
+  "umi:宇佐美_静岡県|宇佐美海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/%E4%BC%8A%E8%B1%86%E5%8D%8A%E5%B3%B6_-_panoramio.jpg/500px-%E4%BC%8A%E8%B1%86%E5%8D%8A%E5%B3%B6_-_panoramio.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%BC%8A%E8%B1%86%E5%8D%8A%E5%B3%B6_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Yobito KAYANUMA"
+  },
+  "umi:新舞子_愛知県|新舞子海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/%E6%96%B0%E8%88%9E%E5%AD%90%E3%83%9E%E3%83%AA%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF_%28%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%9F%A5%E5%A4%9A%E5%B8%82%E7%B7%91%E6%B5%9C%E7%94%BA%29_-_panoramio_-_gundam2345.jpg/500px-%E6%96%B0%E8%88%9E%E5%AD%90%E3%83%9E%E3%83%AA%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF_%28%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%9F%A5%E5%A4%9A%E5%B8%82%E7%B7%91%E6%B5%9C%E7%94%BA%29_-_panoramio_-_gundam2345.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E8%88%9E%E5%AD%90%E3%83%9E%E3%83%AA%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF_(%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%9F%A5%E5%A4%9A%E5%B8%82%E7%B7%91%E6%B5%9C%E7%94%BA)_-_panoramio_-_gundam2345.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "gundam2345"
+  },
+  "umi:城ヶ崎海岸_静岡県|城ヶ崎海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/%E5%9F%8E%E3%83%B6%E5%B4%8E%E6%B5%B7%E5%B2%B8%E3%81%AE%E5%90%8A%E6%A9%8B%E3%81%AE%E5%85%88%E3%81%8B%E3%82%89%E8%A6%8B%E3%81%9F%E7%B5%B6%E5%A3%81_-_panoramio.jpg/500px-%E5%9F%8E%E3%83%B6%E5%B4%8E%E6%B5%B7%E5%B2%B8%E3%81%AE%E5%90%8A%E6%A9%8B%E3%81%AE%E5%85%88%E3%81%8B%E3%82%89%E8%A6%8B%E3%81%9F%E7%B5%B6%E5%A3%81_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%9F%8E%E3%83%B6%E5%B4%8E%E6%B5%B7%E5%B2%B8%E3%81%AE%E5%90%8A%E6%A9%8B%E3%81%AE%E5%85%88%E3%81%8B%E3%82%89%E8%A6%8B%E3%81%9F%E7%B5%B6%E5%A3%81_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "funk bass"
+  },
+  "umi:若狭高浜_福井県|若狭和田・高浜の海": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shiroyama_Park_drone_1.jpg/500px-Shiroyama_Park_drone_1.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Shiroyama_Park_drone_1.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Bryanthelion1985"
+  },
+  "umi:大野町_愛知県|大野海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Shinmaiko_Beach.jpg/500px-Shinmaiko_Beach.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Shinmaiko_Beach.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Nryate"
+  },
+  "umi:伊豆多賀_静岡県|長浜海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Nagahama_Beach_20100612.jpg/500px-Nagahama_Beach_20100612.jpg",
+   "w": 500,
+   "h": 369,
+   "page": "https://commons.wikimedia.org/wiki/File:Nagahama_Beach_20100612.jpg",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Batholith"
+  },
+  "umi:岩瀬浜_富山県|岩瀬浜": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Iwasehama_Beach_260123_06.jpg/500px-Iwasehama_Beach_260123_06.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Iwasehama_Beach_260123_06.jpg",
+   "lic": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Aspere"
+  },
+  "umi:鯨波_新潟県|鯨波海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/%E9%AF%A8%E6%B3%A2%E4%BB%98%E8%BF%91%E3%81%AE%E9%A2%A8%E6%99%AF_01.jpg/500px-%E9%AF%A8%E6%B3%A2%E4%BB%98%E8%BF%91%E3%81%AE%E9%A2%A8%E6%99%AF_01.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%AF%A8%E6%B3%A2%E4%BB%98%E8%BF%91%E3%81%AE%E9%A2%A8%E6%99%AF_01.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "くろふね"
+  },
+  "umi:島尾_富山県|島尾海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Amaharashi_Beach_20150122.JPG/500px-Amaharashi_Beach_20150122.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Amaharashi_Beach_20150122.JPG",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ"
+  },
+  "umi:谷浜_新潟県|谷浜海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/View_from_Tanihama_park_-_panoramio.jpg/500px-View_from_Tanihama_park_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:View_from_Tanihama_park_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "ccfarmer"
+  },
+  "umi:電鉄石田_富山県|石田浜海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%E7%9F%B3%E7%94%B0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A3%E3%83%BC%E3%83%AA%E3%83%BC%E3%83%8A_-_panoramio.jpg/500px-%E7%9F%B3%E7%94%B0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A3%E3%83%BC%E3%83%AA%E3%83%BC%E3%83%8A_-_panoramio.jpg",
+   "w": 500,
+   "h": 373,
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E7%94%B0%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A3%E3%83%BC%E3%83%AA%E3%83%BC%E3%83%8A_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "comachiangel"
+  },
+  "umi:南羽咋_石川県|千里浜なぎさドライブウェイ": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Chirihama_nagisa_driveway_-_panoramio.jpg/500px-Chirihama_nagisa_driveway_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Chirihama_nagisa_driveway_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "yuukin"
+  },
+  "umi:笠島_新潟県|笠島海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/%E9%9D%92%E6%B5%B7%E5%B7%9D%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_-_panoramio.jpg/500px-%E9%9D%92%E6%B5%B7%E5%B7%9D%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%9D%92%E6%B5%B7%E5%B7%9D%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "くろふね"
+  },
+  "umi:鼓ヶ浦_三重県|鼓ヶ浦海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Koyasu_Kannonji_Temple._Nio_Gate.jpg/500px-Koyasu_Kannonji_Temple._Nio_Gate.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Koyasu_Kannonji_Temple._Nio_Gate.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "さかおり"
+  },
+  "umi:大蔵谷_兵庫県|大蔵海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Akashi_Kaikyo_Brigde_%5E_Ohkura_Seashore_-_panoramio.jpg/500px-Akashi_Kaikyo_Brigde_%5E_Ohkura_Seashore_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Akashi_Kaikyo_Brigde_%5E_Ohkura_Seashore_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "kcomiida"
+  },
+  "umi:林崎松江海岸_兵庫県|林崎・松江海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Akashi_Bay_-_panoramio_-_kcomiida_%281%29.jpg/500px-Akashi_Bay_-_panoramio_-_kcomiida_%281%29.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Akashi_Bay_-_panoramio_-_kcomiida_(1).jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "kcomiida"
+  },
+  "umi:那智_和歌山県|那智海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Bentenjima_%28Nachikatsuura%2C_Wakayama%29_01.jpg/500px-Bentenjima_%28Nachikatsuura%2C_Wakayama%29_01.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Bentenjima_(Nachikatsuura,_Wakayama)_01.jpg",
+   "lic": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "妖精書士"
+  },
+  "umi:箱作_大阪府|箱作海水浴場（ぴちぴちビーチ）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Sea_Of_Hometown_%28124216273%29.jpeg/500px-Sea_Of_Hometown_%28124216273%29.jpeg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Sea_Of_Hometown_(124216273).jpeg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Hiroaki Kakiuchi"
+  },
+  "umi:千代崎_三重県|千代崎海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mie-ken%2C_Suzuka-shi%2C_Minamiwakamatsu-cho%2C_Chiyozaki_Beach%2C_%E4%B8%89%E9%87%8D%E7%9C%8C%E9%88%B4%E9%B9%BF%E5%B8%82%E5%8D%97%E8%8B%A5%E6%9D%BE%E7%94%BA_%E5%8D%83%E4%BB%A3%E5%B4%8E%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_-_panoramio.jpg/500px-Mie-ken%2C_Suzuka-shi%2C_Minamiwakamatsu-cho%2C_Chiyozaki_Beach%2C_%E4%B8%89%E9%87%8D%E7%9C%8C%E9%88%B4%E9%B9%BF%E5%B8%82%E5%8D%97%E8%8B%A5%E6%9D%BE%E7%94%BA_%E5%8D%83%E4%BB%A3%E5%B4%8E%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_-_panoramio.jpg",
+   "w": 500,
+   "h": 231,
+   "page": "https://commons.wikimedia.org/wiki/File:Mie-ken,_Suzuka-shi,_Minamiwakamatsu-cho,_Chiyozaki_Beach,_%E4%B8%89%E9%87%8D%E7%9C%8C%E9%88%B4%E9%B9%BF%E5%B8%82%E5%8D%97%E8%8B%A5%E6%9D%BE%E7%94%BA_%E5%8D%83%E4%BB%A3%E5%B4%8E%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "carloshonda"
+  },
+  "umi:諸寄_兵庫県|諸寄海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/%E8%AB%B8%E5%AF%84%E6%B8%AF_-_panoramio.jpg/500px-%E8%AB%B8%E5%AF%84%E6%B8%AF_-_panoramio.jpg",
+   "w": 500,
+   "h": 343,
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%AB%B8%E5%AF%84%E6%B8%AF_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "fauzkoilee"
+  },
+  "umi:栗田_京都府|栗田湾の浜": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/20160402_MiyazuBay_2640_%2826515258110%29.jpg/500px-20160402_MiyazuBay_2640_%2826515258110%29.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:20160402_MiyazuBay_2640_(26515258110).jpg",
+   "lic": "CC BY-SA 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Ray Swi-hymn from Sijhih-Taipei, Taiwan"
+  },
+  "umi:新鹿_三重県|新鹿海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Atashika_Beach_202612.jpg/500px-Atashika_Beach_202612.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Atashika_Beach_202612.jpg",
+   "lic": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Sashimiteishoku"
+  },
+  "umi:綾羅木_山口県|綾羅木海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Ayaragi_Beach_20170330-1.jpg/500px-Ayaragi_Beach_20170330-1.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Ayaragi_Beach_20170330-1.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ"
+  },
+  "umi:岩美_鳥取県|浦富海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Uradome_Kaigan_-01.jpg/500px-Uradome_Kaigan_-01.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Uradome_Kaigan_-01.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Aimaimyi"
+  },
+  "umi:小串_山口県|小串海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Hibiki_Sea_from_Hibikibashi_Bridge.jpg/500px-Hibiki_Sea_from_Hibikibashi_Bridge.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Hibiki_Sea_from_Hibikibashi_Bridge.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ"
+  },
+  "umi:水尻_広島県|ベイサイドビーチ坂": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%E3%83%99%E3%82%A4%E3%82%B5%E3%82%A4%E3%83%89%E3%83%93%E3%83%BC%E3%83%81%E5%9D%82.jpg/500px-%E3%83%99%E3%82%A4%E3%82%B5%E3%82%A4%E3%83%89%E3%83%93%E3%83%BC%E3%83%81%E5%9D%82.jpg",
+   "w": 500,
+   "h": 334,
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%83%99%E3%82%A4%E3%82%B5%E3%82%A4%E3%83%89%E3%83%93%E3%83%BC%E3%83%81%E5%9D%82.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "OS6"
+  },
+  "umi:かるが浜_広島県|かるが浜": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Karuga_beach_in_Yoshiurach%C5%8D%2C_Kure%2C_-24_Feb._2013_a.jpg/500px-Karuga_beach_in_Yoshiurach%C5%8D%2C_Kure%2C_-24_Feb._2013_a.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Karuga_beach_in_Yoshiurach%C5%8D,_Kure,_-24_Feb._2013_a.jpg",
+   "lic": "CC BY-SA 2.1 jp",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en",
+   "artist": "DAISUKE"
+  },
+  "umi:日和佐_徳島県|大浜海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/%E5%A4%A7%E6%B5%9C%E6%B5%B7%E5%B2%B8_-_panoramio.jpg/500px-%E5%A4%A7%E6%B5%9C%E6%B5%B7%E5%B2%B8_-_panoramio.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B5%9C%E6%B5%B7%E5%B2%B8_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Yobito KAYANUMA"
+  },
+  "umi:夜須_高知県|ヤ・シィパーク": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/%E6%89%8B%E7%B5%90%E6%B8%AF%E5%8F%AF%E5%8B%95%E6%A9%8B_-_panoramio.jpg/500px-%E6%89%8B%E7%B5%90%E6%B8%AF%E5%8F%AF%E5%8B%95%E6%A9%8B_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%89%8B%E7%B5%90%E6%B8%AF%E5%8F%AF%E5%8B%95%E6%A9%8B_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "noppo3"
+  },
+  "umi:土佐入野_高知県|入野海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/T%E3%82%B7%E3%83%A3%E3%83%84%E3%82%A2%E3%83%BC%E3%83%88%282001%E5%B9%B4%29_-_panoramio.jpg/500px-T%E3%82%B7%E3%83%A3%E3%83%84%E3%82%A2%E3%83%BC%E3%83%88%282001%E5%B9%B4%29_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:T%E3%82%B7%E3%83%A3%E3%83%84%E3%82%A2%E3%83%BC%E3%83%88(2001%E5%B9%B4)_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "goosuke"
+  },
+  "umi:田井ノ浜_徳島県|田井ノ浜": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/%E7%94%B0%E4%BA%95%E3%83%8E%E6%B5%9C_-_panoramio.jpg/500px-%E7%94%B0%E4%BA%95%E3%83%8E%E6%B5%9C_-_panoramio.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%94%B0%E4%BA%95%E3%83%8E%E6%B5%9C_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Yobito KAYANUMA"
+  },
+  "umi:三苫_福岡県|三苫海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Shingu_Beach_20170304.jpg/500px-Shingu_Beach_20170304.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Shingu_Beach_20170304.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ"
+  },
+  "umi:筑前深江_福岡県|深江海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Himeshima_Island_and_Fukae_Beach.jpg/500px-Himeshima_Island_and_Fukae_Beach.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Himeshima_Island_and_Fukae_Beach.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ"
+  },
+  "umi:重富_鹿児島県|重富海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%E6%9D%BE%E5%8E%9F%E6%B5%B7%E5%B2%B8%E5%A0%A4%E9%98%B2%E3%81%8B%E3%82%89%E8%A6%8B%E3%81%9F%E6%A1%9C%E5%B3%B6_20260311_01.jpg/500px-%E6%9D%BE%E5%8E%9F%E6%B5%B7%E5%B2%B8%E5%A0%A4%E9%98%B2%E3%81%8B%E3%82%89%E8%A6%8B%E3%81%9F%E6%A1%9C%E5%B3%B6_20260311_01.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E5%8E%9F%E6%B5%B7%E5%B2%B8%E5%A0%A4%E9%98%B2%E3%81%8B%E3%82%89%E8%A6%8B%E3%81%9F%E6%A1%9C%E5%B3%B6_20260311_01.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "あじさか"
+  },
+  "umi:伊比井_宮崎県|伊比井海岸": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/%E5%B0%8F%E5%86%85%E6%B5%B7%E3%81%AE%E9%AB%98%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E5%A4%AA%E5%B9%B3%E6%B4%8B%E3%81%AE%E7%9C%BA%E6%9C%9B_-_panoramio.jpg/500px-%E5%B0%8F%E5%86%85%E6%B5%B7%E3%81%AE%E9%AB%98%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E5%A4%AA%E5%B9%B3%E6%B4%8B%E3%81%AE%E7%9C%BA%E6%9C%9B_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E5%86%85%E6%B5%B7%E3%81%AE%E9%AB%98%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E5%A4%AA%E5%B9%B3%E6%B4%8B%E3%81%AE%E7%9C%BA%E6%9C%9B_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "xpoxoqx"
+  },
+  "umi:肥後長浜_熊本県|長浜海水浴場": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%E5%B3%B6%E5%8E%9F%E6%B9%BE_-_panoramio_%282%29.jpg/500px-%E5%B3%B6%E5%8E%9F%E6%B9%BE_-_panoramio_%282%29.jpg",
+   "w": 500,
+   "h": 339,
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%B3%B6%E5%8E%9F%E6%B9%BE_-_panoramio_(2).jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "shikabane taro"
+  },
+  "umi:曽山寺_宮崎県|曽山寺浜": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Aoshima_Beach_20170318.jpg/500px-Aoshima_Beach_20170318.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Aoshima_Beach_20170318.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ"
   }
  }
 }
