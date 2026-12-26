@@ -1,5 +1,5 @@
 {
- "version": "2026-12-27b",
+ "version": "2026-12-27c",
  "note": "特集の写真（キー＝駅ID|名所名）。Wikimedia Commons の自由ライセンスの写真だけ。表示時に撮影者・ライセンス・元ページを必ず出す。★キーの頭に「特集名:」を付けたもの（例 momiji:駅ID|名所名）は、その特集だけで使う写真（server.js v50〜）。",
  "photos": {
   "中島公園_北海道|中島公園": {
@@ -6105,13 +6105,13 @@
    "artist": "京浜にけ"
   },
   "koen:円山公園_北海道|円山公園": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Monument_of_Shima-Hangan.JPG/500px-Monument_of_Shima-Hangan.JPG",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Maruyama_Park_-_panoramio.jpg/500px-Maruyama_Park_-_panoramio.jpg",
    "w": 500,
-   "h": 375,
-   "page": "https://commons.wikimedia.org/wiki/File:Monument_of_Shima-Hangan.JPG",
-   "lic": "CC BY-SA 4.0",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "artist": "禁樹なずな"
+   "h": 139,
+   "page": "https://commons.wikimedia.org/wiki/File:Maruyama_Park_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "t-konno"
   },
   "koen:榴ヶ岡_宮城県|榴岡公園": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tutujigaokakouen.JPG/500px-Tutujigaokakouen.JPG",
@@ -8949,13 +8949,13 @@
    "artist": "Mx. Granger"
   },
   "shotengai:稲荷_京都府|伏見稲荷の参道": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Double_torii_path_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg/500px-Double_torii_path_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Streets_near_Fushimi_Inari-taisha%2C_May_2017.jpg/500px-Streets_near_Fushimi_Inari-taisha%2C_May_2017.jpg",
    "w": 500,
    "h": 333,
-   "page": "https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
-   "lic": "CC BY-SA 4.0",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "artist": "Basile Morin"
+   "page": "https://commons.wikimedia.org/wiki/File:Streets_near_Fushimi_Inari-taisha,_May_2017.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Celuici"
   },
   "shotengai:犬山_愛知県|犬山城下町": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Inuyama_Castle_from_Inuyama_Jokamachi_in_the_Spring.jpg/500px-Inuyama_Castle_from_Inuyama_Jokamachi_in_the_Spring.jpg",
@@ -10711,6 +10711,222 @@
    "lic": "CC BY 4.0",
    "licUrl": "https://creativecommons.org/licenses/by/4.0",
    "artist": "とらもん192"
+  },
+  "onsen:鳴子御殿湯_宮城県|東鳴子温泉": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/%E9%B3%B4%E5%AD%90%E5%BE%A1%E6%AE%BF%E6%B9%AF%E4%BB%98%E8%BF%91%E3%81%AE%E9%A2%A8%E6%99%AF_-_panoramio.jpg/500px-%E9%B3%B4%E5%AD%90%E5%BE%A1%E6%AE%BF%E6%B9%AF%E4%BB%98%E8%BF%91%E3%81%AE%E9%A2%A8%E6%99%AF_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%B3%B4%E5%AD%90%E5%BE%A1%E6%AE%BF%E6%B9%AF%E4%BB%98%E8%BF%91%E3%81%AE%E9%A2%A8%E6%99%AF_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "くろふね"
+  },
+  "onsen:鳥羽_三重県|鳥羽温泉郷": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/%E8%B6%B3%E6%B9%AF_-_panoramio_-_%E7%B1%B3%E7%94%B0%E8%B3%A2%E4%B8%80.jpg/500px-%E8%B6%B3%E6%B9%AF_-_panoramio_-_%E7%B1%B3%E7%94%B0%E8%B3%A2%E4%B8%80.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%B6%B3%E6%B9%AF_-_panoramio_-_%E7%B1%B3%E7%94%B0%E8%B3%A2%E4%B8%80.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "米田賢一"
+  },
+  "castle:石川（弘南鉄道）_青森県|石川城跡（大仏公園）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Isikawa_zy%C3%B4si.jpg/500px-Isikawa_zy%C3%B4si.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Isikawa_zy%C3%B4si.jpg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "らんで"
+  },
+  "castle:衣笠_神奈川県|衣笠城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/%E8%A1%A3%E7%AC%A0%E5%9F%8E%E3%83%BB%E7%89%A9%E8%A6%8B%E5%B2%A9_-_panoramio.jpg/500px-%E8%A1%A3%E7%AC%A0%E5%9F%8E%E3%83%BB%E7%89%A9%E8%A6%8B%E5%B2%A9_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%A1%A3%E7%AC%A0%E5%9F%8E%E3%83%BB%E7%89%A9%E8%A6%8B%E5%B2%A9_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "officeshema"
+  },
+  "castle:大佐倉_千葉県|本佐倉城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/%E6%9C%AC%E4%BD%90%E5%80%89%E5%9F%8E%E3%83%BB%E5%9F%8E%E5%B1%B1%E8%99%8E%E5%8F%A3_-_panoramio.jpg/500px-%E6%9C%AC%E4%BD%90%E5%80%89%E5%9F%8E%E3%83%BB%E5%9F%8E%E5%B1%B1%E8%99%8E%E5%8F%A3_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%9C%AC%E4%BD%90%E5%80%89%E5%9F%8E%E3%83%BB%E5%9F%8E%E5%B1%B1%E8%99%8E%E5%8F%A3_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "officeshema"
+  },
+  "castle:刈谷市_愛知県|刈谷城跡（亀城公園）": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/140112Kijo_Park_Kariya_Aichi_pref_Japan02s5.jpg/500px-140112Kijo_Park_Kariya_Aichi_pref_Japan02s5.jpg",
+   "w": 500,
+   "h": 332,
+   "page": "https://commons.wikimedia.org/wiki/File:140112Kijo_Park_Kariya_Aichi_pref_Japan02s5.jpg",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "castle:岩倉_愛知県|岩倉城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Iwakurajo.JPG/500px-Iwakurajo.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Iwakurajo.JPG",
+   "lic": "Public domain",
+   "licUrl": "",
+   "artist": "Tonatsu"
+  },
+  "castle:津新町_三重県|津城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/140405_Tsu_Castle_Tsu_MIe_pref_Japan17s3.jpg/500px-140405_Tsu_Castle_Tsu_MIe_pref_Japan17s3.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:140405_Tsu_Castle_Tsu_MIe_pref_Japan17s3.jpg",
+   "lic": "CC BY 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "663highland"
+  },
+  "castle:筒井_奈良県|筒井城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%E7%AD%92%E4%BA%95%E9%A0%86%E6%85%B6%E5%9F%8E%E8%B6%BE_Site_of_Tsutsui_Junkei%27s_castle_%28Tsutui_Castle%29_2010.5.06_-_panoramio.jpg/500px-%E7%AD%92%E4%BA%95%E9%A0%86%E6%85%B6%E5%9F%8E%E8%B6%BE_Site_of_Tsutsui_Junkei%27s_castle_%28Tsutui_Castle%29_2010.5.06_-_panoramio.jpg",
+   "w": 500,
+   "h": 667,
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%AD%92%E4%BA%95%E9%A0%86%E6%85%B6%E5%9F%8E%E8%B6%BE_Site_of_Tsutsui_Junkei%27s_castle_(Tsutui_Castle)_2010.5.06_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Nankou Oronain (as36…"
+  },
+  "castle:備中高松_岡山県|備中高松城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/251101_Takamatsu_Castle_%28Bitchu%29_Okayama_Japan02s3.jpg/500px-251101_Takamatsu_Castle_%28Bitchu%29_Okayama_Japan02s3.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:251101_Takamatsu_Castle_(Bitchu)_Okayama_Japan02s3.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "663highland"
+  },
+  "castle:人吉温泉_熊本県|人吉城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%E4%BA%BA%E5%90%89%E5%9F%8E%E8%B6%BE_Hitoyoshi_Castle_Mark_-_panoramio.jpg/500px-%E4%BA%BA%E5%90%89%E5%9F%8E%E8%B6%BE_Hitoyoshi_Castle_Mark_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA%E5%90%89%E5%9F%8E%E8%B6%BE_Hitoyoshi_Castle_Mark_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "shunsaku hara (r265)"
+  },
+  "castle:水城_福岡県|水城跡": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Stele_of_Mizuki_Castle_Ruins_1.jpg/500px-Stele_of_Mizuki_Castle_Ruins_1.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Stele_of_Mizuki_Castle_Ruins_1.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ (Soramimi)"
+  },
+  "castle:浦添前田_沖縄県|浦添グスク": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Urasoe_Castle_Site_20250506154342.jpg/500px-Urasoe_Castle_Site_20250506154342.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Urasoe_Castle_Site_20250506154342.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "TurnOnTheNight"
+  },
+  "shotengai:松風町_北海道|函館ひかりの屋台 大門横丁": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hakodate_Daimon_Yokocho.jpg/500px-Hakodate_Daimon_Yokocho.jpg",
+   "w": 500,
+   "h": 281,
+   "page": "https://commons.wikimedia.org/wiki/File:Hakodate_Daimon_Yokocho.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "掬茶"
+  },
+  "shotengai:月江寺_山梨県|月江寺の商店街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Street_towards_Fuji_in_Shimoyoshida_3_in_Fujiyoshida%2C_Yamanashi%2C_Japan%2C_2024_May_-_3.jpg/500px-Street_towards_Fuji_in_Shimoyoshida_3_in_Fujiyoshida%2C_Yamanashi%2C_Japan%2C_2024_May_-_3.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Street_towards_Fuji_in_Shimoyoshida_3_in_Fujiyoshida,_Yamanashi,_Japan,_2024_May_-_3.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Ximonic (Simo Räsänen)"
+  },
+  "shotengai:大橋通_高知県|大橋通り商店街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/%C5%8Chashi-d%C5%8Dri_Shopping_Street_%28Kochi%29_02.jpg/500px-%C5%8Chashi-d%C5%8Dri_Shopping_Street_%28Kochi%29_02.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:%C5%8Chashi-d%C5%8Dri_Shopping_Street_(Kochi)_02.jpg",
+   "lic": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Higa4"
+  },
+  "shotengai:住吉_長崎県|住吉の商店街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Sun-mall_Sumiyoshi_-_panoramio.jpg/500px-Sun-mall_Sumiyoshi_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Sun-mall_Sumiyoshi_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Nagono"
+  },
+  "shotengai:健軍町_熊本県|健軍商店街ピアクレス": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Kengun_Shopping_street_PIACRES_20250813.jpg/500px-Kengun_Shopping_street_PIACRES_20250813.jpg",
+   "w": 500,
+   "h": 376,
+   "page": "https://commons.wikimedia.org/wiki/File:Kengun_Shopping_street_PIACRES_20250813.jpg",
+   "lic": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Suikotei"
+  },
+  "shotengai:西町_富山県|総曲輪通り・中央通り": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chuodori%2C_Toyama%2C_Toyama_Prefecture_930-0044%2C_Japan_-_panoramio.jpg/500px-Chuodori%2C_Toyama%2C_Toyama_Prefecture_930-0044%2C_Japan_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Chuodori,_Toyama,_Toyama_Prefecture_930-0044,_Japan_-_panoramio.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "kiwa dokokano"
+  },
+  "shotengai:黒崎_福岡県|黒崎の商店街": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Kumade-dori_Shopping_Area_20160513-1.JPG/500px-Kumade-dori_Shopping_Area_20160513-1.JPG",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Kumade-dori_Shopping_Area_20160513-1.JPG",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ (Soramimi)"
+  },
+  "shotengai:恵美須町_大阪府|新世界": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Shin-Sekai%EF%BC%9A%E6%96%B0%E4%B8%96%E7%95%8C_-_panoramio.jpg/500px-Shin-Sekai%EF%BC%9A%E6%96%B0%E4%B8%96%E7%95%8C_-_panoramio.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Shin-Sekai%EF%BC%9A%E6%96%B0%E4%B8%96%E7%95%8C_-_panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "studio IRONY"
+  },
+  "shotengai:善光寺下_長野県|善光寺の門前町": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Zenkoji_street_activities%2C_Nagano_Prefecture%3B_February_2019_%2804%29.jpg/500px-Zenkoji_street_activities%2C_Nagano_Prefecture%3B_February_2019_%2804%29.jpg",
+   "w": 500,
+   "h": 333,
+   "page": "https://commons.wikimedia.org/wiki/File:Zenkoji_street_activities,_Nagano_Prefecture;_February_2019_(04).jpg",
+   "lic": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "雷太"
+  },
+  "shotengai:琴電琴平_香川県|こんぴら参道": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Kotohira_-_panoramio_-_Nagono.jpg/500px-Kotohira_-_panoramio_-_Nagono.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:Kotohira_-_panoramio_-_Nagono.jpg",
+   "lic": "CC BY-SA 3.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Nagono"
+  },
+  "yama:三角_熊本県|三角岳": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/View_of_Mount_Misumidake.jpg/500px-View_of_Mount_Misumidake.jpg",
+   "w": 500,
+   "h": 375,
+   "page": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Misumidake.jpg",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "そらみみ"
   }
  }
 }
