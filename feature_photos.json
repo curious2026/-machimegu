@@ -4745,24 +4745,6 @@
    "licUrl": "https://creativecommons.org/licenses/by/2.0",
    "artist": "Ari Helminen from Finland"
   },
-  "勝浦_千葉県|勝浦の港と朝市": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Around_Katsuura_beach.jpg/500px-Around_Katsuura_beach.jpg",
-   "w": 500,
-   "h": 377,
-   "page": "https://commons.wikimedia.org/wiki/File:Around_Katsuura_beach.jpg",
-   "lic": "CC0",
-   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "artist": "Syced"
-  },
-  "大洗_茨城県|大洗の海": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Minatochuo%2C_Oarai%2C_Higashiibaraki_District%2C_Ibaraki_Prefecture_311-1305%2C_Japan_-_panoramio.jpg/500px-Minatochuo%2C_Oarai%2C_Higashiibaraki_District%2C_Ibaraki_Prefecture_311-1305%2C_Japan_-_panoramio.jpg",
-   "w": 500,
-   "h": 331,
-   "page": "https://commons.wikimedia.org/wiki/File:Minatochuo,_Oarai,_Higashiibaraki_District,_Ibaraki_Prefecture_311-1305,_Japan_-_panoramio.jpg",
-   "lic": "CC BY-SA 3.0",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "artist": "KΛNΛTΛ"
-  },
   "伊東_静岡県|オレンジビーチ": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/231007_Ito_Orange_Beach_Ito_Shizuoka_pref_Japan01s3.jpg/500px-231007_Ito_Orange_Beach_Ito_Shizuoka_pref_Japan01s3.jpg",
    "w": 500,
@@ -4771,15 +4753,6 @@
    "lic": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "artist": "663highland"
-  },
-  "蒲郡_愛知県|竹島・蒲郡の海": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Gamagori_20200302-02.jpg/500px-Gamagori_20200302-02.jpg",
-   "w": 500,
-   "h": 281,
-   "page": "https://commons.wikimedia.org/wiki/File:Gamagori_20200302-02.jpg",
-   "lic": "CC BY-SA 4.0",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "artist": "円周率３パーセント"
   },
   "鳥羽_三重県|鳥羽の海": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mikimoto_Pearl_Island_from_Toba_Auqarium.jpg/500px-Mikimoto_Pearl_Island_from_Toba_Auqarium.jpg",
@@ -4825,15 +4798,6 @@
    "lic": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "artist": "Rebirth10"
-  },
-  "弁天島_静岡県|浜名湖弁天島の花火": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Hanabi_202307_%2853586203417%29.jpg/500px-Hanabi_202307_%2853586203417%29.jpg",
-   "w": 500,
-   "h": 375,
-   "page": "https://commons.wikimedia.org/wiki/File:Hanabi_202307_(53586203417).jpg",
-   "lic": "CC BY 2.0",
-   "licUrl": "https://creativecommons.org/licenses/by/2.0",
-   "artist": "lazy fri13th"
   },
   "諏訪神社_長崎県|諏訪神社": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Guardian_Lion_on_Sando_of_Suwa_Shrine.jpg/500px-Guardian_Lion_on_Sando_of_Suwa_Shrine.jpg",
@@ -5006,15 +4970,6 @@
    "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "artist": "Wmpearl"
   },
-  "高崎_群馬県|高崎まつり大花火大会": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Takasaki-jo_inui-yagura.jpg/500px-Takasaki-jo_inui-yagura.jpg",
-   "w": 500,
-   "h": 334,
-   "page": "https://commons.wikimedia.org/wiki/File:Takasaki-jo_inui-yagura.jpg",
-   "lic": "CC BY-SA 3.0",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "artist": "kamoseiro"
-  },
   "海浜幕張_千葉県|幕張ビーチ花火フェスタ": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/%E5%B9%95%E5%BC%B5%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A_04.jpg/500px-%E5%B9%95%E5%BC%B5%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A_04.jpg",
    "w": 500,
@@ -5176,15 +5131,6 @@
    "lic": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "artist": "江戸村のとくぞう"
-  },
-  "豊田市_愛知県|おいでんまつり花火大会": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A_%E8%B1%8A%E7%94%B0%E5%A4%A7%E6%A9%8B_%E4%BA%A4%E9%80%9A%E8%A6%8F%E5%88%B6%E4%B8%AD_%283764257970%29.jpg/500px-%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A_%E8%B1%8A%E7%94%B0%E5%A4%A7%E6%A9%8B_%E4%BA%A4%E9%80%9A%E8%A6%8F%E5%88%B6%E4%B8%AD_%283764257970%29.jpg",
-   "w": 500,
-   "h": 375,
-   "page": "https://commons.wikimedia.org/wiki/File:%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A_%E8%B1%8A%E7%94%B0%E5%A4%A7%E6%A9%8B_%E4%BA%A4%E9%80%9A%E8%A6%8F%E5%88%B6%E4%B8%AD_(3764257970).jpg",
-   "lic": "CC BY 2.0",
-   "licUrl": "https://creativecommons.org/licenses/by/2.0",
-   "artist": "Emran Kassim"
   },
   "三津_愛媛県|松山港まつり 三津浜花火大会": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%E6%9D%BE%E5%B1%B1%E6%B8%AF%E3%81%BE%E3%81%A4%E3%82%8A%E8%8A%B1%E7%81%AB%E5%86%99%E7%9C%9F%EF%BC%92%EF%BC%90%EF%BC%91%EF%BC%90.JPG/500px-%E6%9D%BE%E5%B1%B1%E6%B8%AF%E3%81%BE%E3%81%A4%E3%82%8A%E8%8A%B1%E7%81%AB%E5%86%99%E7%9C%9F%EF%BC%92%EF%BC%90%EF%BC%91%EF%BC%90.JPG",
@@ -5375,15 +5321,6 @@
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "artist": "Shun Shirai"
   },
-  "熊谷_埼玉県|熊谷花火大会": {
-   "src": "https://thumb.wikimedia.org/wikipedia/ja/thumb/9/98/Saitama_Kumagaya_Sakuratsutsumi_1.JPG/500px-Saitama_Kumagaya_Sakuratsutsumi_1.JPG",
-   "w": 500,
-   "h": 375,
-   "page": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:Saitama_Kumagaya_Sakuratsutsumi_1.JPG",
-   "lic": "CC BY-SA 3.0",
-   "licUrl": "http://creativecommons.org/licenses/by-sa/3.0",
-   "artist": "京浜にけ"
-  },
   "柴又_東京都|葛飾納涼花火大会": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/%E6%B1%9F%E6%88%B8%E5%B7%9D%E5%8C%BA%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A%E3%83%BB%E5%B8%82%E5%B7%9D%E5%B8%82%E6%B0%91%E7%B4%8D%E6%B6%BC%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A2019.jpg/500px-%E6%B1%9F%E6%88%B8%E5%B7%9D%E5%8C%BA%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A%E3%83%BB%E5%B8%82%E5%B7%9D%E5%B8%82%E6%B0%91%E7%B4%8D%E6%B6%BC%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A2019.jpg",
    "w": 500,
@@ -5419,15 +5356,6 @@
    "lic": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "artist": "663highland"
-  },
-  "桜ノ宮_大阪府|天神祭奉納花火": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/%C3%94saka-ten%27man-g%C3%BB_Shint%C3%B4_Shrine_-_Haiden_Sanctuary.jpg/500px-%C3%94saka-ten%27man-g%C3%BB_Shint%C3%B4_Shrine_-_Haiden_Sanctuary.jpg",
-   "w": 500,
-   "h": 375,
-   "page": "https://commons.wikimedia.org/wiki/File:%C3%94saka-ten%27man-g%C3%BB_Shint%C3%B4_Shrine_-_Haiden_Sanctuary.jpg",
-   "lic": "CC BY-SA 3.0",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "artist": "Yanajin33"
   },
   "桑名_三重県|桑名水郷花火大会": {
    "src": "https://upload.wikimedia.org/wikipedia/commons/9/92/Ibigawa_Kaizu.jpg",
@@ -5572,15 +5500,6 @@
    "lic": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "artist": "663highland"
-  },
-  "びわ湖浜大津_滋賀県|びわ湖大花火大会": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Lake_biwa.jpg/500px-Lake_biwa.jpg",
-   "w": 500,
-   "h": 683,
-   "page": "https://commons.wikimedia.org/wiki/File:Lake_biwa.jpg",
-   "lic": "CC BY-SA 3.0",
-   "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "artist": "Global Land Cover Facility (GLCF)"
   },
   "覚王山_愛知県|覚王山日泰寺参道": {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Kaku%C5%8Dzan_Nittai-ji%2C_a_Buddhist_temple_-_flickr_9411697693_f3ecda21c7_o.jpg/500px-Kaku%C5%8Dzan_Nittai-ji%2C_a_Buddhist_temple_-_flickr_9411697693_f3ecda21c7_o.jpg",
