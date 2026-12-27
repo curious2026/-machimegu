@@ -2275,7 +2275,7 @@ function renderStationPage(st, ua) {
     const [pn, nn] = v.split('|');
     const pv = findNeighbor(pn, l, st), nx = findNeighbor(nn, l, st);
     if (!pv && !nx) return '';
-    const cell = (o, right) => { if (!o) return '<span class="no1">はしの駅</span>'; const q = scoreOf(o.id) || { score: 0, rank: 'D' }; return `<a class="${right ? 'r' : ''}" href="${stationUrl(o)}"><b>${esc(o.name)}</b><small><span class="rk" style="background:${RANK_COLOR[q.rank] || '#888'}">${esc(q.rank)}</span>${q.score}点</small></a>`; };
+    const cell = (o, right) => { if (!o) return '<span class="no1">はしの駅</span>'; const q = scoreOf(o.id) || { score: 0, rank: 'D' }; return `<a class="${right ? 'r' : ''}" href="${stationUrl(o)}" style="--ar:${RANK_COLOR[q.rank] || '#A9B7C4'}"><b>${esc(o.name)}</b><small><span class="rk" style="background:${RANK_COLOR[q.rank] || '#888'}">${esc(q.rank)}</span>${q.score}点</small></a>`; };
     return `<li style="${D.themeVars(D.lineColor(l))}"><a class="lnh" href="${lineUrl(l)}">${esc(l)}</a><div>${cell(pv)}${cell(nx, 1)}</div></li>`;
   }).filter(Boolean);
   // 1路線だけの駅は、駅名標と街なみに同じことが出ているので省く
@@ -3012,7 +3012,7 @@ function todayPick(region) {
   const key = `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}|${r}`;
   let h = 0; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const st = L[h % L.length], s = scoreOf(st.id), t = textOf(st.id) || {}, c = RANK_COLOR[s.rank] || '#888';
-  return `<section class="today"><h2>今日の一駅<small>${d.getUTCMonth() + 1}月${d.getUTCDate()}日・${esc(REGION_BY_KEY[r].n)}</small></h2>${regionTabs(r, '/')}<a class="todaycard" href="${stationUrl(st)}">
+  return `<section class="today"><h2>今日の一駅<small>${d.getUTCMonth() + 1}月${d.getUTCDate()}日・${esc(REGION_BY_KEY[r].n)}</small></h2>${regionTabs(r, '/')}<a class="todaycard" href="${stationUrl(st)}" style="--ar:${c}">
 <div class="sign"><div class="y">${esc(STATION_YOMI[st.id])}</div><div class="n">${esc(st.name)}</div><div class="p">${esc(st.pref)}${t.location ? '　' + esc(t.location) : ''}</div><div class="band" style="background:${c}"></div></div>
 <div class="tbody"><div class="meta"><b style="color:${c}">${s.score}</b><span>点</span><span class="rk" style="background:${c}">${esc(s.rank)}</span></div><ul>${(t.features || []).map((f) => `<li>${esc(f)}</li>`).join('')}</ul><span class="go">この駅のページを見る</span></div></a></section>`;
 }
@@ -3050,7 +3050,7 @@ app.get('/', (req, res) => {
         const st = STATIONS_BY_ID.get(id); if (!st) return '';
         const sc = scoreOf(st.id) || { score: 0, rank: 'D' }; const t = textOf(st.id) || {};
         const c = RANK_COLOR[sc.rank] || '#888';
-        return `<a href="${stationUrl(st)}"><div class="sign"><div class="y">${esc(STATION_YOMI[st.id] || '')}</div><div class="n${st.name.length >= 5 ? ' long' : ''}">${esc(st.name)}</div><div class="p">${esc(st.pref)}${t.location ? '　' + esc(t.location) : ''}</div><div class="band" style="background:${c}"></div>
+        return `<a href="${stationUrl(st)}" style="--ar:${c}"><div class="sign"><div class="y">${esc(STATION_YOMI[st.id] || '')}</div><div class="n${st.name.length >= 5 ? ' long' : ''}">${esc(st.name)}</div><div class="p">${esc(st.pref)}${t.location ? '　' + esc(t.location) : ''}</div><div class="band" style="background:${c}"></div>
 <div class="meta"><b style="color:${c}">${sc.score}</b><span>点</span><span class="rk" style="background:${c}">${esc(sc.rank)}</span></div><div class="c">${esc(comment || (t.features || [])[0] || '')}</div></div></a>`;
       };
       const hero = `<div style="max-width:560px;margin:0 auto;padding:10px 18px 0"><div class="sign"><div class="y">まちめぐ</div><div class="n">街巡</div><div class="p">全国8,981駅</div><div class="band" style="background:var(--pin)"></div><div class="lr"><span>← いつもの駅</span><span class="r">知らない街 →</span></div></div></div>
@@ -4165,7 +4165,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v84',
+  server: 'v85',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {

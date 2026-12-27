@@ -41,9 +41,33 @@ let T = null;   // server.js の道具
 const RK = ['S', 'A', 'B', 'C', 'D'];
 
 // 日本語の改行位置：ひらがな・句読点のあとに漢字・カタカナ・英数が来る所でだけ折り返す
-const phr = (t) => T.esc(t).replace(/([ぁ-ん、。」』）！？])(?=[々一-龠ァ-ヶA-Za-z0-9「『（])/g, '$1<wbr>').replace(/（[^（）<>]{1,12}）|「[^「」<>]{1,12}」/g, '<span class="nb">$&</span>');
-// 一覧のひとこと：切れ目の無い長い言葉があるときは、ふつうの折り返しに（「、」が行の頭に来ないように）
-const rowHook = (t) => { const h = phr(t); return `<span${h.replace(/<\/?span[^>]*>/g, '').split('<wbr>').some((x) => x.length > 10) ? '' : ' class="phr"'}>${h}</span>`; };
+//   「」や（）を含むかたまりと長いかたまりは、1つの箱（ib）にする。入らないときは箱ごと次の行へ。
+//   箱が行より長いときだけ、中でふつうに折り返す。「 が行の終わりに残ったり、「、」が行の頭に来たりしない（v85）
+const _BR = /(?<=[ぁ-ん、。」』）！？])(?=[々一-龠ァ-ヶA-Za-z0-9「『（])/;
+const phrSegs = (t) => {
+  const out = [];
+  for (const q of String(t || '').split(/((?:「[^「」]{1,12}」|『[^『』]{1,12}』|（[^（）]{1,10}）)[、。」』）！？]*)/)) {
+    if (!q) continue;
+    if (/^[「『（]/.test(q) && /[」』）][、。」』）！？]*$/.test(q) && q.length <= 17) { out.push(q); continue; }
+    const g = q.split(_BR);
+    // 「」のすぐ後ろのひらがな（「…」の町）は、短ければ「」とくっつける
+    if (out.length && /^[ぁ-ん、。・ー]/.test(g[0]) && (out[out.length - 1] + g[0]).length <= 12) out[out.length - 1] += g.shift();
+    else if (out.length && /^[、。・ー」』）]/.test(g[0])) out[out.length - 1] += g.shift();
+    out.push(...g);
+  }
+  const L = out.filter(Boolean);
+  // 「町」「地」のような最後の1〜2文字だけが、次の行に残らないように
+  while (L.length > 1 && L[L.length - 1].length <= 2 && !/[」』）]/.test(L[L.length - 1])) {
+    const z = L.pop(), y = L[L.length - 1], m = y.match(/^(.*[」』）])([ぁ-ん]{1,3})$/);
+    if ((y + z).length <= 12) L[L.length - 1] += z;
+    else if (m) { L[L.length - 1] = m[1]; L.push(m[2] + z); break; }
+    else { L.push(z); break; }
+  }
+  return L;
+};
+const phr = (t) => phrSegs(t).map((g) => (g.length > 8 || /[「」『』（）]|[・、。！？]./.test(g) ? `<span class="ib">${T.esc(g)}</span>` : T.esc(g))).join('<wbr>');
+// 一覧のひとこと
+const rowHook = (t) => `<span class="phr">${phr(t)}</span>`;
 // 2つに分かれる見出し（「有楽町線」「街力ランキング」）。入るなら1行、入らなければ切れ目で2行
 const h2two = (a, b) => `<h2 class="h2t"><span>${T.esc(a)}</span><span>${T.esc(b)}</span></h2>`;
 // ── 駅名標（全ページの頭）──────────────────────────
@@ -90,7 +114,7 @@ function story(o) {   // { key, title, text, stations, skip, extra }
   const linked = linkStations(all, o.stations, o.skip).split('\n');
   // 書き出しの最後の（2026年現在）は小さく
   const m = lead.replace(/。$/, '').match(/^(.*?)(（\d{4}年(?:現在)?）)?$/);
-  return `<section class="story"><div class="sth"><h2 class="phr">${phr(o.title)}</h2>${megu(o.key)}</div><div class="stc"><p class="stl phr${m[1].length > 44 ? ' s' : ''}"><span>${phr(m[1])}</span>${m[2] ? `<small>${m[2]}</small>` : ''}</p>${linked.map((x) => `<p>${x.replace(/([^<>&;]{6})$/, '<span class="nw">$1</span>')}</p>`).join('')}${o.extra || ''}</div></section>`;
+  return `<section class="story"><div class="sth"><h2 class="phr">${phr(o.title)}</h2>${megu(o.key)}</div><div class="stc"><p class="stl phr${m[1].length > 44 || phrSegs(m[1]).some((g) => g.length > 12) ? ' s' : ''}"><span>${phr(m[1])}</span>${m[2] ? `<small>${m[2]}</small>` : ''}</p>${linked.map((x) => `<p>${x.replace(/([^<>&;]{6})$/, '<span class="nw">$1</span>')}</p>`).join('')}${o.extra || ''}</div></section>`;
 }
 
 // ── 街なみ（駅を並べて、街力の高さのビルを建てる）──────────
@@ -131,8 +155,8 @@ const MEDAL = ['#F2B632', '#A9B8C6', '#CE8F5A'];
 function medal(i) { return `<svg class="md" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M9 0h9l4 15h-7zM31 0h-9l-4 15h7z" fill="${['#F26B3A', '#2F8CC6', '#4FA877'][i]}"/><circle cx="20" cy="29" r="17" fill="${MEDAL[i]}"/><circle cx="20" cy="29" r="13" fill="#fff" opacity=".35"/><text x="20" y="36" text-anchor="middle" font-size="19" font-weight="900" fill="#1F2A44" font-family="Zen Maru Gothic,sans-serif">${i + 1}</text></svg>`; }
 function rankList(rows, open) {
   const rk = (r) => r ? `<span class="rk" style="background:${T.RANK_COLOR[r] || '#888'}">${T.esc(r)}</span>` : '';
-  const pod = rows.slice(0, 3).map((x, i) => `<li class="p${i + 1}"><a href="${x.href}">${medal(i)}<span class="pn">${T.esc(x.name)}</span><span class="pv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span>${x.hook ? `<span class="ph phr">${phr(x.hook)}</span>` : ''}${x.sub ? `<span class="pa">${T.esc(x.sub)}</span>` : ''}</a></li>`).join('');
-  const li = (x, i) => `<li><a href="${x.href}"><span class="rn">${i + 1}</span><span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `${rowHook(x.hook)}` : ''}</span><span class="rv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span></a></li>`;
+  const pod = rows.slice(0, 3).map((x, i) => `<li class="p${i + 1}"><a href="${x.href}"${x.rank ? ` style="--ar:${T.RANK_COLOR[x.rank] || '#A9B7C4'}"` : ''}>${medal(i)}<span class="pn">${T.esc(x.name)}</span><span class="pv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span>${x.hook ? `<span class="ph phr">${phr(x.hook)}</span>` : ''}${x.sub ? `<span class="pa">${T.esc(x.sub)}</span>` : ''}</a></li>`).join('');
+  const li = (x, i) => `<li><a href="${x.href}"${x.rank ? ` style="--ar:${T.RANK_COLOR[x.rank] || '#A9B7C4'}"` : ''}><span class="rn">${i + 1}</span><span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `${rowHook(x.hook)}` : ''}</span><span class="rv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span></a></li>`;
   const k = open || 10; const rest = rows.slice(3);
   const a = rest.slice(0, k - 3), b = rest.slice(k - 3);
   const more = b.length > 3;
@@ -144,7 +168,7 @@ function lost(title, msg, q) {
   return `<section class="lost"><img src="/assets/mp_think.webp" alt="" width="89" height="170"><h1 class="phr">${phr(title)}</h1><p class="phr">${phr(msg)}</p><form class="find" action="/search" method="get"><input type="search" name="q" value="${T.esc(q || '')}" placeholder="駅名・路線名・市区町村" aria-label="駅名・路線名・市区町村"><button type="submit">調べる</button></form><p class="chips"><a href="/">トップへ</a><a href="/ranking">ランキング</a></p></section>`;
 }
 function rowList(rows) {
-  return `<ul class="rls">${rows.map((x) => `<li><a href="${x.href}">${x.left ? `<span class="rn km">${x.left}</span>` : ''}<span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `${rowHook(x.hook)}` : ''}</span><span class="rv"><span class="rk" style="background:${T.RANK_COLOR[x.rank] || '#888'}">${T.esc(x.rank)}</span><b>${x.val}</b><small>点</small></span></a></li>`).join('')}</ul>`;
+  return `<ul class="rls">${rows.map((x) => `<li><a href="${x.href}"${x.rank ? ` style="--ar:${T.RANK_COLOR[x.rank] || '#A9B7C4'}"` : ''}>${x.left ? `<span class="rn km">${x.left}</span>` : ''}<span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `${rowHook(x.hook)}` : ''}</span><span class="rv"><span class="rk" style="background:${T.RANK_COLOR[x.rank] || '#888'}">${T.esc(x.rank)}</span><b>${x.val}</b><small>点</small></span></a></li>`).join('')}</ul>`;
 }
 // ── つぎのページへのカード（路線・街）────────────────────
 //   cards = [{ href, color, over, name, hook, tag }]
@@ -250,8 +274,8 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .stc>p a{color:var(--cd);font-weight:700;text-decoration-color:var(--c3);text-decoration-thickness:3px;text-underline-offset:4px}
 .stc .stl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px;line-height:1.62;margin:0 0 16px}
 .stl small{display:inline-block;font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:13px;color:var(--sub);line-height:1.6}
-.stc .stl.s{font-size:20px}
-.stc .stl span{background:linear-gradient(transparent 62%,var(--c3) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.stc .stl.s{font-size:19px}
+.stc .stl>span{background:linear-gradient(transparent 62%,var(--c3) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* めぐぴょんは、見出しの右で紹介文のカードの上に立つ（文字のある所には入れない） */
 .sth{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .sth h2{margin:0 0 16px;width:auto;max-width:none;flex:0 1 auto;min-width:0;padding:0 .3em 0 0;background:linear-gradient(var(--sun),var(--sun)) left calc(100% - 2px)/100% 9px no-repeat;line-height:1.45}
@@ -357,7 +381,9 @@ h1{text-wrap:balance}
 .rk1{display:block;font-size:13px}.rk1 strong{font-family:"Zen Maru Gothic",sans-serif;font-size:18px;font-weight:900;color:var(--cd)}.rkc small{display:block;font-size:12px;color:var(--sub)}
 .nw{white-space:nowrap}
 /* 改行は言葉の切れ目で（phr() が <wbr> を入れる） */
-.phr{word-break:keep-all;overflow-wrap:anywhere}
+.phr{word-break:keep-all;overflow-wrap:anywhere}.phr .ib,.rls .rm .phr .ib,.stl .ib{display:inline-block;max-width:100%;word-break:normal;overflow-wrap:break-word;line-break:strict;font:inherit;color:inherit;letter-spacing:inherit}
+/* 最後の1〜2文字だけが次の行に残らないよう、行の長さをそろえる */
+.stl,.pod .ph,.rls .phr,.nxh b,.lost p,.twh p{text-wrap:balance}
 .sgl span{text-wrap:balance}
 .fh2{background:none!important;width:auto!important}.fh2 .nb{display:table;font-size:17px}.fh2 .nb+.nb{margin:0;font-size:23px;padding-right:.3em;background:linear-gradient(var(--sun),var(--sun)) left calc(100% - 2px)/100% 9px no-repeat}
 .fi .fn>a{color:var(--ink);text-decoration-color:var(--c3);text-decoration-thickness:3px;text-underline-offset:4px}
@@ -368,21 +394,23 @@ h1{text-wrap:balance}
 @media(max-width:360px){.sgl a{font-size:14.5px;padding:10px}}
 /* ═══ 押せる印（v84・ともき 2026-12-27）：2種類だけ ═══
    ①カードと一覧＝丸い矢印（駅名標の左右と同じ形）  ②文字のボタン＝文字のうしろの小さな矢印
-   丸は矢印の形をくり抜いてあるので、色は background だけで決まる */
-:root{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Cpath fill='%23fff' d='M0 0h24v24H0z'/%3E%3Cpath d='M10 7.2l4.8 4.8-4.8 4.8' fill='none' stroke='%23000' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='12' cy='12' r='12' mask='url(%23m)'/%3E%3C/svg%3E");
---mk2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1.8 1.8L6 6l-4.2 4.2' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.nxt:after,.pod .pv:after,.rls a:after,.stg a:after,.plc a:after,.rkc:after,.lnb .lnh:after,.lnb div .r b:after,.lnb div a:not(.r) b:before,.todaycard .go:after,.samples .meta:after{content:"";flex:none;display:block;width:26px;height:26px;background:var(--cm);-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat;transition:transform .12s}
+   丸は矢印の形をくり抜いてあるので、色は background だけで決まる。
+   色は同じ行の色（ランクの札・数字・カードの帯）に合わせる＝--ar。色が無い行は薄いグレー（v85・ともき） */
+:root{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 0 0 24a12 12 0 1 0 0-24zM9.05 8.15a1.35 1.35 0 0 1 1.9-1.9l4.8 4.8a1.35 1.35 0 0 1 0 1.9l-4.8 4.8a1.35 1.35 0 0 1-1.9-1.9L12.9 12z'/%3E%3C/svg%3E");
+--mk2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='48' viewBox='0 0 8 12'%3E%3Cpath d='M1.8 1.8L6 6l-4.2 4.2' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.nxt:after,.pod .pv:after,.rls a:after,.stg a:after,.plc a:after,.rkc:after,.lnb .lnh:after,.lnb div .r b:after,.lnb div a:not(.r) b:before,.todaycard .go:after,.samples .meta:after{content:"";flex:none;display:block;width:26px;height:26px;background:var(--ar,#A9B7C4);opacity:.6;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat;transition:transform .12s}
 .nxt{display:flex;align-items:center;min-height:38px}.nxt:after,.pod .pv:after{margin-left:auto}
 .pod .p2 .pv:after,.pod .p3 .pv:after{width:22px;height:22px}
-.rls a:after{width:20px;height:20px;margin-left:-4px;opacity:.75}
+.rls a:after{width:20px;height:20px;margin-left:-4px}
+.nxc,.rkc{--ar:var(--cm)}.stg a,.plc a{--ar:var(--cd)}
 .stg a,.plc a,.rkc,.samples .meta{position:relative}
 .stg a:after,.plc a:after,.rkc:after,.samples .meta:after{position:absolute;right:11px}
 .stg a:after,.plc a:after{width:22px;height:22px}
 .stg a:after{top:calc(50% - 11px)}.stg a b{padding-right:22px}
 .plc a:after{top:10px}.plc a small{padding-right:24px}
 .rkc:after{top:14px}.samples .meta:after{right:16px;bottom:0}
-.lnb .lnh{display:flex;align-items:center;justify-content:space-between;gap:8px}.lnb .lnh:after{width:20px;height:20px;background:var(--ct);opacity:.9}
-.lnb div .r b:after,.lnb div a:not(.r) b:before{display:inline-block;width:18px;height:18px;vertical-align:-3px;opacity:.85}
+.lnb .lnh{display:flex;align-items:center;justify-content:space-between;gap:8px}.lnb .lnh:after{width:20px;height:20px;background:var(--ct);opacity:.7}
+.lnb div .r b:after,.lnb div a:not(.r) b:before{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 .lnb div .r b:after{margin-left:6px}.lnb div a:not(.r) b:before{margin-right:6px;transform:scaleX(-1)}
 .todaycard .go{display:flex;align-items:center;justify-content:flex-end;gap:8px;background:none;color:var(--cd);padding:0;font-size:15px}
 a:active .nxt:after,.pod a:active .pv:after,.rls a:active:after,.stg a:active:after,.plc a:active:after,.rkc:active:after,.lnb .lnh:active:after,.todaycard:active .go:after,.samples a:active .meta:after{transform:translateX(4px)}
@@ -392,4 +420,4 @@ a:active .nxt:after,.pod a:active .pv:after,.rls a:active:after,.stg a:active:af
 `;
 
 function init(tools) { T = tools; return module.exports; }
-module.exports = { init, phr, h2two, CSS, LOOPS, LINE_INFO, RK, lineColor, themeVars, inkOn, splitLine, sign, story, megu, streetscape, stats, rankList, nextCards, lineCard, areaCard, townColor, areas, nearAreas, orderOf, around, rowList, lost, transfers, todayHooks, hook, linkStations, sentences };
+module.exports = { init, phr, phrSegs, h2two, CSS, LOOPS, LINE_INFO, RK, lineColor, themeVars, inkOn, splitLine, sign, story, megu, streetscape, stats, rankList, nextCards, lineCard, areaCard, townColor, areas, nearAreas, orderOf, around, rowList, lost, transfers, todayHooks, hook, linkStations, sentences };
