@@ -108,7 +108,9 @@ function story(o) {   // { key, title, text, stations, skip, extra }
   const s = sentences(o.text); if (!s.length) return '';
   let lead = s.shift(); if (lead.length < 11 && s.length) lead += s.shift();
   const paras = []; let b = '';
-  for (const x of s) { b += x; if (b.length >= 62) { paras.push(b); b = ''; } }
+  // 前の文の続き（「その〜」「だから〜」「〜でもある。」）で段落を始めない。何の話か分からなくなるため（v86）
+  const cont = (x) => /^(その|それ|この|これ|そこ|ここ|だから|おかげ|そのため|しかも|ただし?|また、|名の|名は|いまも、?その)/.test(x) || /でもある。$/.test(x);
+  s.forEach((x, i) => { b += x; const nx = s[i + 1]; if (b.length >= 62 && !(nx && cont(nx) && b.length + nx.length <= 150)) { paras.push(b); b = ''; } });
   if (b) { if (paras.length && b.length < 24) paras[paras.length - 1] += b; else paras.push(b); }
   const all = paras.join('\n');
   const linked = linkStations(all, o.stations, o.skip).split('\n');
