@@ -1,5 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
-// 街巡 server.js v75（2026-12-26 JST：ページはいつも最新を出す・めぐぴょんはカードの上に立つ）
+// 街巡 server.js v84（2026-12-27 JST：押せる印を2種類に統一。カードと一覧＝丸い矢印／文字のボタン＝小さな矢印。design.js の「押せる印」）
+// 前の版 v75（2026-12-26 JST：ページはいつも最新を出す・めぐぴょんはカードの上に立つ）
 // ─────────────────────────────────────────────
 // v74b → v75（ともき・2026-12-26 スクショ3枚）：直したのに前の画面が出ていた（1時間おぼえさせる設定だった）
 //
@@ -2812,8 +2813,8 @@ const notesBelow = (t) => `<p class="note" style="margin-top:16px">${t}</p>${DAT
 const ABOUT_BTN = `<a class="aboutbtn" href="${SITE}/">HOME画面へ</a>`;
 // ★v56：どのページにも出す検索窓（タイトルと「HOME画面へ」のあいだ）
 const HEAD_SEARCH = `<form class="hsearch" action="/search" method="get" role="search"><input type="search" name="q" placeholder="駅名・路線名・市区町村" aria-label="駅名・路線名・市区町村で探す" enterkeyhint="search"><button type="submit" aria-label="探す"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></form>`;
-const INTRO_BAR = `<a class="introbar" href="${SITE}/"><span class="ib-k">アプリ</span><span class="ib-t">この駅のカード、アプリで集められます</span><span class="ib-go">街巡ってどんなアプリ？ →</span></a>`;
-const MORE_LINK = `<p class="morelink"><a href="${SITE}/">街巡ってどんなアプリ？ くわしく見る →</a></p>`;
+const INTRO_BAR = `<a class="introbar" href="${SITE}/"><span class="ib-k">アプリ</span><span class="ib-t">この駅のカード、アプリで集められます</span><span class="ib-go">街巡ってどんなアプリ？</span></a>`;
+const MORE_LINK = `<p class="morelink"><a href="${SITE}/">街巡ってどんなアプリ？ くわしく見る</a></p>`;
 
 // ★v41：アップデート履歴（updates.json）。無ければ従来の「最新版のお知らせ」
 const UPDATES = (() => {
@@ -3078,7 +3079,7 @@ ${TRACK_SVG}
 ${NEAR_BUTTON}
 <form class="find" action="/search" method="get" style="margin-top:14px"><input type="search" name="q" placeholder="駅名（例：東陽町）" aria-label="駅名"><button type="submit">調べる</button></form>
 <p class="chips" style="margin-top:12px">${picks}</p></section>
-<section><div class="h2row"><h2>街力の高い駅<small style="font-size:14px;color:var(--sub);margin-left:8px">${esc(REGION_BY_KEY[region].n)}</small></h2><a class="more" href="/ranking">全国ランキング →</a></div>${regionTabs(region, '/')}${topHtml}${DATA_SRC_HTML}
+<section><div class="h2row"><h2>街力の高い駅<small style="font-size:14px;color:var(--sub);margin-left:8px">${esc(REGION_BY_KEY[region].n)}</small></h2><a class="more" href="/ranking">全国ランキング</a></div>${regionTabs(region, '/')}${topHtml}${DATA_SRC_HTML}
 <p class="chips strong" style="margin-top:12px"><a href="/ranking/food">飲食店が多い駅</a><a href="/ranking/life">生活施設が多い駅</a><a href="/ranking/sights">名所が近い駅</a><a href="/ranking/oldest">開業が古い駅</a></p></section>
 <section><h2>都道府県から探す</h2><div class="regions">${[['北海道・東北', 0, 7], ['関東', 7, 14], ['中部', 14, 23], ['近畿', 23, 30], ['中国', 30, 35], ['四国', 35, 39], ['九州・沖縄', 39, 47]].map(([name, a, b]) => `<details><summary>${name}<small>${b - a}都道府県</small></summary><p class="chips">${PREFS.slice(a, b).map((p) => `<a href="${prefUrl(p)}">${p}</a>`).join('')}</p></details>`).join('')}</div></section>
 ${majorStationsBlock()}
@@ -3616,7 +3617,7 @@ function seasonBlock(region) {
     : `<li class="fi"><div class="fn"><a href="${stationUrl(st)}"><b>${esc(st.name)}</b></a><small>${esc(st.pref)}</small></div><p class="fnote" style="margin-left:0">${esc(hit)}</p></li>`).join('');
   const others = otherFeatures(k).map(([kk, f]) => `<a href="${featureUrl(kk, r)}">${f.e} ${esc(f.t)}</a>`).join('');
   const hasCur = rows.some((x) => x[3]);
-  return `<section><h2 class="fh2">${nb(`${F.e} ${F.s}の特集`)}${nb(`${esc(REGION_BY_KEY[r].n)}の${esc(hasCur ? F.w : F.t)}`)}</h2><div class="card"><ul class="list" style="padding:0">${pick}</ul><p style="margin:14px 0 0;text-align:center"><a class="fbtn big phr" href="${featureUrl(k, r)}">${hasCur ? D.phr(`駅から歩ける${F.w}${rows.length}選を見る`) : `${esc(F.t)}をすべて見る（${rows.length}駅）`} →</a></p></div><p class="chips" style="margin-top:12px">${others}</p></section>`;
+  return `<section><h2 class="fh2">${nb(`${F.e} ${F.s}の特集`)}${nb(`${esc(REGION_BY_KEY[r].n)}の${esc(hasCur ? F.w : F.t)}`)}</h2><div class="card"><ul class="list" style="padding:0">${pick}</ul><p style="margin:14px 0 0;text-align:center"><a class="fbtn big phr" href="${featureUrl(k, r)}">${hasCur ? D.phr(`駅から歩ける${F.w}${rows.length}選を見る`) : `${esc(F.t)}をすべて見る（${rows.length}駅）`}</a></p></div><p class="chips" style="margin-top:12px">${others}</p></section>`;
 }
 // ★v32：特集ページ。/feature/◯◯ は全国（地方への入口つき）、/feature/◯◯/kanto は地方別（最大30駅）
 function featurePage(req, res, k, region) {
@@ -4164,7 +4165,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v83',
+  server: 'v84',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
