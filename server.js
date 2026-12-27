@@ -2821,19 +2821,8 @@ const UPDATES = (() => {
   try { const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'updates.json'), 'utf8')); return Array.isArray(j.items) ? j : null; }
   catch (e) { console.warn('[v41] updates.json なし（最新版のお知らせだけ）'); return null; }
 })();
-// ★v46（SEO）：トップから各地方の主な駅（街力の上位）へリンク。トップはいちばん信用されるページなので、
-//   ここからのリンクで駅ページが見つけられやすく・評価されやすくなる
-function majorStationsBlock() {
-  try {
-    const rows = REGIONS.map((r) => {
-      const prefs = PREFS.slice(r.a, r.b);
-      const top = STATIONS.filter((o) => prefs.includes(o.pref)).map((o) => [o, (scoreOf(o.id) || { score: 0 }).score]).sort((a, b) => b[1] - a[1]).slice(0, 6);
-      const nm = (REGION_BY_KEY[r.k] || {}).n || r.k;
-      return `<div class="mj"><b>${esc(nm)}</b><p class="chips">${top.map(([o]) => `<a href="${stationUrl(o)}">${esc(o.name)}</a>`).join('')}</p></div>`;
-    }).join('');
-    return `<section><h2>全国の主な駅</h2>${rows}<p class="note"><a href="/ranking/machiryoku">栄えている駅・便利な駅 全国ランキングTOP100</a></p></section>`;
-  } catch (e) { return ''; }
-}
+// ★v88（ともき 2026-12-28）：トップの「全国の主な駅」は外した（県のページが充実したため。42駅とも県のページに載っている）。
+//   全国TOP100への入口は「街力の高い駅」の下の札に移した
 // ★v49：公開日 d が無い版は「申請と同時に上げた、まだ公開されていない版」。
 //   App Store にその版が出るまで隠し、出たら公開日（日本時間）を入れて見せる。
 //   ・版の比べ方は数字ごと（2.4.10 は 2.4.9 より新しい）。
@@ -3080,9 +3069,8 @@ ${NEAR_BUTTON}
 <form class="find" action="/search" method="get" style="margin-top:14px"><input type="search" name="q" placeholder="駅名（例：東陽町）" aria-label="駅名"><button type="submit">調べる</button></form>
 <p class="chips" style="margin-top:12px">${picks}</p></section>
 <section><div class="h2row"><h2>街力の高い駅<small style="font-size:14px;color:var(--sub);margin-left:8px">${esc(REGION_BY_KEY[region].n)}</small></h2><a class="more" href="/ranking">全国ランキング</a></div>${regionTabs(region, '/')}${topHtml}${DATA_SRC_HTML}
-<p class="chips strong" style="margin-top:12px"><a href="/ranking/food">飲食店が多い駅</a><a href="/ranking/life">生活施設が多い駅</a><a href="/ranking/sights">名所が近い駅</a><a href="/ranking/oldest">開業が古い駅</a></p></section>
+<p class="chips strong" style="margin-top:12px"><a href="/ranking/machiryoku">全国TOP100</a><a href="/ranking/food">飲食店が多い駅</a><a href="/ranking/life">生活施設が多い駅</a><a href="/ranking/sights">名所が近い駅</a><a href="/ranking/oldest">開業が古い駅</a></p></section>
 <section><h2>都道府県から探す</h2><div class="regions">${[['北海道・東北', 0, 7], ['関東', 7, 14], ['中部', 14, 23], ['近畿', 23, 30], ['中国', 30, 35], ['四国', 35, 39], ['九州・沖縄', 39, 47]].map(([name, a, b]) => `<details><summary>${name}<small>${b - a}都道府県</small></summary><p class="chips">${PREFS.slice(a, b).map((p) => `<a href="${prefUrl(p)}">${p}</a>`).join('')}</p></details>`).join('')}</div></section>
-${majorStationsBlock()}
 ${updatesBlock()}
 <section><h2>よくある質問</h2><div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
 <section class="invite"><img class="icon" src="/logo192.png" alt="街巡-まちめぐ- のアイコン"><h2>さあ、街にでよう。</h2><p class="pitch">街巡-まちめぐ-（無料）</p>${storeBadges(ua, 46)}<p class="note" style="margin:12px 0 0">街で見つけた1枚は X とインスタでも</p>${SNS_HTML}${EVENING_SVG}</section>`;
@@ -4165,7 +4153,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v87',
+  server: 'v88',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
