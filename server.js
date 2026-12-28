@@ -663,7 +663,8 @@ app.use('/api/station-text', heavyLimiter);
 app.use(express.json({ limit: '10kb' }));
 
 // 静的ファイルにキャッシュヘッダ
-// ★v16：「/」はアプリの紹介ページ（下の app.get('/')）。旧TWA版は /index.html で残す
+// ★v16：「/」はアプリの紹介ページ（下の app.get('/')）。★v90：旧Web版アプリ（/index.html）は削除。古いリンクはトップへ
+app.get('/index.html', (req, res) => res.redirect(301, '/'));
 app.use(express.static(path.join(__dirname, 'public'), {
   index: false,
   maxAge: '7d',  // 静的アセットは7日キャッシュ
@@ -3083,7 +3084,9 @@ ${updatesBlock()}
     res.send(_topCache.html);
   } catch (e) {
     console.error('[v16] トップ失敗:', e.message);
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    // ★v90：旧Web版が無くなったので、短い案内を出す（5秒後に開き直す）
+    res.status(503).set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Retry-After': '5' })
+      .send('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="5"><title>街巡-まちめぐ-</title><p style="font:16px/1.8 sans-serif;text-align:center;margin-top:30vh">ただいま準備しています。<br>5秒後にもう一度ひらきます。</p></html>');
   }
 });
 
@@ -4153,7 +4156,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v89',
+  server: 'v90',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
   updates: (() => {
