@@ -146,9 +146,10 @@ function streetscape(groups, o) {
 // ── 数字のまとめ ───────────────────────────────
 function stats(items, cnt) {
   const n = RK.reduce((a, r) => a + (cnt[r] || 0), 0) || 1;
-  return `<section class="sts"><div class="stg">${items.filter(Boolean).map((x) => { const inner = `<small>${T.esc(x.k)}</small><b>${T.esc(String(x.v))}<em>${T.esc(x.u || '')}</em></b>${x.n ? `<span>${T.esc(x.n)}</span>` : ''}`; return x.href ? `<a href="${x.href}">${inner}</a>` : `<div>${inner}</div>`; }).join('')}</div>
+  // ★v92：AIや読み上げが中身を拾えるように、見た目はそのままで本物の表にした（カード1枚＝1行）
+  return `<section class="sts"><table class="stg"><tbody>${items.filter(Boolean).map((x) => `<tr${x.href ? ' class="lk"' : ''}><th scope="row">${T.esc(x.k)}</th><td><b>${T.esc(String(x.v))}<em>${T.esc(x.u || '')}</em></b>${x.n ? ` <span>${x.href ? `<a href="${x.href}">${T.esc(x.n)}</a>` : T.esc(x.n)}</span>` : ''}</td></tr>`).join('')}</tbody></table>
 <div class="rkb" role="img" aria-label="ランク別の駅の数 ${RK.map((r) => `${r} ${cnt[r] || 0}駅`).join('、')}">${RK.filter((r) => cnt[r]).map((r) => `<i style="flex:${cnt[r]};background:${T.RANK_COLOR[r]}">${cnt[r] / n > 0.07 ? r : ''}</i>`).join('')}</div>
-<p class="rkl">${RK.map((r) => `<span><i style="background:${T.RANK_COLOR[r]}"></i>${r} ${cnt[r] || 0}駅</span>`).join('')}</p></section>`;
+<p class="rkl">${RK.map((r) => `<span><i style="background:${T.RANK_COLOR[r]}"></i>${r} ${cnt[r] || 0}駅</span>`).join(' ')}</p></section>`;
 }
 
 // ── 順位の一覧：上の3つはメダル、4位からは行。長いときは畳む ─────
@@ -157,12 +158,22 @@ const MEDAL = ['#F2B632', '#A9B8C6', '#CE8F5A'];
 function medal(i) { return `<svg class="md" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M9 0h9l4 15h-7zM31 0h-9l-4 15h7z" fill="${['#F26B3A', '#2F8CC6', '#4FA877'][i]}"/><circle cx="20" cy="29" r="17" fill="${MEDAL[i]}"/><circle cx="20" cy="29" r="13" fill="#fff" opacity=".35"/><text x="20" y="36" text-anchor="middle" font-size="19" font-weight="900" fill="#1F2A44" font-family="Zen Maru Gothic,sans-serif">${i + 1}</text></svg>`; }
 function rankList(rows, open) {
   const rk = (r) => r ? `<span class="rk" style="background:${T.RANK_COLOR[r] || '#888'}">${T.esc(r)}</span>` : '';
-  const pod = rows.slice(0, 3).map((x, i) => `<li class="p${i + 1}"><a href="${x.href}"${x.rank ? ` style="--ar:${T.RANK_COLOR[x.rank] || '#A9B7C4'}"` : ''}>${medal(i)}<span class="pn">${T.esc(x.name)}</span><span class="pv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span>${x.hook ? `<span class="ph phr">${phr(x.hook)}</span>` : ''}${x.sub ? `<span class="pa">${T.esc(x.sub)}</span>` : ''}</a></li>`).join('');
-  const li = (x, i) => `<li><a href="${x.href}"${x.rank ? ` style="--ar:${T.RANK_COLOR[x.rank] || '#A9B7C4'}"` : ''}><span class="rn">${i + 1}</span><span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `${rowHook(x.hook)}` : ''}</span><span class="rv">${rk(x.rank)}<b>${x.val}</b><small>${x.unit || ''}</small></span></a></li>`;
+  // ★v92：順位・駅・点数を別々のマスに入れた本物の表。リンクで行ごと包む作りだと、AIの読み取りで一覧がまるごと落ちていた。
+  //   行のどこを押しても開くのは、駅名のリンクを行いっぱいに広げているため（CSS の .lk）
+  const ar = (x) => x.rank ? ` style="--ar:${T.RANK_COLOR[x.rank] || '#A9B7C4'}"` : '';
+  const val = (x) => `<td class="rv">${rk(x.rank)}<b${String(x.val).length > 5 ? ' class="lg"' : ''}>${x.val}</b><small>${x.unit || ''}</small></td>`;
+  const what = rows[0] && rows[0].what ? rows[0].what : '街力';
+  const head = `<thead class="vh"><tr><th>順位</th><th>駅</th><th>${T.esc(what)}</th></tr></thead>`;
+  const pod = rows.slice(0, 3).map((x, i) => `<tr class="lk p${i + 1}"${ar(x)}><td class="pr">${medal(i)}<span class="vh">${i + 1}</span></td><td class="pm"><a class="pn" href="${x.href}">${T.esc(x.name)}</a>${x.hook ? ` <span class="ph phr">${phr(x.hook)}</span>` : ''}${x.sub ? ` <span class="pa">${T.esc(x.sub)}</span>` : ''}</td>${val(x).replace('class="rv"', 'class="pv"')}</tr>`).join('');
+  const li = (x, i) => `<tr class="lk"${ar(x)}><td class="rn">${i + 1}</td><td class="rm"><b><a href="${x.href}">${T.esc(x.name)}</a></b>${x.sub ? ` <small>${T.esc(x.sub)}</small>` : ''}${x.hook ? ` ${rowHook(x.hook)}` : ''}</td>${val(x)}</tr>`;
   const k = open || 10; const rest = rows.slice(3);
   const a = rest.slice(0, k - 3), b = rest.slice(k - 3);
   const more = b.length > 3;
-  return `<ol class="pod n${Math.min(3, rows.length)}">${pod}</ol>${a.length ? `<ol class="rls" start="4">${a.concat(more ? [] : b).map((x, i) => li(x, i + 3)).join('')}</ol>` : ''}${more ? `<details class="mr"><summary><span>${k + 1}位から${rows.length}位までひらく</span></summary><ol class="rls" start="${k + 1}">${b.map((x, i) => li(x, i + k)).join('')}</ol></details>` : ''}`;
+  // 11位からは同じ表の続きに置いて、ボタンを押すまで畳む（別の箱に分けると、AIの読み取りで片方だけになってしまう）
+  const id = `mr${rows.length}`;
+  const tail = a.length ? `<tbody class="rls">${a.map((x, i) => li(x, i + 3)).join('')}${b.map((x, i) => (more ? li(x, i + k).replace('class="lk"', 'class="lk x"') : li(x, i + k))).join('')}</tbody>` : '';
+  const table = `<table class="rkt">${head}<tbody class="pod n${Math.min(3, rows.length)}">${pod}</tbody>${tail}</table>`;
+  return more ? `<input type="checkbox" class="mrc" id="${id}" aria-label="${k + 1}位から${rows.length}位までひらく">${table}<label class="mr" for="${id}"><span>${k + 1}位から${rows.length}位までひらく</span></label>` : table;
 }
 
 // 見つからなかったとき・まだ調べていないとき
@@ -170,7 +181,8 @@ function lost(title, msg, q) {
   return `<section class="lost"><img src="/assets/mp_think.webp" alt="" width="89" height="170"><h1 class="phr">${phr(title)}</h1><p class="phr">${phr(msg)}</p><form class="find" action="/search" method="get"><input type="search" name="q" value="${T.esc(q || '')}" placeholder="駅名・路線名・市区町村" aria-label="駅名・路線名・市区町村"><button type="submit">調べる</button></form><p class="chips"><a href="/">トップへ</a><a href="/ranking">ランキング</a></p></section>`;
 }
 function rowList(rows) {
-  return `<ul class="rls">${rows.map((x) => `<li><a href="${x.href}"${x.rank ? ` style="--ar:${T.RANK_COLOR[x.rank] || '#A9B7C4'}"` : ''}>${x.left ? `<span class="rn km">${x.left}</span>` : ''}<span class="rm"><b>${T.esc(x.name)}</b>${x.sub ? `<small>${T.esc(x.sub)}</small>` : ''}${x.hook ? `${rowHook(x.hook)}` : ''}</span><span class="rv"><span class="rk" style="background:${T.RANK_COLOR[x.rank] || '#888'}">${T.esc(x.rank)}</span><b>${x.val}</b><small>点</small></span></a></li>`).join('')}</ul>`;
+  const far = rows.some((x) => x.left);
+  return `<table class="rkt"><thead class="vh"><tr>${far ? '<th>距離</th>' : ''}<th>駅</th><th>街力</th></tr></thead><tbody class="rls">${rows.map((x) => `<tr class="lk"${x.rank ? ` style="--ar:${T.RANK_COLOR[x.rank] || '#A9B7C4'}"` : ''}>${far ? `<td class="rn km">${x.left || ''}</td>` : ''}<td class="rm"><b><a href="${x.href}">${T.esc(x.name)}</a></b>${x.sub ? ` <small>${T.esc(x.sub)}</small>` : ''}${x.hook ? ` ${rowHook(x.hook)}` : ''}</td><td class="rv"><span class="rk" style="background:${T.RANK_COLOR[x.rank] || '#888'}">${T.esc(x.rank)}</span><b>${x.val}</b><small>点</small></td></tr>`).join('')}</tbody></table>`;
 }
 // ── つぎのページへのカード（路線・街）────────────────────
 //   cards = [{ href, color, over, name, hook, tag }]
@@ -249,9 +261,9 @@ const CSS = `
 /* ═══ v74 見た目の部品 ═══ */
 body{--c:var(--pin);--cd:#B9431A;--cm:var(--pin);--c1:#FFF0E9;--c3:#FFC9B2;--ct:#fff}
 h2{font-weight:900;font-size:23px;letter-spacing:.01em}
-main>section>h2,.block>h2,.h2row h2,.twh h2{width:fit-content;max-width:100%;padding:0 .3em 0 0;background:linear-gradient(var(--sun),var(--sun)) left calc(100% - 2px)/100% 9px no-repeat;line-height:1.45}
+main>article>section>h2,.block>h2,.h2row h2,.twh h2{width:fit-content;max-width:100%;padding:0 .3em 0 0;background:linear-gradient(var(--sun),var(--sun)) left calc(100% - 2px)/100% 9px no-repeat;line-height:1.45}
 .invite h2{background:none;width:auto;padding:0}
-main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
+main>article>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 /* 駅名標 */
 .sgw{max-width:760px;margin:0 auto;padding:6px 18px 0;position:relative;z-index:2}
 .sg{background:#fff;border-radius:16px;box-shadow:0 3px 0 #C8D9E4,0 14px 34px rgba(31,42,68,.13);text-align:center;overflow:hidden}
@@ -267,8 +279,8 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .sgl i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);position:relative}
 .sgl i:before{content:"";position:absolute;left:11px;top:9px;width:12px;height:12px;border:solid var(--ct);border-width:0 0 3px 3px;transform:rotate(45deg);border-radius:1px}
 .sgl .r i:before{left:7px;transform:rotate(225deg)}
-.sgl a:active,.bx:active,.pod a:active,.nxc:active{transform:scale(.97)}
-.sgl a,.bx,.pod a,.nxc{transition:transform .12s}
+.sgl a:active,.bx:active,.pod .lk:active,.nxc:active{transform:scale(.97)}
+.sgl a,.bx,.pod .lk,.nxc{transition:transform .12s}
 /* めぐぴょんと紹介文 */
 .story{margin-top:26px!important}
 .stc{position:relative;background:#fff;border-radius:20px;padding:22px 20px 20px;box-shadow:0 10px 28px rgba(31,42,68,.07)}
@@ -307,37 +319,45 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .twk{max-width:760px;margin:0 auto;padding:4px 18px 0;font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:5px}.twk span{margin-right:6px}
 .twk i{font-style:normal;font-weight:900;font-size:11.5px;color:#fff;border-radius:5px;min-width:21px;text-align:center;line-height:1.7}
 /* 数字 */
+/* v92：順位・数字は本物の表。1行を1枚のカードとして並べる（見た目は前と同じ） */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stg,.plc,.rkt,.info{font-size:inherit;border-collapse:separate;border-spacing:0;width:100%;position:relative}
+.rkt{display:block}.stg tbody,.plc tbody,.info tbody{display:contents}
+.stg th,.stg td,.plc th,.plc td,.pod td,.rls td,.info th,.info td{display:block;padding:0;border:0;text-align:left;font-weight:inherit;vertical-align:baseline}
+.lk{position:relative;cursor:pointer}.lk a:before{content:"";position:absolute;inset:0;z-index:1}
 .stg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:640px){.stg{grid-template-columns:repeat(4,1fr)}}
-.stg>*{background:#fff;border-radius:16px;padding:13px 15px 12px;line-height:1.35;color:var(--ink);text-decoration:none;min-width:0}
-.stg small{display:block;font-size:12.5px;color:var(--sub)}
+.stg tr{display:block;background:#fff;border-radius:16px;padding:13px 15px 12px;line-height:1.35;color:var(--ink);min-width:0}
+.stg th{font-size:12.5px;color:var(--sub);font-weight:400}
 .stg b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:30px;line-height:1.25;color:var(--cd)}
 .stg b em{font-style:normal;font-size:14px;margin-left:2px;color:var(--ink)}
 .stg span{display:block;font-size:14px;font-weight:700}
-.stg a{box-shadow:inset 0 0 0 2px var(--c3)}
+.stg a,.plc a,.pod a,.rls a{color:inherit;text-decoration:none}
+.stg .lk{box-shadow:inset 0 0 0 2px var(--c3)}
 .rkb{display:flex;gap:3px;height:30px;margin:12px 0 6px;border-radius:99px;overflow:hidden}
 .rkb i{font-style:normal;font-weight:900;font-size:14px;color:#fff;display:grid;place-items:center;font-family:"Zen Maru Gothic",sans-serif}
 .rkl{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;font-size:13px;color:var(--sub)}.rkl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 /* 順位 */
-.pod,.rls{list-style:none;margin:0;padding:0}
 .pod{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pod .p1{grid-column:1/-1}.pod.n2 .p2{grid-column:1/-1}
 @media(min-width:640px){.pod{grid-template-columns:1.25fr 1fr 1fr}.pod .p1{grid-column:auto}.pod.n2{grid-template-columns:1fr 1fr}.pod.n2 .p2{grid-column:auto}}
-.pod a{position:relative;display:block;height:100%;background:#fff;border-radius:18px;padding:16px 16px 14px;color:var(--ink);text-decoration:none;box-shadow:0 8px 22px rgba(31,42,68,.08);line-height:1.5}
-.pod .p1 a{background:linear-gradient(165deg,#FFF3CC,#fff 62%);padding:18px}
+.pod tr{display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:16px 16px 14px;color:var(--ink);box-shadow:0 8px 22px rgba(31,42,68,.08);line-height:1.5;min-width:0}
+.pod .pm{display:contents}.pod .pr{order:0}.pod .pn{order:1}.pod .pv{order:2}.pod .ph{order:3}.pod .pa{order:4}
+.pod .p1{background:linear-gradient(165deg,#FFF3CC,#fff 62%);padding:18px}
 .md{position:absolute;right:12px;top:0}.pod .p2 .md,.pod .p3 .md{position:static;display:block;margin:-16px 0 4px;width:32px;height:38px}
 .pod .pn{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:20px;line-height:1.35;overflow-wrap:anywhere}
 .pod .p1 .pn{font-size:32px;padding-right:46px}
 .pod .pv{display:flex;align-items:center;margin:4px 0 6px}.pod .pv b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:22px;line-height:1.2}.pod .p1 .pv b{font-size:30px}.pod .pv small{margin-left:3px;font-size:13px;color:var(--sub)}
-.pod .ph{display:block;font-size:14px}.pod .p1 .ph{font-size:16px;font-weight:700}
+.nw{white-space:nowrap}@media(max-width:639px){.pod .p2 .pv b.lg,.pod .p3 .pv b.lg{font-size:16.5px;white-space:nowrap;letter-spacing:-.02em}}.pod .ph{display:block;font-size:14px}.pod .p1 .ph{font-size:16px;font-weight:700}
 .pod .pa{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
-.rls{background:#fff;border-radius:18px;margin-top:10px;padding:2px 14px}
-.rls li+li{border-top:1px dashed var(--line)}
-.rls a{display:flex;align-items:center;gap:12px;padding:12px 0;color:var(--ink);text-decoration:none;line-height:1.5}
-.rls .rn{flex:none;width:30px;text-align:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;color:var(--sub)}
-.rls .rm{flex:1;min-width:0}.rls .rm b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px}.rls .rm small{color:var(--sub);font-size:12.5px;margin-left:0}.rls .rm b{margin-right:7px}.rls .rm span{display:block;font-size:14px;color:#3E4B60}
+.rls{display:block;background:#fff;border-radius:18px;margin-top:10px;padding:2px 14px}
+.rls tr+tr{border-top:1px dashed var(--line)}
+.rls tr{display:flex;align-items:center;gap:12px;padding:12px 0;color:var(--ink);line-height:1.5}
+.rls td.rn{flex:none;width:30px;text-align:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;color:var(--sub)}
+.rls .rm{flex:1;min-width:0}.rls .rm b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px}.rls .rm small{color:var(--sub);font-size:12.5px;margin-left:0}.rls .rm b{margin-right:3px}.rls .rm span{display:block;font-size:14px;color:#3E4B60}
 .rls .rv{flex:none;display:flex;align-items:center}.rls .rv b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px}.rls .rv small{font-size:12px;color:var(--sub);margin-left:2px}
-.mr{margin-top:12px}.mr>summary{list-style:none;cursor:pointer;text-align:center}.mr>summary::-webkit-details-marker{display:none}
-.mr>summary span{display:inline-block;background:var(--cd);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:16px;border-radius:99px;padding:12px 26px;box-shadow:0 5px 0 rgba(31,42,68,.16)}
-.mr[open]>summary{display:none}
+.mr{display:block;margin-top:12px;text-align:center;cursor:pointer}
+.mr span{display:inline-block;background:var(--cd);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:16px;border-radius:99px;padding:12px 26px;box-shadow:0 5px 0 rgba(31,42,68,.16)}
+.mrc{position:absolute;width:1px;height:1px;margin:0;opacity:0}.mrc:focus-visible~.mr span{outline:3px solid var(--blue);outline-offset:3px}
+.mrc:not(:checked)~.rkt .x{display:none}.mrc:checked~.mr{display:none}
 /* つぎのページ */
 .nx h2{margin-bottom:14px}
 .nxs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:2px 18px 16px;scroll-padding:18px;scrollbar-width:none}.nxs::-webkit-scrollbar{display:none}
@@ -348,18 +368,18 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .nxt{padding:0 14px 12px;font-size:13px;color:var(--sub);font-weight:700}
 .badge-note{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:16px 18px;font-size:15px;line-height:1.75}.badge-note:before{content:"🏅";font-size:38px;line-height:1}
 /* 駅ページ */
-.rls .km{width:46px;font-size:14px;line-height:1.2}
+.rls td.km{width:46px;font-size:14px;line-height:1.2}
 .scb{background:#fff;border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:16px;margin-top:14px;box-shadow:0 10px 28px rgba(31,42,68,.07)}
 .scb .n{flex:none;text-align:center;line-height:1}.scb .n b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:58px;letter-spacing:-.02em}.scb .n small{font-size:12.5px;color:var(--sub);font-weight:700}
 .scb .rkbig{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;line-height:1.7;color:#fff;border-radius:8px;padding:0 10px;margin-bottom:5px}
 .scb p{margin:0;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px;line-height:1.55}
-.plc{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}@media(min-width:640px){.plc{grid-template-columns:repeat(3,1fr)}}
-.plc>*{display:block;background:#fff;border-radius:16px;padding:12px 14px;color:var(--ink);text-decoration:none;line-height:1.4;min-width:0}
-.plc small{display:block;font-size:13px;color:var(--sub);font-weight:700}.plc b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:26px;color:var(--cd)}.plc em{font-style:normal;font-size:12.5px;color:var(--sub);margin-left:3px}
-.plc a{box-shadow:inset 0 0 0 2px var(--c3)}
+.plc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0}@media(min-width:640px){.plc{grid-template-columns:repeat(3,1fr)}}
+.plc tr{display:block;background:#fff;border-radius:16px;padding:12px 14px;color:var(--ink);line-height:1.4;min-width:0}
+.plc th{font-size:13px;color:var(--sub);font-weight:700}.plc b{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:26px;color:var(--cd)}.plc em{font-style:normal;font-size:12.5px;color:var(--sub);margin-left:3px}
+.plc .lk{box-shadow:inset 0 0 0 2px var(--c3)}
 .stc .feats{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:2px dashed var(--line)}.stc .feats li{border:0;padding:5px 0 5px 24px;font-weight:700;font-size:15.5px;line-height:1.65}.stc .feats li:before{top:12px;background:var(--c)}
 .info .ln{grid-column:1/-1}.info .ln a{display:inline-flex;align-items:center;gap:7px;margin:5px 14px 3px 0;color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px}.info .ln i{width:18px;height:9px;border-radius:9px}
-.info div{background:#fff;font-weight:700}.info small{font-weight:400}
+.info tr{background:#fff}.info td{font-weight:700}.info th{font-weight:400}.upd{font-size:12px;color:var(--sub);margin:26px 4px 0;text-align:right}
 .hmg{position:absolute;left:max(18px,calc(50% - 330px));bottom:3px;height:108px;width:auto}
 .lnb{list-style:none;margin:0;padding:0;display:grid;gap:10px}@media(min-width:640px){.lnb{grid-template-columns:1fr 1fr}}
 .lnb li{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(31,42,68,.06)}
@@ -372,7 +392,7 @@ main>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .lost{text-align:center;padding:8px 0}.lost img{height:150px;width:auto}.lost h1{font-size:25px;font-weight:900;line-height:1.5;margin:10px 0 6px}.lost p{color:var(--sub);margin:0 0 18px}.lost .chips{margin-top:18px}
 h1{text-wrap:balance}
 .chips a i.lc{display:inline-block;width:16px;height:8px;border-radius:8px;margin-right:7px;vertical-align:middle}.rkc small span{white-space:nowrap;display:inline-block;margin-right:.8em}
-.plc em{white-space:nowrap}@media(max-width:360px){.plc b{font-size:22px}.plc em{font-size:11px}.plc>*{padding:11px 11px}}
+.plc em{white-space:nowrap}@media(max-width:360px){.plc b{font-size:22px}.plc em{font-size:11px}.plc tr{padding:11px 11px}}
 .rls .rm small{display:inline-block}.bonus li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;line-height:1.55}.bonus li>span{float:none!important;flex:none}.bonus li small{display:block;color:var(--sub);font-size:13px}.bonus .fbtn{flex:none}
 .h2t{background:none!important;width:auto!important;padding:0!important}.h2t span{display:inline-block;padding-right:.35em;background:linear-gradient(var(--sun),var(--sun)) left calc(100% - 2px)/100% 9px no-repeat}
 @media(max-width:350px){.h2t{font-size:20.5px}}
@@ -400,25 +420,25 @@ h1{text-wrap:balance}
    色は同じ行の色（ランクの札・数字・カードの帯）に合わせる＝--ar。色が無い行は薄いグレー（v85・ともき） */
 :root{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 0 0 24a12 12 0 1 0 0-24zM9.05 8.15a1.35 1.35 0 0 1 1.9-1.9l4.8 4.8a1.35 1.35 0 0 1 0 1.9l-4.8 4.8a1.35 1.35 0 0 1-1.9-1.9L12.9 12z'/%3E%3C/svg%3E");
 --mk2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='48' viewBox='0 0 8 12'%3E%3Cpath d='M1.8 1.8L6 6l-4.2 4.2' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.nxt:after,.pod .pv:after,.rls a:after,.stg a:after,.plc a:after,.rkc:after,.lnb .lnh:after,.lnb div .r b:after,.lnb div a:not(.r) b:before,.todaycard .go:after,.samples .meta:after{content:"";flex:none;display:block;width:26px;height:26px;background:var(--ar,#A9B7C4);opacity:.6;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat;transition:transform .12s}
+.nxt:after,.pod .pv:after,.rls .lk:after,.stg .lk:after,.plc .lk:after,.rkc:after,.lnb .lnh:after,.lnb div .r b:after,.lnb div a:not(.r) b:before,.todaycard .go:after,.samples .meta:after{content:"";flex:none;display:block;width:26px;height:26px;background:var(--ar,#A9B7C4);opacity:.6;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat;transition:transform .12s}
 .nxt{display:flex;align-items:center;min-height:38px}.nxt:after,.pod .pv:after{margin-left:auto}
 .pod .p2 .pv:after,.pod .p3 .pv:after{width:22px;height:22px}
-.rls a:after{width:20px;height:20px;margin-left:-4px}
-.nxc,.rkc{--ar:var(--cm)}.stg a,.plc a{--ar:var(--cd)}
-.stg a,.plc a,.rkc,.samples .meta{position:relative}
-.stg a:after,.plc a:after,.rkc:after,.samples .meta:after{position:absolute;right:11px}
-.stg a:after,.plc a:after{width:22px;height:22px}
-.stg a:after{top:calc(50% - 11px)}.stg a b{padding-right:22px}
-.plc a:after{top:10px}.plc a small{padding-right:24px}
+.rls .lk:after{width:20px;height:20px;margin-left:-4px}
+.nxc,.rkc{--ar:var(--cm)}.stg .lk,.plc .lk{--ar:var(--cd)}
+.rkc,.samples .meta{position:relative}
+.stg .lk:after,.plc .lk:after,.rkc:after,.samples .meta:after{position:absolute;right:11px}
+.stg .lk:after,.plc .lk:after{width:22px;height:22px}
+.stg .lk:after{top:calc(50% - 11px)}.stg .lk b{padding-right:22px}
+.plc .lk:after{top:10px}.plc .lk th{padding-right:24px}
 .rkc:after{top:14px}.samples .meta:after{right:16px;bottom:0}
 .lnb .lnh{display:flex;align-items:center;justify-content:space-between;gap:8px}.lnb .lnh:after{width:20px;height:20px;background:var(--ct);opacity:.7}
 .lnb div .r b:after,.lnb div a:not(.r) b:before{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 .lnb div .r b:after{margin-left:6px}.lnb div a:not(.r) b:before{margin-right:6px;transform:scaleX(-1)}
 .todaycard .go{display:flex;align-items:center;justify-content:flex-end;gap:8px;background:none;color:var(--cd);padding:0;font-size:15px}
-a:active .nxt:after,.pod a:active .pv:after,.rls a:active:after,.stg a:active:after,.plc a:active:after,.rkc:active:after,.lnb .lnh:active:after,.todaycard:active .go:after,.samples a:active .meta:after{transform:translateX(4px)}
+a:active .nxt:after,.pod .lk:active .pv:after,.rls .lk:active:after,.stg .lk:active:after,.plc .lk:active:after,.rkc:active:after,.lnb .lnh:active:after,.todaycard:active .go:after,.samples a:active .meta:after{transform:translateX(4px)}
 .chips a:after,.fbtn:after,.more:after,.morelink a:after,.ib-go:after,.info .ln a:after,.nearbtn:after{content:"";display:inline-block;width:7px;height:10.5px;margin-left:7px;background:currentColor;opacity:.6;-webkit-mask:var(--mk2) center/100% 100% no-repeat;mask:var(--mk2) center/100% 100% no-repeat}
 .fbtn.big:after,.more:after{opacity:1}.info .ln a:after{margin-left:0}
-@media(max-width:360px){.pod .p2 .pv:after,.pod .p3 .pv:after{width:18px;height:18px}}
+@media(max-width:340px){.pod .p2 .pv:after,.pod .p3 .pv:after{display:none}}@media(max-width:360px){.pod .p2 .pv:after,.pod .p3 .pv:after{width:18px;height:18px}}
 `;
 
 function init(tools) { T = tools; return module.exports; }
