@@ -104,6 +104,13 @@ function sentences(text) {   // 「」や（）の中の。では切らない
   for (const ch of String(text || '')) { b += ch; if ('「『（'.includes(ch)) d++; else if ('」』）'.includes(ch)) d = Math.max(0, d - 1); else if (ch === '。' && !d) { out.push(b); b = ''; } }
   if (b.trim()) out.push(b); return out;
 }
+// 段落の終わりに1〜2文字だけ残さない。言葉の切れ目から後ろを、折り返さないまとまりにする（v95）
+function tailNw(x) {
+  const m = x.match(/([^<>&;]{1,30})$/); if (!m) return x;
+  const g = phrSegs(m[1]); let t = '';
+  while (g.length && t.length < 5) { const s = g.pop(); if (t && (s + t).length > 14) break; t = s + t; }
+  return t.length <= 14 ? `${x.slice(0, x.length - t.length)}<span class="nw">${t}</span>` : x;
+}
 function story(o) {   // { key, title, text, stations, skip, extra }
   const s = sentences(o.text); if (!s.length) return '';
   let lead = s.shift(); if (lead.length < 11 && s.length) lead += s.shift();
@@ -116,7 +123,7 @@ function story(o) {   // { key, title, text, stations, skip, extra }
   const linked = linkStations(all, o.stations, o.skip).split('\n');
   // 書き出しの最後の（2026年現在）は小さく
   const m = lead.replace(/。$/, '').match(/^(.*?)(（\d{4}年(?:現在)?）)?$/);
-  return `<section class="story"><div class="sth"><h2 class="phr">${phr(o.title)}</h2>${megu(o.key)}</div><div class="stc"><p class="stl phr${m[1].length > 44 || phrSegs(m[1]).some((g) => g.length > 12) ? ' s' : ''}"><span>${phr(m[1])}</span>${m[2] ? `<small>${m[2]}</small>` : ''}</p>${linked.map((x) => `<p>${x.replace(/([^<>&;]{6})$/, '<span class="nw">$1</span>')}</p>`).join('')}${o.extra || ''}</div></section>`;
+  return `<section class="story"><div class="sth"><h2 class="phr">${phr(o.title)}</h2>${megu(o.key)}</div><div class="stc"><p class="stl phr${m[1].length > 44 || phrSegs(m[1]).some((g) => g.length > 12) ? ' s' : ''}"><span>${phr(m[1])}</span>${m[2] ? `<small>${m[2]}</small>` : ''}</p>${linked.map((x) => `<p>${tailNw(x)}</p>`).join('')}${o.extra || ''}</div></section>`;
 }
 
 // ── 街なみ（駅を並べて、街力の高さのビルを建てる）──────────
