@@ -1,5 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
-// 街巡 server.js v84（2026-12-27 JST：押せる印を2種類に統一。カードと一覧＝丸い矢印／文字のボタン＝小さな矢印。design.js の「押せる印」）
+// 街巡 server.js v91（2026-12-29 JST：都道府県ページに紹介文＝station_guides.json の pref）
+// 前の版 v84（2026-12-27 JST：押せる印を2種類に統一。カードと一覧＝丸い矢印／文字のボタン＝小さな矢印。design.js の「押せる印」）
 // 前の版 v75（2026-12-26 JST：ページはいつも最新を出す・めぐぴょんはカードの上に立つ）
 // ─────────────────────────────────────────────
 // v74b → v75（ともき・2026-12-26 スクショ3枚）：直したのに前の画面が出ていた（1時間おぼえさせる設定だった）
@@ -1773,12 +1774,12 @@ function loadStationAbout() {
 loadStationAbout();
 const aboutOf = (id) => stationAbout.map[id] || '';
 // ★v72：路線・市区町村の紹介文（station_guides.json）。line は路線名、area は「市区町村_県」
-const guides = { line: {}, area: {}, version: '' };
+const guides = { line: {}, area: {}, pref: {}, version: '' };
 try {
   const d = JSON.parse(fs.readFileSync(path.join(__dirname, 'station_guides.json'), 'utf8'));
-  for (const k of ['line', 'area']) for (const [n, v] of Object.entries(d[k] || {})) if (typeof v === 'string' && v.trim() && v.length <= 600) guides[k][n] = v.trim();
+  for (const k of ['line', 'area', 'pref']) for (const [n, v] of Object.entries(d[k] || {})) if (typeof v === 'string' && v.trim() && v.length <= 600) guides[k][n] = v.trim();
   guides.version = String(d.version || '');
-  console.log(`[v72] 路線・市区町村の紹介文: 路線${Object.keys(guides.line).length}／市区町村${Object.keys(guides.area).length}（${guides.version}）`);
+  console.log(`[v72] 路線・市区町村の紹介文: 路線${Object.keys(guides.line).length}／市区町村${Object.keys(guides.area).length}／都道府県${Object.keys(guides.pref).length}（${guides.version}）`);
 } catch (e) { console.warn('[v72] station_guides.json を使えない（紹介文なしで動く）:', e.message); }
 // 紹介文の頭を、文の切れ目（。）で max 字以内に切る。最初の1文が長ければ、その1文だけを返す。
 function aboutLead(text, max) {
@@ -2584,7 +2585,7 @@ function pageDates() {
   const byLine = {}; STATIONS.forEach((st) => (st.lines || []).forEach((l) => { (byLine[l] = byLine[l] || []).push(st); }));
   Object.entries(byLine).forEach(([l, a]) => put(lineUrl(l), 'line', [guides.line[l], a.map(row)], !!guides.line[l]));
   _areasForMap().forEach(([p, c]) => { const g = guides.area[`${c}_${p}`]; put(areaUrl(p, c), 'area', [g, stationsOfArea(p, c).map(row)], !!g); });
-  PREFS.forEach((p) => put(prefUrl(p), 'pref', STATIONS.filter((st) => st.pref === p).map(row)));
+  PREFS.forEach((p) => put(prefUrl(p), 'pref', [guides.pref[p], ...STATIONS.filter((st) => st.pref === p).map(row)]));
   Object.keys(RANKINGS).forEach((k) => put(rankingUrl(k), 'ranking', rankingRows(k).slice(0, 100).map((x) => [x[0].id, x[1]])));
   Object.keys(FEATURES).forEach((k) => [null, ...REGIONS.map((r) => r.k)].forEach((r) => { const rows = featureRows(k, r); if (rows.length) put(featureUrl(k, r), 'feature', rows.map((x) => [x[0].id, x[2], x[3]])); }));
   put(`${SITE}/`, 'page', (visibleUpdates() || { items: [] }).items.map((x) => x.v || x.version || x.d)); put(`${SITE}/ranking`, 'page', 'ranking'); put(`${SITE}/about`, 'page', 'about');
@@ -3340,6 +3341,7 @@ app.get('/pref/:pref', pageLimiter, (req, res) => {
     const areaCards = Object.entries(cities).sort((a, b) => b[1] - a[1]).filter(([c, k]) => k >= 2 && guides.area[`${c}_${p}`]).slice(0, 14).map(([c, k]) => D.areaCard({ city: c, pref: p, n: k }, `${k}駅の街`)).map((c) => ({ ...c, tag: '' }));
     const lineCards = Object.entries(lines).sort((a, b) => b[1] - a[1]).filter(([l]) => guides.line[l]).slice(0, 14).map(([l, k]) => ({ ...D.lineCard(l), tag: `${p}に${k}駅` }));
     const body = `<p class="crumbs"><a href="/">街巡-まちめぐ-</a> › ${esc(p)}</p>
+${guides.pref[p] ? D.story({ key: p, title: `${p}はどんなところ？`, text: guides.pref[p], stations: rows.map(([st]) => st), skip: ['多摩川', '秋川', '富士山', '石鎚山', '八郎潟'] }) : ''}
 ${D.nextCards('どの街から歩く？', areaCards)}
 ${D.streetscape([rows.slice(0, 40).map(([st]) => st).sort((a, b) => a.lng - b.lng)], { title: `${p}の街なみ`, sub: `街力の高い${Math.min(40, n)}駅を、西から東へならべました。`, color })}
 <section>${D.h2two(p, `街力TOP${Math.min(100, n)}`)}${D.rankList(rows.slice(0, 100).map(([st, s]) => ({ href: stationUrl(st), name: st.name, sub: (textOf(st.id) || {}).location || '', rank: s.rank, val: s.score, unit: '点', hook: _hook1(st) })))}<p class="chips" style="margin-top:14px;text-align:center"><a href="/search?pref=${encodeURIComponent(p)}">${esc(p)}の全${n}駅を見る</a></p></section>
@@ -3353,7 +3355,7 @@ ${D.nextCards(`${p}を走る路線`, lineCards)}
 ${_inviteHtml(ua, `${esc(p)}の${n}駅、どこでも5分立ち止まればカードが1枚（無料）`)}`;
     const hero = `<div class="sgw">${D.sign({ over: REGION_BY_KEY[regionOfPref(p)].n, name: p, under: '栄えている駅・便利な駅ランキング', left: go(PREFS[pi - 1], '前の都道府県'), right: go(PREFS[pi + 1], '次の都道府県') })}</div>`;
     res.set('Content-Type', 'text/html; charset=utf-8'); res.set('Cache-Control', 'public, no-cache');
-    res.send(pageShell(`${p}の栄えている駅・便利な駅ランキング｜街力順・全${n}駅｜街巡-まちめぐ-`, `${p}の全${n}駅の街力ランキング。1位は${rows[0] ? rows[0][0].name : ''}。市区町村・路線からも探せます。`, body, prefUrl(p), hero, ua, regionMemo(regionOfPref(p)) + itemListLd(`${p}の栄えている駅・便利な駅ランキング`, rows.slice(0, 20).map(([st]) => st)), { noScene: true, theme: D.themeVars(color) }));
+    res.send(pageShell(`${p}の栄えている駅・便利な駅ランキング｜街力順・全${n}駅｜街巡-まちめぐ-`, `${guides.pref[p] ? aboutLead(guides.pref[p], 80) : ''}${p}の全${n}駅の街力ランキング。1位は${rows[0] ? rows[0][0].name : ''}。市区町村・路線からも探せます。`, body, prefUrl(p), hero, ua, regionMemo(regionOfPref(p)) + itemListLd(`${p}の栄えている駅・便利な駅ランキング`, rows.slice(0, 20).map(([st]) => st)), { noScene: true, theme: D.themeVars(color) }));
   } catch (e) { console.error('[v25] 都道府県ページ失敗:', e.message); res.status(500).send('ただいま表示できません'); }
 });
 
@@ -4156,9 +4158,9 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v90',
+  server: 'v91',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
-  guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, version: guides.version },   // ★v72
+  guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, pref: Object.keys(guides.pref).length, version: guides.version },   // ★v72
   updates: (() => {
     const all = UPDATES ? UPDATES.items.length : 0;
     const vis = visibleUpdates();
