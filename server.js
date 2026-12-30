@@ -2602,7 +2602,7 @@ function pageDates() {
 }
 // ★v92（ともき 2026-12-29 採用⑦）：各ページに更新日を出す。サイトマップと同じ「中身が変わった日」（作りを変えただけでは動かさない）
 function updOf(url) { try { return (pageDates()[url] || [])[1] || ''; } catch (e) { console.warn('[v92] 更新日:', e.message); return ''; } }
-function updHtml(url) { const d = url && updOf(url); if (!d) return ''; const [y, m, k] = d.split('-').map(Number); return `<p class="upd">このページの更新日：${y}年${m}月${k}日</p>`; }
+function updHtml(url) { const d = url && updOf(url); if (!d) return ''; const [y, m, k] = d.split('-').map(Number); return `<p class="pgupd">このページの更新日：${y}年${m}月${k}日</p>`; }
 function updLd(url, name) {
   const d = url && updOf(url); if (!d) return '';
   const org = { '@type': 'Organization', name: '街巡-まちめぐ-', url: `${SITE}/` };
@@ -2611,7 +2611,7 @@ function updLd(url, name) {
 // ★v92（採用①）：一覧の頭に、上位3駅を文で。表を読まない相手にも答えが届くように
 function topLine(rows) {   // rows = [[駅, '982点'], …]
   if (rows.length < 3) return '';
-  return `<p class="note">${rows.slice(0, 3).map(([st, v], i) => `${i + 1}位は${esc(ekiName(st.name))}<span class="nw">（${esc(v)}）</span>`).join('、')}。</p>`;
+  return `<p class="note">${rows.slice(0, 3).map(([st, v], i) => `${i + 1}位は${esc(ekiName(st.name))}（${esc(v)}）`).join('、')}。</p>`;
 }
 const _smCore = (pd) => Object.keys(pd).filter((u) => !u.startsWith(`${SITE}/station/`));
 const _smPref = (p) => STATIONS.filter((st) => st.pref === p).map((st) => stationUrl(st));
@@ -4178,7 +4178,7 @@ app.get('/api/breakdown', generalLimiter, (req, res) => {
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   // ★v49：いま動いているサーバの版と、アップデート履歴の状態（出している数／App Store 待ちの数）
-  server: 'v96',
+  server: 'v97',
   about: { count: stationAbout.count, version: stationAbout.version },   // ★v51：紹介文のある駅の数
   guides: { line: Object.keys(guides.line).length, area: Object.keys(guides.area).length, pref: Object.keys(guides.pref).length, version: guides.version },   // ★v72
   updates: (() => {
