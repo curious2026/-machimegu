@@ -107,9 +107,11 @@ function sentences(text) {   // 「」や（）の中の。では切らない
 // 段落の終わりに1〜2文字だけ残さない。言葉の切れ目から後ろを、折り返さないまとまりにする（v95）
 function tailNw(x) {
   const m = x.match(/([^<>&;]{1,30})$/); if (!m) return x;
+  // 送るのは5文字まで。長くまとめると、行の途中が大きくあく（v97・ともき指摘）
   const g = phrSegs(m[1]); let t = '';
-  while (g.length && t.length < 5) { const s = g.pop(); if (t && (s + t).length > 14) break; t = s + t; }
-  return t.length <= 14 ? `${x.slice(0, x.length - t.length)}<span class="nw">${t}</span>` : x;
+  while (g.length && t.length < 3) { const v = g.pop(); if ((v + t).length > 5) break; t = v + t; }
+  if (t.length < 3) t = m[1].slice(-3);
+  return `${x.slice(0, x.length - t.length)}<span class="nw">${t}</span>`;
 }
 function story(o) {   // { key, title, text, stations, skip, extra }
   const s = sentences(o.text); if (!s.length) return '';
@@ -386,7 +388,7 @@ main>article>.crumbs{margin:14px 0 0}.block{margin:36px 0}
 .plc .lk{box-shadow:inset 0 0 0 2px var(--c3)}
 .stc .feats{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:2px dashed var(--line)}.stc .feats li{border:0;padding:5px 0 5px 24px;font-weight:700;font-size:15.5px;line-height:1.65}.stc .feats li:before{top:12px;background:var(--c)}
 .info .ln{grid-column:1/-1}.info .ln a{display:inline-flex;align-items:center;gap:7px;margin:5px 14px 3px 0;color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px}.info .ln i{width:18px;height:9px;border-radius:9px}
-.info tr{background:#fff}.info td{font-weight:700}.info th{font-weight:400}.upd{font-size:12px;color:var(--sub);margin:26px 4px 0;text-align:right}
+.info tr{background:#fff}.info td{font-weight:700}.info th{font-weight:400}.pgupd{font-size:12px;color:var(--sub);margin:26px 4px 0;text-align:right}
 .hmg{position:absolute;left:max(18px,calc(50% - 330px));bottom:3px;height:108px;width:auto}
 .lnb{list-style:none;margin:0;padding:0;display:grid;gap:10px}@media(min-width:640px){.lnb{grid-template-columns:1fr 1fr}}
 .lnb li{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(31,42,68,.06)}
