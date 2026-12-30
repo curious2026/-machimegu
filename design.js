@@ -65,7 +65,11 @@ const phrSegs = (t) => {
   }
   return L;
 };
-const phr = (t) => phrSegs(t).map((g) => (g.length > 8 || /[「」『』（）]|[・、。！？]./.test(g) ? `<span class="ib">${T.esc(g)}</span>` : T.esc(g))).join('<wbr>');
+// 9文字以上のかたまりは、助詞のあとでも折れるようにする（v98・ともき指摘：「改札が／日本橋髙島屋とつながり、」）
+//   「昼間にぎわう」「東がわ」「仕事はじめ」のように、助詞に見えて言葉の途中のものは切らない
+const _BR2 = /(?<=[、。])(?=[ぁ-ん])|(?<=いちばん|でいちばん)(?=[ぁ-ん])|(?<=[々一-龠髙﨑ァ-ヶー]{2}(?:に(?!ぎ)|が(?![わらま])|は(?!じ|ず)|も(?!ど|と)|と(?!お|き)|を|へ|で(?!こ)))(?=[ぁ-ん]{2})/;
+const segs2 = (t) => phrSegs(t).flatMap((g) => (g.length > 8 && !/[「」『』（）]/.test(g) ? g.split(_BR2) : [g]));
+const phr = (t) => segs2(t).map((g) => (g.length > 8 || /[「」『』（）]|[・、。！？]./.test(g) ? `<span class="ib">${T.esc(g)}</span>` : T.esc(g))).join('<wbr>');
 // 一覧のひとこと
 const rowHook = (t) => `<span class="phr">${phr(t)}</span>`;
 // 2つに分かれる見出し（「有楽町線」「街力ランキング」）。入るなら1行、入らなければ切れ目で2行
